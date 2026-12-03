@@ -33,9 +33,9 @@ async def main():
             if not await pg.evaluate("!!document.querySelector('#ui .msg')"): break
             await pg.evaluate(MSG); await pg.wait_for_timeout(100)
         # 3 戦い（クイズ）
-        await pg.evaluate("() => { window.__game.battle('inkaten',{noFlee:true}); }"); await pg.wait_for_timeout(2500)
+        await pg.evaluate("() => { window.__game.battle('gasoline',{noFlee:true}); }"); await pg.wait_for_timeout(2500)
         for i in range(40):
-            if await pg.evaluate("!!document.querySelector('.choice')"): break
+            if await pg.evaluate("!![...document.querySelectorAll('.menu .item')].find(b=>b.textContent.startsWith('たたかう'))"): break
             await pg.evaluate("""() => { const it=[...document.querySelectorAll('.menu .item')]; const c=it.find(b=>/^★/.test(b.textContent))||it.find(b=>b.textContent.startsWith('たたかう')); if (c) return c.click(); const m=document.querySelector('#ui .msg'); m && m.click(); }""")
             await pg.wait_for_timeout(350)
         await pg.evaluate(HIDE); await pg.wait_for_timeout(300)
