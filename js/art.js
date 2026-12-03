@@ -127,8 +127,13 @@ function drawCharacterSide(ctx, u, L, side, big, fr) {
 // ---- 魔物（なめらかな描き方）。画像があれば画像を使う ----
 const glow = (ctx, x, y, r, c0, c1) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c0); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
 function eyes(ctx, cx, cy, gap, r, look = 0) {
+  // かわいらしい目：白目→色のついた瞳→黒目→光（大・小）→上のふち
   [-1, 1].forEach(s => { const x = cx + s * gap; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(x, cy, r, r * 1.2, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = '#16162a'; ctx.beginPath(); ctx.ellipse(x + look * r * .3, cy + r * .2, r * .55, r * .75, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x - r * .25, cy - r * .2, r * .22, 0, 7); ctx.fill(); });
+    const ix = x + look * r * .3, iy = cy + r * .18, ir = ctx.createLinearGradient(0, iy - r, 0, iy + r); ir.addColorStop(0, '#1c1c30'); ir.addColorStop(.6, '#3a3f6a'); ir.addColorStop(1, '#6a78b8');
+    ctx.fillStyle = ir; ctx.beginPath(); ctx.ellipse(ix, iy, r * .66, r * .88, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#0e0e18'; ctx.beginPath(); ctx.ellipse(ix, iy + r * .08, r * .32, r * .44, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ix - r * .26, iy - r * .34, r * .26, r * .3, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(ix + r * .26, iy + r * .38, r * .12, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(20,16,24,.85)'; ctx.lineWidth = Math.max(1.2, r * .16); ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(x, cy, r * 1.02, r * 1.22, 0, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); });
 }
 function goo(ctx, cx, cy, R, base) {
   const g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R * 1.15); g.addColorStop(0, shade(base, .55)); g.addColorStop(.55, base); g.addColorStop(1, shade(base, -.45));
@@ -1334,6 +1339,8 @@ const _big = document.createElement('canvas');
 export function drawEnemyDot(ctx, id, cx, cy, R, t, fallback, res = 110) {
   const S = Math.ceil(R * 2.6); _big.width = _big.height = 360; const b = _big.getContext('2d'); b.clearRect(0, 0, 360, 360);
   drawEnemyHQ(b, id, 180, 190, 125, t, fallback);
+  // 仕上げ：上からやわらかい光、下にかげ（体の形にだけ重ねる）
+  b.save(); b.globalCompositeOperation = 'source-atop'; const sh = b.createLinearGradient(0, 40, 0, S - 30); sh.addColorStop(0, 'rgba(255,255,240,.22)'); sh.addColorStop(.45, 'rgba(255,255,255,0)'); sh.addColorStop(.78, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(20,10,40,.22)'); b.fillStyle = sh; b.fillRect(0, 0, S, S); b.restore();
   const cut = { hibana: 30, kemurin: 175, wisp: 190, steamdragon: 150 }[id] || 120;
   const px = pixelate(_big, res, res, { levels: 8, cut, outline: id !== 'hibana' && id !== 'wisp' });
   ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(px, cx - S / 2, cy - S / 2 - R * .05, S, S); ctx.restore();
