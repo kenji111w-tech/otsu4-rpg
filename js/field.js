@@ -2,7 +2,7 @@
 import { drawTile, drawPerson, drawStageMark } from './sprites.js';
 
 const VIEW = 13; // 表示するマス数（縦横）
-const BLOCK = new Set(['T', '~', '#', 'R', 'W', 'X']);
+const BLOCK = new Set(['T', '~', '#', 'R', 'W', 'X', 'P']);
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], ul: [-1, -1], ur: [1, -1], dl: [-1, 1], dr: [1, 1] };
 const FACE = { ul: 'left', dl: 'left', ur: 'right', dr: 'right' };
 

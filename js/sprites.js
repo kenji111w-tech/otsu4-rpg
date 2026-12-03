@@ -68,6 +68,7 @@ export function drawTile(ctx, ch, x, y, s, t = 0, extra = {}) {
     case 'B': f('#3b7dd8'); f('#a0703a', 0, s * .1, s, s * .8); for (let i = 0; i < 4; i++) f('#7a5228', 0, s * (.1 + i * .2), s, s * .03); break;
     case '#': f('#8d8d99'); f('#a7a7b2', 1, 1, s / 2 - 2, s / 2 - 2); f('#a7a7b2', s / 2 + 1, s / 2 + 1, s / 2 - 2, s / 2 - 2); break;
     case 'R': f('#b5523b'); for (let i = 0; i < 3; i++) f('#9a3f2c', 0, s * (i * .33 + .28), s, s * .06); break;
+    case 'P': f('#6bbf59'); f('#8a6a44', s * .2, s * .25, s * .6, s * .6); f('#a8865a', s * .28, s * .32, s * .44, s * .2); break;
     case 'W': f('#8a6a44'); f('#6a4e30', 0, 0, s, s * .2); f('#a8865a', s * .15, s * .35, s * .3, s * .5); f('#a8865a', s * .55, s * .35, s * .3, s * .5); break;
     case 'D': f('#d8c08a'); f('#5a3a1e', s * .2, s * .05, s * .6, s * .9); f('#f0c419', s * .65, s * .5, s * .08, s * .08); break;
     case 'X': f('#3a3530'); f('#20201c', s * .1, s * .2, s * .5, s * .2); f('#5a4a3a', s * .5, s * .6, s * .4, s * .15); f('#e06a2a', s * .3, s * .7, s * .06, s * .06); break;

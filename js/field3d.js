@@ -2,7 +2,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { drawCharacter, Assets, STYLE, characterDot, characterSoft } from './art.js';
 
-const BLOCK = new Set(['T', '~', '#', 'R', 'W', 'X']);
+const BLOCK = new Set(['T', '~', '#', 'R', 'W', 'X', 'P']);
 // 作り込んだ見た目で描く地図（まずは始まりの村だけ。よければ広げる）
 const HD_MAPS = { has: () => true }; // すべての地図を作り込んだ見た目で描く
 // 決まった並びの乱数（地図ごとに毎回同じ模様になるように）
@@ -101,7 +101,7 @@ export class Field3D {
     // 橋
     bridges.forEach(([i, j]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(1.02, .12, .9), new THREE.MeshLambertMaterial({ color: 0x9a6a3a })); b.position.set(i, -.02, j); b.receiveShadow = b.castShadow = true; scene.add(b); });
     // 建物（R=家の屋根、W=倉庫）をかたまりごとに作る
-    this.buildBlocks('R', H, W); this.buildBlocks('W', H, W);
+    this.buildBlocks('R', H, W); this.buildBlocks('W', H, W); this.buildProps(H, W);
     // 焼け跡
     lists.dark.forEach(([i, j], k) => { const p = new THREE.Mesh(new THREE.BoxGeometry(.5, .25 + (k % 3) * .1, .15), new THREE.MeshLambertMaterial({ color: 0x1e1a16 })); p.position.set(i + (k % 2 - .5) * .3, .15, j); p.rotation.y = k; p.castShadow = true; scene.add(p); });
     // 看板（施設名）
@@ -392,6 +392,33 @@ export class Field3D {
         }
         for (let a = 0; a < w; a++) { const bar = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .45, 12), new THREE.MeshLambertMaterial({ color: 0x8a5a2a })); bar.position.set(i + a, .22, cz + h / 2 + .15); bar.castShadow = true; this.scene.add(bar); }
       }
+    }
+  }
+  // 町の飾り（P）：町の名前にちなんだ小物。map.deco の "x,y": "種類:色"
+  buildProps(H, W) {
+    const D = this.map.deco || {}, sc = this.scene, L = c => new THREE.MeshLambertMaterial({ color: c }), E = c => new THREE.MeshBasicMaterial({ color: c });
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      if (this.map.tiles[j][i] !== 'P') continue;
+      const grp = new THREE.Group(); grp.position.set(i, 0, j); grp.scale.setScalar(1.45); sc.add(grp);
+      const add = (g, m, x, y, z, f) => { const o = new THREE.Mesh(g, m); o.position.set(x - i, y, z - j); o.castShadow = true; o.receiveShadow = true; if (f) f(o); grp.add(o); return o; };
+      const [k, c0] = (D[i + ',' + j] || 'crate').split(':'), c = c0 || '#8a5a2a', r = ((i * 7 + j * 13) % 10) / 10;
+      if (k === 'drum') { [[-.18, -.12], [.2, .05], [-.02, .22]].forEach(([a, b], n) => { add(new THREE.CylinderGeometry(.2, .2, .55, 14), L(n === 2 ? '#7a7a80' : c), i + a, .28, j + b); add(new THREE.TorusGeometry(.2, .02, 6, 16), L('#3a3a3a'), i + a, .4, j + b, o => o.rotation.x = Math.PI / 2); }); }
+      else if (k === 'barrel') { [[-.15, 0], [.18, .1]].forEach(([a, b]) => { add(new THREE.CylinderGeometry(.24, .24, .6, 14), L('#a8743a'), i + a, .3, j + b); [.12, .48].forEach(y => add(new THREE.TorusGeometry(.245, .025, 6, 16), L('#4a3a2a'), i + a, y, j + b, o => o.rotation.x = Math.PI / 2)); }); add(new THREE.CylinderGeometry(.2, .2, .02, 14), L('#f0e8d0'), i - .15, .61, j); }
+      else if (k === 'lamp') { add(new THREE.CylinderGeometry(.04, .05, 1.3, 8), L('#5a5a66'), i, .65, j); add(new THREE.SphereGeometry(.2, 14, 10), E(c), i, 1.4, j); add(new THREE.CylinderGeometry(.06, .1, .06, 8), L('#6a6a72'), i, 1.62, j); }
+      else if (k === 'banner') { add(new THREE.CylinderGeometry(.035, .035, 1.6, 8), L('#6a4a2a'), i - .2, .8, j); add(new THREE.BoxGeometry(.5, .7, .03), L(c), i + .06, 1.18, j, o => o.rotation.y = .3); }
+      else if (k === 'hydrant') { add(new THREE.CylinderGeometry(.13, .16, .5, 12), L('#d8302a'), i, .25, j); add(new THREE.SphereGeometry(.14, 12, 8), L('#d8302a'), i, .52, j); [-1, 1].forEach(sg => add(new THREE.CylinderGeometry(.05, .05, .14, 8), L('#e8e8e8'), i + sg * .15, .34, j, o => o.rotation.z = Math.PI / 2)); }
+      else if (k === 'ext') { add(new THREE.BoxGeometry(.5, .7, .25), L('#c8302a'), i, .35, j - .1); [-.1, .1].forEach(a => add(new THREE.CylinderGeometry(.08, .08, .38, 12), L('#e84a3a'), i + a, .3, j + .1)); }
+      else if (k === 'brazier') { add(new THREE.CylinderGeometry(.08, .12, .5, 8), L('#4a4a50'), i, .25, j); add(new THREE.CylinderGeometry(.28, .16, .2, 12), L('#5a5a60'), i, .58, j); add(new THREE.ConeGeometry(.2, .45, 8), E('#ffa030'), i, .88, j); add(new THREE.ConeGeometry(.11, .3, 8), E('#fff0a0'), i, .85, j); }
+      else if (k === 'tank') { add(new THREE.CylinderGeometry(.36, .36, .8, 16), L(c), i, .4, j); add(new THREE.SphereGeometry(.36, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), L(c), i, .8, j); add(new THREE.TorusGeometry(.365, .02, 6, 20), L('#8a929a'), i, .45, j, o => o.rotation.x = Math.PI / 2); }
+      else if (k === 'pump') { add(new THREE.BoxGeometry(.4, .9, .3), L('#f0f0f4'), i, .45, j); add(new THREE.BoxGeometry(.42, .2, .32), L('#d8433a'), i, .85, j); add(new THREE.BoxGeometry(.26, .16, .02), E('#2a3a4a'), i, .62, j + .16); add(new THREE.CylinderGeometry(.03, .03, .5, 6), L('#2a2a2a'), i + .26, .45, j + .05); }
+      else if (k === 'board') { [-1, 1].forEach(sg => add(new THREE.CylinderGeometry(.04, .04, 1.1, 6), L('#6a4a2a'), i + sg * .32, .55, j)); add(new THREE.BoxGeometry(.8, .55, .05), L('#8a6a3a'), i, .78, j); [[-.18, .82], [.15, .72]].forEach(([a, y]) => add(new THREE.BoxGeometry(.26, .2, .01), L('#f6f0e0'), i + a, y, j + .03)); }
+      else if (k === 'stamp') { add(new THREE.CylinderGeometry(.3, .3, .18, 16), L('#d8433a'), i, .09, j); add(new THREE.CylinderGeometry(.12, .16, .45, 12), L('#a8743a'), i, .4, j); add(new THREE.SphereGeometry(.17, 12, 10), L('#a8743a'), i, .7, j); }
+      else if (k === 'gear') { add(new THREE.CylinderGeometry(.38, .38, .14, 12), L('#8a929a'), i, .45, j, o => o.rotation.x = Math.PI / 2); for (let n = 0; n < 8; n++) { const a = n / 8 * Math.PI * 2; add(new THREE.BoxGeometry(.12, .12, .14), L('#8a929a'), i + Math.cos(a) * .42, .45 + Math.sin(a) * .42, j); } add(new THREE.CylinderGeometry(.1, .1, .16, 10), L('#4a4a50'), i, .45, j, o => o.rotation.x = Math.PI / 2); add(new THREE.BoxGeometry(.2, .1, .2), L('#4a4a50'), i, .05, j); }
+      else if (k === 'plant') { add(new THREE.BoxGeometry(.6, .25, .4), L('#8a5a2a'), i, .12, j); [-.18, 0, .18].forEach((a, n) => { add(new THREE.CylinderGeometry(.02, .02, .6, 5), L('#3a7a2a'), i + a, .5, j); add(new THREE.SphereGeometry(.1, 10, 8), L(['#f2c830', '#f08a3a', '#f2c830'][n]), i + a, .82, j); }); }
+      else if (k === 'rock') { add(new THREE.DodecahedronGeometry(.38, 0), L('#c8b040'), i - .05, .26, j, o => o.rotation.set(r, r * 3, 0)); add(new THREE.DodecahedronGeometry(.22, 0), L('#a89040'), i + .28, .15, j + .2); }
+      else if (k === 'cart') { add(new THREE.BoxGeometry(.7, .32, .45), L('#6a5a4a'), i, .4, j); add(new THREE.BoxGeometry(.6, .1, .36), L('#e8d040'), i, .6, j); [-1, 1].forEach(a => [-1, 1].forEach(b => add(new THREE.CylinderGeometry(.11, .11, .05, 12), L('#2a2a2a'), i + a * .24, .14, j + b * .24, o => o.rotation.x = Math.PI / 2))); }
+      else if (k === 'reed') { for (let n = 0; n < 7; n++) { const a = (n * .37) % 1 - .5, b = (n * .61) % 1 - .5; add(new THREE.CylinderGeometry(.02, .03, .8 + (n % 3) * .15, 5), L('#5a8a3a'), i + a * .7, .45, j + b * .7, o => o.rotation.z = a * .3); add(new THREE.CylinderGeometry(.04, .04, .16, 6), L('#7a4a2a'), i + a * .7, .9 + (n % 3) * .07, j + b * .7); } add(new THREE.CircleGeometry(.4, 16), L('#3a6a6a'), i, .02, j, o => o.rotation.x = -Math.PI / 2); }
+      else { [[0, .2, 0, .5], [.12, .55, .05, .35]].forEach(([a, y, b, z]) => { add(new THREE.BoxGeometry(z, z, z), L('#b08850'), i + a, y, j + b); add(new THREE.BoxGeometry(z + .01, .04, z + .01), L('#6a4a2a'), i + a, y, j + b); }); }
     }
   }
   openChests() { (this.chests || []).forEach(c => { const o = this.hooks.chestOpen && this.hooks.chestOpen(c.e.id); c.lid.rotation.x = o ? -1.1 : 0; c.lid.position.z = o ? -.2 : 0; c.lid.position.y = o ? .6 : .47; }); }
