@@ -1,13 +1,13 @@
 // 本体：データ読込、タイトル、物語、施設、メニュー、セーブ（届出）
 import { $, el, store, studyDay, isStandalone, isNative, restoreNativeStore, fmtMin, pick, APP_VERSION } from './util.js';
 import { setupNative, hideSplash, shareBackupFile } from './native.js';
-import { initUI, say, choose, prompt, toast, ask, hl } from './ui.js';
+import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound } from './ui.js';
 import { Learn } from './learn.js';
 import { Sound } from './sound.js';
 import { makeTitle, TITLE_STYLES } from './titlescreen.js';
 import { Field } from './field.js';
 import { Field3D, dir8 } from './field3d.js';
-import { loadAssets } from './art.js';
+import { loadAssets, drawEnemySoft, drawEnemySilhouette, enemyKeywords } from './art.js';
 import { Battle } from './battle.js';
 import { FORMS, examPool, buildExam, runExam, showResult, nextMockSet, buildRetry, applyConfig } from './exam.js';
 
@@ -797,7 +797,7 @@ class Game {
       while (true) {
         const v = await choose('メニュー', [
           { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'せってい', value: 'set' }]);
+          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まものあて', value: 'mg', note: 'シルエットで名前当て' }, { label: 'せってい', value: 'set' }]);
         if (!v) break;
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
         if (v === 'nk') await this.mates();
@@ -806,9 +806,30 @@ class Game {
         if (v === 'rec') await this.recordScreen(); // メニューからは成長指標だけ
         if (v === 'weak') await this.weakReport(false);
         if (v === 'zk') { const z = this.state.zukan; const ks = Object.keys(z).filter(k => z[k].defeated); await say(ks.length ? ks.map(k => `${this.world.enemies[k].name}（倒した数 ${z[k].defeated}）弱点：${z[k].weak || '？（物質識別で見抜くと記録される）'}`) : 'まだ魔物を倒していない。'); }
+        if (v === 'mg') await this.monsterQuiz();
         if (v === 'set') { const r = await this.settings(); if (r) { this.field.busy = false; return this.title(); } }
       }
     } finally { this.field.busy = false; }
+  }
+  // まものあて：倒した魔物のシルエットとヒント（札の言葉）から名前を当てる。10問
+  async monsterQuiz() {
+    const E = this.world.enemies, z = this.state.zukan || {}, met = Object.keys(z).filter(k => z[k].defeated && E[k]);
+    if (met.length < 4) { await say(`まものあては、魔物を4種類以上倒すと遊べる。（いま${met.length}種類）`); return; }
+    const AREA = { L: '法令の国', D: '危険物施設の国', Q: '工事の現場', P: '物理・化学の国', H: '危険物の性質の国', F: '忘却の塔', R: '火の国', t: 'はじまりの野原' };
+    const order = met.slice().sort(() => Math.random() - .5).slice(0, 10); let score = 0, right = 0;
+    for (let i = 0; i < order.length; i++) {
+      const id = order[i], ans = E[id].name;
+      const others = met.filter(k => k !== id).sort(() => Math.random() - .5).slice(0, 3).map(k => E[k].name);
+      const options = [ans, ...others].sort(() => Math.random() - .5);
+      const r = await silhouetteRound({ title: `まものあて　${i + 1}／${order.length}問　（${score}点）`, area: AREA[(E[id].area || 't')[0]] || 'フィールド', hints: enemyKeywords(id), options, answer: ans,
+        drawSil: (g, w, h) => drawEnemySilhouette(g, id, w / 2, h * .5, h * .32),
+        drawFull: (g, w, h) => drawEnemySoft(g, id, w / 2, h * .5, h * .32, 10, null),
+        after: E[id].weak ? `弱点：${E[id].weak}` : '' });
+      if (!r) break;
+      if (r.ok) { right++; score += r.used ? 1 : 2; }
+    }
+    const best = this.state.mgBest || 0; if (score > best) { this.state.mgBest = score; this.dirty = true; }
+    await say([`まものあて　${right}問正解　${score}点` + (score > best ? '　★新記録！' : `　（最高 ${best}点）`), 'ヒントを見ずに当てると2点、ヒントを見て当てると1点。']);
   }
   // 知恵の釜（仕様書 第6章）：材料を入れ、問題に正解すると道具ができる。失敗しても材料は減らない
   async kama() {

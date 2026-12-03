@@ -1366,6 +1366,10 @@ export function outlined(src, w = 6, color = [90, 58, 42], cut = 150) {
 }
 const _soft = document.createElement('canvas');
 const _softCache = {}; // 敵ごとに、縁取りした絵を3フレームのあいだ使い回す（iPhoneでの負担を減らす）
+// まものあて（シルエット当て）のヒント：その魔物の札の言葉
+export function enemyKeywords(id) { const c = document.createElement('canvas'); c.width = c.height = 360; _tagLog = []; try { drawEnemyHQ(c.getContext('2d'), id, 180, 190, 125, 10, null); } catch (e) { } const r = [...new Set(_tagLog)]; _tagLog = null; return r; }
+// シルエット（黒くぬった姿）
+export function drawEnemySilhouette(ctx, id, cx, cy, R) { const c = document.createElement('canvas'); c.width = ctx.canvas.width; c.height = ctx.canvas.height; const b = c.getContext('2d'); drawEnemySoft(b, id, cx, cy, R, 10, null, true); b.globalCompositeOperation = 'source-in'; b.fillStyle = '#1c1830'; b.fillRect(0, 0, c.width, c.height); ctx.drawImage(c, 0, 0); }
 export function drawEnemySoft(ctx, id, cx, cy, R, t, fallback, small = false) {
   const S = 360, k0 = R * 2.6 / S, key = small ? id + '#s' : id, c = _softCache[key];
   if (c && t >= c.t && t - c.t < 3) { ctx.save(); ctx.fillStyle = 'rgba(30,40,70,.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * 1.08, R * .62, R * .11, 0, 0, 7); ctx.fill(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c.img, cx - S * k0 / 2, cy - S * k0 / 2 - R * .05, S * k0, S * k0); ctx.restore(); return; }
@@ -1418,8 +1422,9 @@ function cuteFace(ctx, cx, cy, R, mood = 'smile', look = 0) {
 }
 
 // 札（覚える数字や言葉を書く）と、大きな×
-let _noTag = false; // 仲間として小さく出すときは札を描かない
+let _noTag = false, _tagLog = null; // 仲間として小さく出すときは札を描かない／まものあて用に札の言葉を集める
 function tag(ctx, x, y, text, R, opt = {}) {
+  if (_tagLog) _tagLog.push(text);
   if (_noTag) return;
   const fs = R * Math.max(opt.fs || .15, .17), w = Math.max(R * .3, ctx.measureText ? (ctx.font = `bold ${fs}px sans-serif`, ctx.measureText(text).width + R * .14) : R * .6), h = fs * 1.6;
   ctx.save(); ctx.translate(x, y); ctx.rotate(opt.rot || 0); ctx.fillStyle = opt.bg || '#fffbea'; rr(ctx, -w / 2, -h / 2, w, h, R * .05); ctx.fill(); ctx.strokeStyle = opt.line || '#8a6a3a'; ctx.lineWidth = R * .022; ctx.stroke();
@@ -1454,6 +1459,7 @@ function hfolk(ctx, cx, cy, R, t, cls, num, o = {}) {
   if (o.under) o.under();
   cuteBody(ctx, bx, by, R * .62 * k, c);
   cuteFace(ctx, bx, by - R * .06 * k, R * .62 * k, o.mood || 'smile');
+  if (num && _tagLog) _tagLog.push(num);
   if (num) { const y = by + R * .36 * k; const pw = R * (.3 + num.length * .07); ctx.fillStyle = lin(ctx, 0, y, 0, y + R * .2, ['#f4f4f8', '#b8bcc8']); rr(ctx, bx - pw / 2, y, pw, R * .2, R * .06); ctx.fill(); ctx.strokeStyle = '#4a4e5a'; ctx.lineWidth = R * .025; ctx.stroke(); txt(ctx, bx, y + R * .105, num, R * .12, '#2a2e3a'); }
   if (o.sol) drop(ctx, bx - R * .5 * k, by + R * .25 * k, R * .1);
   return [bx, by];

@@ -170,3 +170,10 @@ textarea.inp { height: 160px; }
 #meter .mb b { position: absolute; left: 80%; top: -2px; bottom: -2px; width: 2px; background: #fff; }
 #meter.ok .mb i { background: linear-gradient(90deg, #3aa874, #8ff0b0); }
 #meter .mp { font-weight: 700; min-width: 32px; text-align: right; }
+
+/* まものあて */
+.menu.mg .item.ok { background: #2f6a3a; border-color: #7ad08a; }
+.menu.mg .item.ng { background: #6a2f2f; border-color: #d07a7a; }
+.menu.mg .title { color: #fff; font-size: 14px; }
+.menu.mg .mhead .title { color: #ffd76a; }
+.menu.top.mg { max-height: calc(100dvh - 20px - env(safe-area-inset-top)); z-index: 80; }
