@@ -8,6 +8,9 @@ const HD_MAPS = { has: () => true }; // すべての地図を作り込んだ見�
 // 決まった並びの乱数（地図ごとに毎回同じ模様になるように）
 const rnd = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 function rrp(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+// 画質：'auto'（自動）・'high'（きれい）・'low'（軽い）。自動で重いと判断したら gfxAutoLow を覚えておく
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+export const Gfx = { get mode() { return ls('gfx') || 'auto'; }, set mode(v) { ls('gfx', v); if (v !== 'auto') ls('gfxAutoLow', '0'); }, get low() { const m = this.mode; return m === 'low' || (m === 'auto' && ls('gfxAutoLow') === '1'); } };
 const canvasTex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } return t; };
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], ul: [-1, -1], ur: [1, -1], dl: [-1, 1], dr: [1, 1] };
 export function dir8(dx, dy) { const a = Math.atan2(dy, dx), k = ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8; return ['right', 'dr', 'down', 'dl', 'left', 'ul', 'up', 'ur'][k]; }
@@ -35,8 +38,8 @@ export class Field3D {
     this.cv = canvas; this.world = world; this.hooks = hooks;
     this.busy = false; this.dir = 'down'; this.held = null; this.anim = null; this.party = ['hero'];
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.lowPower = Gfx.low; this.renderer.setPixelRatio(this.lowPower ? 1 : Math.min(devicePixelRatio || 1, 2));
+    this.renderer.shadowMap.enabled = !this.lowPower; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace; this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.05;
     this.camera = new THREE.PerspectiveCamera(38, 1, .1, 200);
     this.texCache = {};
@@ -60,7 +63,8 @@ export class Field3D {
     this.mapId = mapId; this.map = this.world.maps[mapId]; this.x = x; this.y = y; this.prev = { x, y: y + 1 }; this.anim = null;
     const scene = this.scene = new THREE.Scene();
     const town = mapId !== 'field' && !this.map.encounter && mapId !== 'village' ? true : false;
-    this.hd = HD_MAPS.has(mapId); this.isTown = town; // 作り込んだ見た目（地面の絵・丸い木・切妻屋根）で描く地図
+    this.hd = HD_MAPS.has(mapId); this.isTown = town;
+    this.lowPower = Gfx.low || (Gfx.mode === 'auto' && this.autoSlow); this.renderer.setPixelRatio(this.lowPower ? 1 : Math.min(devicePixelRatio || 1, 2)); this.renderer.shadowMap.enabled = !this.lowPower; // 作り込んだ見た目（地面の絵・丸い木・切妻屋根）で描く地図
     scene.background = new THREE.Color(0x9ccfff); scene.fog = new THREE.Fog(0x9ccfff, 24, 56);
     this.hemi = new THREE.HemisphereLight(0xdfefff, 0x5a7a3a, 1.1); scene.add(this.hemi);
     const sun = this.sun = new THREE.DirectionalLight(0xfff2d8, 2.2); sun.position.set(-6, 12, 6); sun.castShadow = !this.lowPower;
@@ -232,7 +236,7 @@ export class Field3D {
     if (c === '=' || c === 'S' || c === 'D') return 'r'; if (c === '~' || c === 'B') return 'w'; if (c === ',') return 'f'; if (c === 'X') return 'x'; return 'g';
   }
   buildGround(W, H, M) {
-    const S = 40, cw = (W + 2 * M) * S, ch = (H + 2 * M) * S, R = rnd(W * 131 + H * 7);
+    const S = this.lowPower ? 22 : 40, cw = (W + 2 * M) * S, ch = (H + 2 * M) * S, R = rnd(W * 131 + H * 7);
     const tx = canvasTex(cw, ch, (x) => {
       const px = i => (i + M) * S + S / 2, py = j => (j + M) * S + S / 2;
       // 草：色むら → 細かい草の線
@@ -275,6 +279,7 @@ export class Field3D {
     const d = new THREE.Object3D(); list.forEach(([i, j], k) => { d.position.set(i, .03, j); d.rotation.x = -Math.PI / 2; d.updateMatrix(); m.setMatrixAt(k, d.matrix); }); m.receiveShadow = true; this.scene.add(m);
   }
   buildGrassTufts(grass, trees, flowers) {
+    if (this.lowPower) return; // 軽い画質では草の房を省く
     const R = rnd(77), W = this.map.tiles[0].length, H = this.map.tiles.length, pts = [];
     grass.forEach(([i, j]) => { if (i < -1 || j < -1 || i > W || j > H) return; const c = this.tile(i, j); if (c !== '.' && c !== 'F') return; const n = 2 + Math.floor(R() * 3); for (let k = 0; k < n; k++) pts.push([i + (R() - .5) * .9, j + (R() - .5) * .9, R()]); });
     if (!pts.length) return;
@@ -460,7 +465,7 @@ export class Field3D {
   // 重い端末では影と画質を自動で下げる（最初の2秒ほどの速さで判断）
   perf(dt) {
     if (this.perfChecked) return; this.frames++; if (dt > .028) this.slow++;
-    if (this.frames >= 90) { this.perfChecked = true; if (this.slow > 35) { this.renderer.setPixelRatio(1); this.renderer.shadowMap.enabled = false; if (this.sun) this.sun.castShadow = false; this.lowPower = true; } }
+    if (this.frames >= 90) { this.perfChecked = true; if (this.slow > 35) { if (Gfx.mode !== 'auto') return; ls('gfxAutoLow', '1'); this.autoSlow = true; this.renderer.setPixelRatio(1); this.renderer.shadowMap.enabled = false; if (this.sun) this.sun.castShadow = false; this.lowPower = true; } }
   }
   async arrive(noEnc = false) {
     const ev = this.eventAt(this.x, this.y);
