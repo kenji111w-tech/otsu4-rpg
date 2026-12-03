@@ -1428,7 +1428,7 @@ let _noTag = false, _tagLog = null; // 仲間として小さく出すときは�
 function tag(ctx, x, y, text, R, opt = {}) {
   if (_tagLog) _tagLog.push(text);
   if (_noTag) return;
-  const fs = R * Math.max(opt.fs || .15, .17), w = Math.max(R * .3, ctx.measureText ? (ctx.font = `bold ${fs}px sans-serif`, ctx.measureText(text).width + R * .14) : R * .6), h = fs * 1.6;
+  const fs = R * Math.max(opt.fs || .15, .2), w = Math.max(R * .3, ctx.measureText ? (ctx.font = `bold ${fs}px sans-serif`, ctx.measureText(text).width + R * .14) : R * .6), h = fs * 1.6;
   ctx.save(); ctx.translate(x, y); ctx.rotate(opt.rot || 0); ctx.fillStyle = opt.bg || '#fffbea'; rr(ctx, -w / 2, -h / 2, w, h, R * .05); ctx.fill(); ctx.strokeStyle = opt.line || '#8a6a3a'; ctx.lineWidth = R * .022; ctx.stroke();
   ctx.fillStyle = opt.color || '#c33'; ctx.font = `bold ${fs}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, fs * .06); ctx.restore();
 }
