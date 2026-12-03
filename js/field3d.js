@@ -4,9 +4,10 @@ import { drawCharacter, Assets, STYLE, characterDot, characterSoft } from './art
 
 const BLOCK = new Set(['T', '~', '#', 'R', 'W', 'X']);
 // 作り込んだ見た目で描く地図（まずは始まりの村だけ。よければ広げる）
-const HD_MAPS = new Set(['village']);
+const HD_MAPS = { has: () => true }; // すべての地図を作り込んだ見た目で描く
 // 決まった並びの乱数（地図ごとに毎回同じ模様になるように）
 const rnd = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function rrp(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 const canvasTex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } return t; };
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], ul: [-1, -1], ur: [1, -1], dl: [-1, 1], dr: [1, 1] };
 export function dir8(dx, dy) { const a = Math.atan2(dy, dx), k = ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8; return ['right', 'dr', 'down', 'dl', 'left', 'ul', 'up', 'ur'][k]; }
@@ -59,7 +60,7 @@ export class Field3D {
     this.mapId = mapId; this.map = this.world.maps[mapId]; this.x = x; this.y = y; this.prev = { x, y: y + 1 }; this.anim = null;
     const scene = this.scene = new THREE.Scene();
     const town = mapId !== 'field' && !this.map.encounter && mapId !== 'village' ? true : false;
-    this.hd = HD_MAPS.has(mapId); // 作り込んだ見た目（地面の絵・丸い木・切妻屋根）で描く地図
+    this.hd = HD_MAPS.has(mapId); this.isTown = town; // 作り込んだ見た目（地面の絵・丸い木・切妻屋根）で描く地図
     scene.background = new THREE.Color(0x9ccfff); scene.fog = new THREE.Fog(0x9ccfff, 24, 56);
     this.hemi = new THREE.HemisphereLight(0xdfefff, 0x5a7a3a, 1.1); scene.add(this.hemi);
     const sun = this.sun = new THREE.DirectionalLight(0xfff2d8, 2.2); sun.position.set(-6, 12, 6); sun.castShadow = !this.lowPower;
@@ -94,7 +95,7 @@ export class Field3D {
     const leaf = inst(new THREE.IcosahedronGeometry(.48, 1), new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }), trees, (d, [i, j], k, m) => { const s = .85 + ((i * 31 + j * 17) % 7) * .05; d.position.set(i + ((i * 13) % 3 - 1) * .06, .85 * s, j); d.scale.set(s, s * 1.1, s); col.setHSL(.3 + ((i + j) % 3) * .01, .55, .28 + ((i * 7 + j) % 4) * .03); m.setColorAt(k, col); }); leaf.castShadow = true;
     }
     // 石の壁
-    const wh = this.map.dungeon ? 1.0 : .9; const wm = inst(new THREE.BoxGeometry(1, wh, 1), new THREE.MeshLambertMaterial({ color: this.map.dungeon ? 0xffffff : 0x9a96a0 }), walls, (d, [i, j], k, m) => { d.position.set(i, wh / 2, j); if (this.map.dungeon) { if (this.map.theme === 'pass') col.setHSL(.07, .28, .38 + ((i * 5 + j * 3) % 4) * .04); else if (this.map.theme === 'cave') col.setHSL(.02, .38, .3 + ((i * 5 + j * 3) % 4) * .04); else if (this.map.theme === 'lab') col.setHSL(.55, .18, .5 + ((i * 5 + j * 3) % 4) * .04); else col.setHSL(.07, .12, .52 + ((i * 5 + j * 3) % 4) * .04); m.setColorAt(k, col); } }); wm.castShadow = true;
+    const wh = this.map.dungeon ? 1.0 : .9; const wm = inst(new THREE.BoxGeometry(1, wh, 1), new THREE.MeshLambertMaterial({ color: this.map.dungeon ? 0xffffff : 0x9a96a0, map: this.hd ? this.stoneTex() : null }), walls, (d, [i, j], k, m) => { d.position.set(i, wh / 2, j); if (this.map.dungeon) { if (this.map.theme === 'pass') col.setHSL(.07, .28, .38 + ((i * 5 + j * 3) % 4) * .04); else if (this.map.theme === 'cave') col.setHSL(.02, .38, .3 + ((i * 5 + j * 3) % 4) * .04); else if (this.map.theme === 'lab') col.setHSL(.55, .18, .5 + ((i * 5 + j * 3) % 4) * .04); else col.setHSL(.07, .12, .52 + ((i * 5 + j * 3) % 4) * .04); m.setColorAt(k, col); } }); wm.castShadow = true;
     // 花
     inst(new THREE.SphereGeometry(.06, 6, 6), new THREE.MeshLambertMaterial({ color: 0xffffff }), flowers.flatMap(p => [0, 1, 2, 3].map(k => [p, k])), (d, [[i, j], k], n, m) => { d.position.set(i - .3 + k * .2, .06, j + ((k % 2) - .5) * .4); m.setColorAt(n, col.set([0xff7ab0, 0xffe066, 0xff6a5a, 0xffffff][k])); });
     // 橋
@@ -235,16 +236,31 @@ export class Field3D {
     const tx = canvasTex(cw, ch, (x) => {
       const px = i => (i + M) * S + S / 2, py = j => (j + M) * S + S / 2;
       // 草：色むら → 細かい草の線
-      x.fillStyle = '#5f9b3e'; x.fillRect(0, 0, cw, ch);
-      for (let n = 0; n < (W + 2 * M) * (H + 2 * M) * 3; n++) { const r = 10 + R() * 30; x.fillStyle = `hsla(${92 + R() * 22},${42 + R() * 18}%,${30 + R() * 16}%,.22)`; x.beginPath(); x.arc(R() * cw, R() * ch, r, 0, 7); x.fill(); }
-      for (let n = 0; n < (W + 2 * M) * (H + 2 * M) * 26; n++) { const a = R() * cw, b = R() * ch; x.strokeStyle = `hsla(${88 + R() * 30},${45 + R() * 20}%,${R() < .5 ? 24 + R() * 10 : 46 + R() * 14}%,.55)`; x.lineWidth = 1 + R(); x.beginPath(); x.moveTo(a, b); x.lineTo(a + (R() - .5) * 3, b - 3 - R() * 5); x.stroke(); }
+      const gp = { fire2: [58, 30, 34, '#8a8a4a'], fire3: [80, 30, 24, '#4a6a3a'], field4: [70, 32, 32, '#7a8a48'] }[this.mapId] || [92, 42, 30, '#5f9b3e'];
+      x.fillStyle = gp[3]; x.fillRect(0, 0, cw, ch);
+      for (let n = 0; n < (W + 2 * M) * (H + 2 * M) * 3; n++) { const r = 10 + R() * 30; x.fillStyle = `hsla(${gp[0] + R() * 22},${gp[1] + R() * 18}%,${gp[2] + R() * 16}%,.22)`; x.beginPath(); x.arc(R() * cw, R() * ch, r, 0, 7); x.fill(); }
+      for (let n = 0; n < (W + 2 * M) * (H + 2 * M) * 26; n++) { const a = R() * cw, b = R() * ch; x.strokeStyle = `hsla(${gp[0] - 4 + R() * 30},${gp[1] + 3 + R() * 20}%,${R() < .5 ? gp[2] - 6 + R() * 10 : gp[2] + 16 + R() * 14}%,.55)`; x.lineWidth = 1 + R(); x.beginPath(); x.moveTo(a, b); x.lineTo(a + (R() - .5) * 3, b - 3 - R() * 5); x.stroke(); }
       // 木の下は少し暗く
       for (let j = -M; j < H + M; j++) for (let i = -M; i < W + M; i++) { const c = i >= 0 && j >= 0 && i < W && j < H ? this.map.tiles[j][i] : 'T'; if (c === 'T') { const g = x.createRadialGradient(px(i), py(j), 2, px(i), py(j), S * .75); g.addColorStop(0, 'rgba(20,50,10,.45)'); g.addColorStop(1, 'rgba(20,50,10,0)'); x.fillStyle = g; x.fillRect(px(i) - S, py(j) - S, S * 2, S * 2); } }
       // 道・水：やわらかいふちで、となり同士をつなぐ
       const blob = (kind, rad, color) => { x.fillStyle = color; x.strokeStyle = color; for (let j = -1; j <= H; j++) for (let i = -1; i <= W; i++) { if (this.kindAt(i, j) !== kind) continue; x.beginPath(); x.arc(px(i), py(j), S * rad, 0, 7); x.fill(); x.lineWidth = S * rad * 2; x.lineCap = 'round';
         [[1, 0], [0, 1], [1, 1], [1, -1]].forEach(([dx, dy]) => { if (this.kindAt(i + dx, j + dy) === kind && (!(dx && dy) || (this.kindAt(i + dx, j) === kind && this.kindAt(i, j + dy) === kind))) { x.beginPath(); x.moveTo(px(i), py(j)); x.lineTo(px(i + dx), py(j + dy)); x.stroke(); } }); } };
-      blob('r', .62, 'rgba(120,92,50,.35)'); blob('r', .56, '#c9a467'); blob('r', .5, '#d3b177');
-      for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (this.kindAt(i, j) === 'r') for (let n = 0; n < 14; n++) { x.fillStyle = R() < .5 ? 'rgba(150,115,70,.55)' : 'rgba(235,215,170,.6)'; x.beginPath(); x.ellipse(px(i) + (R() - .5) * S, py(j) + (R() - .5) * S, 1.5 + R() * 3, 1 + R() * 2, R() * 3, 0, 7); x.fill(); }
+      const dun = this.map.dungeon && this.map.theme !== 'pass';
+      if (this.isTown && !this.map.dungeon) { // 町：石畳
+        blob('r', .62, 'rgba(80,70,60,.35)'); blob('r', .56, '#b9b0a0');
+        for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (this.kindAt(i, j) === 'r') for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) { const l = 62 + R() * 16; x.fillStyle = `hsl(${30 + R() * 20},${8 + R() * 8}%,${l}%)`; x.strokeStyle = 'rgba(70,60,50,.55)'; x.lineWidth = 1.5; x.beginPath(); x.ellipse(px(i) - S / 3 + a * S / 3 + (R() - .5) * 2, py(j) - S / 3 + b * S / 3 + (R() - .5) * 2, S / 7.5, S / 8, R(), 0, 7); x.fill(); x.stroke(); }
+      } else if (!dun) { blob('r', .62, 'rgba(120,92,50,.35)'); blob('r', .56, '#c9a467'); blob('r', .5, '#d3b177'); }
+      if (this.map.dungeon) { // 床：テーマごとの石だたみ（峠は土の道）
+        const fc = { castle: [2, 40, 30], cave: [25, 22, 30], lab: [190, 12, 46], pass: [36, 38, 58] }[this.map.theme] || [35, 8, 42];
+        for (let j = -1; j <= H; j++) for (let i = -1; i <= W; i++) { const k = this.kindAt(i, j); if (k !== 'f' && k !== 'r') continue; const x0 = px(i) - S / 2, y0 = py(j) - S / 2;
+          if (this.map.theme === 'pass') { x.fillStyle = `hsl(${fc[0]},${fc[1]}%,${fc[2] + (k === 'r' ? 6 : 0)}%)`; x.fillRect(x0, y0, S, S); for (let n = 0; n < 10; n++) { x.fillStyle = R() < .5 ? 'rgba(120,90,50,.45)' : 'rgba(240,220,180,.5)'; x.beginPath(); x.arc(x0 + R() * S, y0 + R() * S, 1.5 + R() * 3, 0, 7); x.fill(); } continue; }
+          x.fillStyle = `hsl(${fc[0]},${fc[1]}%,${fc[2] - 12}%)`; x.fillRect(x0, y0, S, S);
+          if (this.map.theme === 'castle' && k === 'r') { x.fillStyle = '#a02a2a'; x.fillRect(x0, y0, S, S); x.fillStyle = '#d8b040'; x.fillRect(x0 + 3, y0, 3, S); x.fillRect(x0 + S - 6, y0, 3, S); continue; }
+          for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { x.fillStyle = `hsl(${fc[0] + (R() - .5) * 8},${fc[1]}%,${fc[2] + (R() - .5) * 8 + (k === 'r' ? 6 : 0)}%)`; rrp(x, x0 + a * S / 2 + 1.5, y0 + b * S / 2 + 1.5, S / 2 - 3, S / 2 - 3, 3); x.fill(); x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(x0 + a * S / 2 + 3, y0 + b * S / 2 + 3, S / 2 - 8, 3); }
+          if (this.map.theme === 'cave' && R() < .3) { x.strokeStyle = 'rgba(20,10,5,.5)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(x0 + R() * S, y0 + R() * S); x.lineTo(x0 + R() * S, y0 + R() * S); x.stroke(); }
+        }
+      }
+      if (!dun) for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (!this.isTown && this.kindAt(i, j) === 'r') for (let n = 0; n < 14; n++) { x.fillStyle = R() < .5 ? 'rgba(150,115,70,.55)' : 'rgba(235,215,170,.6)'; x.beginPath(); x.ellipse(px(i) + (R() - .5) * S, py(j) + (R() - .5) * S, 1.5 + R() * 3, 1 + R() * 2, R() * 3, 0, 7); x.fill(); }
       blob('x', .62, 'rgba(40,30,20,.5)'); blob('x', .52, '#3a2f26'); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (this.kindAt(i, j) === 'x') for (let n = 0; n < 10; n++) { x.fillStyle = R() < .5 ? 'rgba(20,15,10,.7)' : 'rgba(90,70,50,.5)'; x.beginPath(); x.arc(px(i) + (R() - .5) * S, py(j) + (R() - .5) * S, 2 + R() * 4, 0, 7); x.fill(); }
       blob('w', .66, '#d9c58c'); blob('w', .56, '#3f7f8c'); blob('w', .45, '#2e6676');
     });
@@ -281,6 +297,11 @@ export class Field3D {
       });
     });
     trunk.castShadow = leaf.castShadow = true; leaf.receiveShadow = true; this.scene.add(trunk); this.scene.add(leaf);
+  }
+  stoneTex() { // 石の壁：白っぽい石積み（色は壁ごとの色をかける）
+    if (this._stoneTex) return this._stoneTex;
+    return this._stoneTex = canvasTex(128, 128, (x, w, h) => { const R = rnd(21); x.fillStyle = '#5a5650'; x.fillRect(0, 0, w, h);
+      for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { const bx = c * 48 + (r % 2) * 24 + 2, by = r * 32 + 2; const l = 78 + R() * 18; x.fillStyle = `hsl(${30 + R() * 20},${6 + R() * 6}%,${l}%)`; rrp(x, bx, by, 44, 28, 5); x.fill(); x.fillStyle = 'rgba(255,255,255,.25)'; x.fillRect(bx + 4, by + 3, 30, 3); x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(bx + 3, by + 22, 38, 4); } }, true);
   }
   wallTex(fire) {
     return canvasTex(256, 256, (x, w, h) => {
@@ -359,7 +380,16 @@ export class Field3D {
         // 扉（建物のすぐ下のD）
         for (let a = 0; a < w; a++) if (this.tile(i + a, j + h) === 'D') { const door = new THREE.Mesh(new THREE.BoxGeometry(fire ? .62 : .42, fire ? .8 : .7, .06), new THREE.MeshLambertMaterial({ color: fire ? 0xf2f2f2 : 0x5a3418 })); door.position.set(i + a, .35, cz + (h - .1) / 2 + .03); this.scene.add(door); }
       } else {
+        if (this.hd) { // 屋台：しま模様の日よけ
+          const hue = ((i * 7 + j * 3) % 3), cols = [['#d86a5a', '#f6efe0'], ['#5a8ac0', '#f6efe0'], ['#6aa86a', '#f6efe0']][hue];
+          const at = canvasTex(128, 64, (x, W2, H2) => { for (let k = 0; k < 8; k++) { x.fillStyle = cols[k % 2]; x.fillRect(k * 16, 0, 16, H2); } x.fillStyle = 'rgba(0,0,0,.15)'; x.fillRect(0, H2 - 8, W2, 8); }, true); at.repeat.set(Math.max(1, w), 1);
+          const aw = new THREE.Mesh(new THREE.BoxGeometry(w + .2, .04, h * .55 + .2), new THREE.MeshLambertMaterial({ map: at }));
+          aw.position.set(cx, 1.1, cz + h * .3); aw.rotation.x = .35; aw.castShadow = true; this.scene.add(aw);
+          [-1, 1].forEach(sg => [-1, 1].forEach(sz => { const post = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, 1.1, 6), new THREE.MeshLambertMaterial({ color: 0x5a3a22 })); post.position.set(cx + sg * (w / 2 + .02), .55, cz + sz * (h / 2 - .05)); this.scene.add(post); }));
+          body.scale.y = .75; body.position.y = .41; body.material.color.set(0xa8774a);
+        } else {
         const top = new THREE.Mesh(new THREE.BoxGeometry(w + .1, .12, h + .1), new THREE.MeshLambertMaterial({ color: 0x6a4a2e })); top.position.set(cx, 1.15, cz); top.castShadow = true; this.scene.add(top);
+        }
         for (let a = 0; a < w; a++) { const bar = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .45, 12), new THREE.MeshLambertMaterial({ color: 0x8a5a2a })); bar.position.set(i + a, .22, cz + h / 2 + .15); bar.castShadow = true; this.scene.add(bar); }
       }
     }
