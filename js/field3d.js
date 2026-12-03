@@ -26,10 +26,18 @@ function charTexture(look, dir, fr = 0) {
   if (STYLE.dot) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; } else t.anisotropy = 4;
   return t;
 }
+// 建物の名札：ぱっと見でわかるよう、短いキーワードだけを大きな文字で
+function shortLabel(t) {
+  const M = [[/エレベーター/, 'EV'], [/医務室/, '医務室'], [/総務部工場窓口/, '総務'], [/総務/, '総務'], [/休憩|仮眠/, '休憩'], [/食堂/, '食堂'], [/売店/, '売店'], [/予防課|消防署/, '消防署'], [/宿屋|宿/, '宿屋'], [/道具/, '道具屋'], [/講習/, '講習所'], [/敷地/, '出口'], [/役場|役所/, '役場']];
+  for (const [r, k] of M) if (r.test(t)) return k;
+  return String(t || '').replace(/[（(].*$/, '').slice(0, 4);
+}
 function labelTexture(text) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 72; const x = c.getContext('2d');
-  const fl = /消防署|予防課/.test(text); x.fillStyle = fl ? 'rgba(170,20,20,.92)' : 'rgba(10,10,30,.78)'; x.beginPath(); x.roundRect(4, 6, 248, 60, 14); x.fill(); x.strokeStyle = fl ? '#ffffff' : '#ffd76a'; x.lineWidth = 3; x.stroke();
-  x.fillStyle = '#fff'; x.font = 'bold 34px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 38);
+  text = shortLabel(text);
+  const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d');
+  const fl = /消防署/.test(text); x.fillStyle = fl ? 'rgba(170,20,20,.95)' : 'rgba(10,10,30,.85)'; x.beginPath(); x.roundRect(4, 4, 248, 88, 18); x.fill(); x.strokeStyle = fl ? '#ffffff' : '#ffd76a'; x.lineWidth = 5; x.stroke();
+  let fs = 64; x.font = `900 ${fs}px sans-serif`; while (x.measureText(text).width > 228 && fs > 30) { fs -= 4; x.font = `900 ${fs}px sans-serif`; }
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 50);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
@@ -116,7 +124,7 @@ export class Field3D {
     // 焼け跡
     lists.dark.forEach(([i, j], k) => { const p = new THREE.Mesh(new THREE.BoxGeometry(.5, .25 + (k % 3) * .1, .15), new THREE.MeshLambertMaterial({ color: 0x1e1a16 })); p.position.set(i + (k % 2 - .5) * .3, .15, j); p.rotation.y = k; p.castShadow = true; scene.add(p); });
     // 看板（施設名）
-    (this.map.events || []).filter(e => e.type === 'building').forEach(e => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture(e.label), depthTest: false })); s.scale.set(1.3, .37, 1); s.position.set(e.x, 2.15, e.y - .7); s.renderOrder = 10; scene.add(s); });
+    (this.map.events || []).filter(e => e.type === 'building' || (e.type === 'exit' && e.label)).forEach(e => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture(e.short || e.label), depthTest: false })); s.scale.set(1.8, .68, 1); s.position.set(e.x, 2.3, e.y - .7); s.renderOrder = 10; scene.add(s); });
     // 宝箱・回復の泉・たいまつ
     this.chests = [];
     (this.map.events || []).forEach(e => {
@@ -139,7 +147,7 @@ export class Field3D {
         const post = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.2, .12), wood); post.position.y = .6; g.add(post);
         const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const c = cv.getContext('2d');
         c.fillStyle = '#e8c890'; c.fillRect(0, 0, 256, 128); c.strokeStyle = '#6a4020'; c.lineWidth = 10; c.strokeRect(5, 5, 246, 118);
-        c.fillStyle = '#3a2410'; c.font = 'bold 44px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e.label || '看板', 128, 66);
+        { const t = String(e.label || '看板').replace(/[（(].*$/, '').slice(0, 5); let fs = 70; c.font = `900 ${fs}px sans-serif`; while (c.measureText(t).width > 230 && fs > 34) { fs -= 4; c.font = `900 ${fs}px sans-serif`; } c.fillStyle = '#3a2410'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 128, 68); }
         const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
         const board = new THREE.Mesh(new THREE.BoxGeometry(1.6, .8, .08), [wood, wood, wood, wood, new THREE.MeshLambertMaterial({ map: tex }), wood]); board.position.y = 1.3; board.rotation.x = -.35; g.add(board);
         g.position.set(e.x, 0, e.y + .3); scene.add(g);
