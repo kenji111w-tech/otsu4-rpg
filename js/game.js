@@ -821,15 +821,15 @@ class Game {
       const id = order[i], ans = E[id].name;
       const others = met.filter(k => k !== id).sort(() => Math.random() - .5).slice(0, 3).map(k => E[k].name);
       const options = [ans, ...others].sort(() => Math.random() - .5);
-      const r = await silhouetteRound({ title: `まものあて　${i + 1}／${order.length}問　（${score}点）`, area: AREA[(E[id].area || 't')[0]] || 'フィールド', hints: enemyKeywords(id), options, answer: ans,
+      const r = await silhouetteRound({ title: `まものあて　${i + 1}／${order.length}問　（${score}点）`, area: AREA[(E[id].area || 't')[0]] || 'フィールド', hints: enemyKeywords(id, ans), options, answer: ans,
         drawSil: (g, w, h) => drawEnemySilhouette(g, id, w / 2, h * .5, h * .32),
         drawFull: (g, w, h) => drawEnemySoft(g, id, w / 2, h * .5, h * .32, 10, null),
         after: E[id].weak ? `弱点：${E[id].weak}` : '' });
-      if (!r) break;
+      if (!r) { await say(`まものあてを途中でやめた。（${i}問で ${score}点。途中でやめたときは最高点に記録しない）`); return; }
       if (r.ok) { right++; score += r.used ? 1 : 2; }
     }
-    const best = this.state.mgBest || 0; if (score > best) { this.state.mgBest = score; this.dirty = true; }
-    await say([`まものあて　${right}問正解　${score}点` + (score > best ? '　★新記録！' : `　（最高 ${best}点）`), 'ヒントを見ずに当てると2点、ヒントを見て当てると1点。']);
+    const full = order.length * 2, best = this.state.mgBest || 0, rec = order.length === 10 && score > best; if (rec) { this.state.mgBest = score; this.dirty = true; }
+    await say([`まものあて　${right}／${order.length}問正解　${score}点（満点${full}点）` + (rec ? '　★新記録！' : order.length === 10 ? `　（最高 ${best}点）` : ''), 'ヒントを見ずに当てると2点、ヒントを見て当てると1点。' + (order.length < 10 ? `\n倒した魔物が10種類になると10問になり、最高点が記録される（いま${met.length}種類）。` : '') + (rec ? '\n最高点は、消防署で届出をすると保存される。' : '')]);
   }
   // 知恵の釜（仕様書 第6章）：材料を入れ、問題に正解すると道具ができる。失敗しても材料は減らない
   async kama() {
@@ -1040,7 +1040,7 @@ class Game {
   async settings() {
     const v = await choose('せってい', [{ label: '音の設定', value: 's', note: `音楽${Sound.prefs.bgm ? 'オン' : 'オフ'}・効果音${Sound.prefs.se ? 'オン' : 'オフ'}` }, { label: '画質', value: 'g', note: { auto: '自動（重い端末では軽くする）', high: 'きれい', low: '軽い' }[Gfx.mode] + (Gfx.mode === 'auto' && Gfx.low ? '：いまは軽い' : '') }, { label: 'バックアップ（書き出し・読み込み）', value: 'b' }, { label: '版の情報', value: 'v' }, { label: 'タイトルにもどる', value: 't' }]);
     if (v === 's') { await this.soundSettings(); return this.settings(); }
-    if (v === 'g') { const m = await choose('画質（次に場所を移ったときから変わります）', [{ label: '自動', value: 'auto', note: '重い端末では自動で軽くする' }, { label: 'きれい', value: 'high', note: '影・草・細かい地面' }, { label: '軽い', value: 'low', note: '古い機種や電池を長持ちさせたいとき' }]); if (m) { Gfx.mode = m; if (this.field && this.field.load) this.field.load(this.field.mapId, this.field.x, this.field.y); toast('画質を変えました'); } return this.settings(); }
+    if (v === 'g') { const m = await choose('画質（選ぶとすぐ変わります）', [{ label: '自動', value: 'auto', note: '重い端末では自動で軽くする' }, { label: 'きれい', value: 'high', note: '影・草・細かい地面' }, { label: '軽い', value: 'low', note: '古い機種や電池を長持ちさせたいとき' }]); if (m) { Gfx.mode = m; if (this.field && this.field.load) this.field.load(this.field.mapId, this.field.x, this.field.y); toast('画質を変えました'); } return this.settings(); }
     if (v === 'b') return this.backupMenu();
     if (v === 'v') await say([`アプリ ${APP_VERSION}`, `問題データ ${this.dataVersion}（確認前の問題を含む試作版）`, `表示：${isNative() ? 'アプリ版' : isStandalone() ? 'ホーム画面版' : 'Safari版（お試し）'}`, `最終バックアップ：${Learn.d.lastBackup ? new Date(Learn.d.lastBackup).toLocaleString('ja-JP') : 'まだ'}`]);
     if (v === 't') { const ok = await choose('届出していない進み具合は失われます（学習記録は残ります）。', [{ label: 'タイトルにもどる', value: 1 }]); if (ok) return 'title'; }

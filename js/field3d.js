@@ -59,7 +59,14 @@ export class Field3D {
   canWalk(x, y) { return !BLOCK.has(this.tile(x, y)) && !this.npcAt(x, y); }
 
   // ---------- 地図を3Dで組み立てる ----------
+  // 前の場面の形・絵を片づける（場所を移るたびにメモリが増えないように）。人物の絵（texCache）は使い回すので残す
+  disposeScene() {
+    const sc = this.scene; if (!sc) return; const keep = new Set(Object.values(this.texCache || {}));
+    sc.traverse(o => { if (o.geometry) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { ['map', 'alphaMap'].forEach(k => { if (m[k] && !keep.has(m[k])) m[k].dispose(); }); m.dispose(); }); if (o.isInstancedMesh && o.dispose) o.dispose(); });
+    this._stoneTex = null; this.waterTex = null; this.renderer.renderLists.dispose();
+  }
   load(mapId, x, y) {
+    this.disposeScene();
     this.mapId = mapId; this.map = this.world.maps[mapId]; this.x = x; this.y = y; this.prev = { x, y: y + 1 }; this.anim = null;
     const scene = this.scene = new THREE.Scene();
     const town = mapId !== 'field' && !this.map.encounter && mapId !== 'village' ? true : false;
@@ -404,7 +411,7 @@ export class Field3D {
     const D = this.map.deco || {}, sc = this.scene, L = c => new THREE.MeshLambertMaterial({ color: c }), E = c => new THREE.MeshBasicMaterial({ color: c });
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
       if (this.map.tiles[j][i] !== 'P') continue;
-      const grp = new THREE.Group(); grp.position.set(i, 0, j); grp.scale.setScalar(1.45); sc.add(grp);
+      const grp = new THREE.Group(); grp.position.set(i, 0, j); grp.scale.setScalar(1.25); sc.add(grp);
       const add = (g, m, x, y, z, f) => { const o = new THREE.Mesh(g, m); o.position.set(x - i, y, z - j); o.castShadow = true; o.receiveShadow = true; if (f) f(o); grp.add(o); return o; };
       const [k, c0] = (D[i + ',' + j] || 'crate').split(':'), c = c0 || '#8a5a2a', r = ((i * 7 + j * 13) % 10) / 10;
       if (k === 'drum') { [[-.18, -.12], [.2, .05], [-.02, .22]].forEach(([a, b], n) => { add(new THREE.CylinderGeometry(.2, .2, .55, 14), L(n === 2 ? '#7a7a80' : c), i + a, .28, j + b); add(new THREE.TorusGeometry(.2, .02, 6, 16), L('#3a3a3a'), i + a, .4, j + b, o => o.rotation.x = Math.PI / 2); }); }
@@ -464,8 +471,8 @@ export class Field3D {
   }
   // 重い端末では影と画質を自動で下げる（最初の2秒ほどの速さで判断）
   perf(dt) {
-    if (this.perfChecked) return; this.frames++; if (dt > .028) this.slow++;
-    if (this.frames >= 90) { this.perfChecked = true; if (this.slow > 35) { if (Gfx.mode !== 'auto') return; ls('gfxAutoLow', '1'); this.autoSlow = true; this.renderer.setPixelRatio(1); this.renderer.shadowMap.enabled = false; if (this.sun) this.sun.castShadow = false; this.lowPower = true; } }
+    if (this.perfChecked) return; this.frames++; if (this.frames > 30 && dt > .028) this.slow++; // 読み込み直後の30コマは数えない
+    if (this.frames >= 120) { this.perfChecked = true; if (this.slow > 35) { if (Gfx.mode !== 'auto') return; ls('gfxAutoLow', '1'); this.autoSlow = true; this.renderer.setPixelRatio(1); this.renderer.shadowMap.enabled = false; if (this.sun) this.sun.castShadow = false; this.lowPower = true; } }
   }
   async arrive(noEnc = false) {
     const ev = this.eventAt(this.x, this.y);

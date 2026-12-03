@@ -1367,16 +1367,18 @@ export function outlined(src, w = 6, color = [90, 58, 42], cut = 150) {
 const _soft = document.createElement('canvas');
 const _softCache = {}; // 敵ごとに、縁取りした絵を3フレームのあいだ使い回す（iPhoneでの負担を減らす）
 // まものあて（シルエット当て）のヒント：その魔物の札の言葉
-export function enemyKeywords(id) { const c = document.createElement('canvas'); c.width = c.height = 360; _tagLog = []; try { drawEnemyHQ(c.getContext('2d'), id, 180, 190, 125, 10, null); } catch (e) { } const r = [...new Set(_tagLog)]; _tagLog = null; return r; }
+export function enemyKeywords(id, name = '') { const c = document.createElement('canvas'); c.width = c.height = 360; _tagLog = []; try { drawEnemySoft(c.getContext('2d'), id, 180, 180, 120, 10, null, false, true); } catch (e) { } const nm = name.replace(/[・（）()\s]/g, ''); const r = [...new Set(_tagLog)].filter(s => !/^[A-Za-z?？Zz!！。…]+$/.test(s) && !/^[^\u3040-\u30ff\u4e00-\u9fff0-9]$/.test(s) && !(s.length >= 2 && nm.includes(s.replace(/[・\s]/g, '')))); _tagLog = null; return id.startsWith('enjou') ? [] : r; }
 // シルエット（黒くぬった姿）
 export function drawEnemySilhouette(ctx, id, cx, cy, R) { const c = document.createElement('canvas'); c.width = ctx.canvas.width; c.height = ctx.canvas.height; const b = c.getContext('2d'); drawEnemySoft(b, id, cx, cy, R, 10, null, true); b.globalCompositeOperation = 'source-in'; b.fillStyle = '#1c1830'; b.fillRect(0, 0, c.width, c.height); ctx.drawImage(c, 0, 0); }
-export function drawEnemySoft(ctx, id, cx, cy, R, t, fallback, small = false) {
+export function drawEnemySoft(ctx, id, cx, cy, R, t, fallback, small = false, fresh = false) {
   const S = 360, k0 = R * 2.6 / S, key = small ? id + '#s' : id, c = _softCache[key];
-  if (c && t >= c.t && t - c.t < 3) { ctx.save(); ctx.fillStyle = 'rgba(30,40,70,.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * 1.08, R * .62, R * .11, 0, 0, 7); ctx.fill(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c.img, cx - S * k0 / 2, cy - S * k0 / 2 - R * .05, S * k0, S * k0); ctx.restore(); return; }
+  if (!fresh && c && t >= c.t && t - c.t < 3) { ctx.save(); ctx.fillStyle = 'rgba(30,40,70,.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * 1.08, R * .62, R * .11, 0, 0, 7); ctx.fill(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c.img, cx - S * k0 / 2, cy - S * k0 / 2 - R * .05, S * k0, S * k0); ctx.restore(); return; }
   _soft.width = _soft.height = S; const b = _soft.getContext('2d'); b.clearRect(0, 0, S, S);
   if (!b.__num) { // 鎧の数字（指定数量など）は大きく、縁取りして読みやすく
     const ft = b.fillText.bind(b); b.__num = true;
     b.fillText = function (txt, x, y, mw) {
+      if (_noTag && !/^[0-9][0-9,]*$/.test(String(txt))) return; // 小さい仲間は数字だけ
+      if (_tagLog && String(txt).trim()) _tagLog.push(String(txt).trim());
       if (/^[0-9][0-9,]*$/.test(String(txt))) { const f = this.font, m = f.match(/([0-9.]+)px/); if (m) { this.save(); this.font = f.replace(m[0], (parseFloat(m[0]) * 1.4).toFixed(1) + 'px'); this.lineJoin = 'round'; this.lineWidth = parseFloat(m[1]) * .32; this.strokeStyle = 'rgba(40,20,10,.95)'; this.strokeText(txt, x, y); this.fillStyle = '#fff'; ft(txt, x, y); this.restore(); return; } }
       return ft(txt, x, y, mw);
     };
@@ -1470,7 +1472,7 @@ function sleepy(ctx, x, y, gap, r) { ctx.strokeStyle = '#2a2a3a'; ctx.lineWidth 
 function gem(ctx, x, y, r, c) { ctx.fillStyle = lin(ctx, x - r, y - r, x + r, y + r, [shade(c, .5), c, shade(c, -.3)]); ctx.beginPath(); ctx.moveTo(x, y - r * 1.3); ctx.lineTo(x + r, y - r * .3); ctx.lineTo(x + r * .7, y + r); ctx.lineTo(x - r * .7, y + r); ctx.lineTo(x - r, y - r * .3); ctx.closePath(); ctx.fill(); ctx.strokeStyle = shade(c, -.55); ctx.lineWidth = r * .08; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(x - r * .5, y - r * .4); ctx.lineTo(x - r * .1, y - r * 1.0); ctx.lineTo(x, y - r * .3); ctx.fill(); }
 function bubbleO2(ctx, x, y, r, t, i = 0) { const k = (t / 25 + i * .3) % 1; ctx.fillStyle = `rgba(200,235,255,${.95 - k * .6})`; ctx.beginPath(); ctx.arc(x, y - k * r * 4, r, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(60,140,210,.8)'; ctx.lineWidth = r * .12; ctx.stroke(); txt(ctx, x, y - k * r * 4, 'O₂', r * .8, '#2a6ab8'); }
 function ghost(ctx, cx, cy, R, c, t) { const w = Math.sin(t / 10) * R * .03; ctx.fillStyle = lin(ctx, 0, cy - R, 0, cy + R, [shade(c, .4), c]); ctx.beginPath(); ctx.moveTo(cx - R * .6, cy + R * .5); ctx.lineTo(cx - R * .6, cy - R * .1); ctx.arc(cx, cy - R * .1, R * .6, Math.PI, 0); ctx.lineTo(cx + R * .6, cy + R * .5); for (let i = 0; i < 4; i++) ctx.quadraticCurveTo(cx + R * (.45 - i * .3), cy + R * .7 + (i % 2 ? w : -w), cx + R * (.3 - i * .3), cy + R * .5); ctx.closePath(); ctx.fill(); ctx.strokeStyle = shade(c, -.55); ctx.lineWidth = R * .035; ctx.stroke(); }
-function wings(ctx, cx, cy, R, c, t) { const f = Math.sin(t / 8) * .12; [-1, 1].forEach(s => { ctx.save(); ctx.translate(cx + s * R * .45, cy - R * .1); ctx.scale(s, 1); ctx.rotate(-f); for (let i = 0; i < 4; i++) { ctx.fillStyle = shade(c, -i * .08); ctx.beginPath(); ctx.ellipse(R * (.25 + i * .12), -R * (.1 - i * .12), R * .4, R * .12, -.6 + i * .3, 0, 7); ctx.fill(); ctx.strokeStyle = shade(c, -.5); ctx.lineWidth = R * .02; ctx.stroke(); } ctx.restore(); }); }
+function wings(ctx, cx, cy, R, c, t) { const f = Math.sin(t / 8) * .12; [-1, 1].forEach(s => { ctx.save(); ctx.translate(cx + s * R * .42, cy - R * .1); ctx.scale(s * .88, .95); ctx.rotate(-f); for (let i = 0; i < 4; i++) { ctx.fillStyle = shade(c, -i * .08); ctx.beginPath(); ctx.ellipse(R * (.25 + i * .12), -R * (.1 - i * .12), R * .4, R * .12, -.6 + i * .3, 0, 7); ctx.fill(); ctx.strokeStyle = shade(c, -.5); ctx.lineWidth = R * .02; ctx.stroke(); } ctx.restore(); }); }
 export const ENEMY_V2 = {
   // ケムリン：もこもこの雲。けむりのしっぽ
   kemurin(ctx, cx, cy, R, t) {

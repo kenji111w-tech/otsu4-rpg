@@ -53,8 +53,8 @@ export function silhouetteRound({ title, area, hints, options, answer, drawSil, 
     const g = cv.getContext('2d'); const bg = () => { const gr = g.createLinearGradient(0, 0, 0, cv.height); gr.addColorStop(0, '#fdf6e0'); gr.addColorStop(1, '#e8dcc0'); g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height); };
     bg(); drawSil(g, cv.width, cv.height);
     const info = el('div', 'title', `場所：${area}`); p.appendChild(info);
-    let used = false; const hb = el('button', 'item', 'ヒントを見る（当てたら1点）');
-    hb.onclick = () => { if (used) return; used = true; hb.classList.add('off'); info.textContent = `場所：${area}\nヒント：${hints.length ? hints.join('・') : 'なし'}`; };
+    let used = false; const hb = el('button', 'item' + (hints.length ? '' : ' off'), hints.length ? 'ヒントを見る（当てたら1点）' : 'この魔物はヒントなし');
+    hb.onclick = () => { if (used || !hints.length) return; used = true; hb.classList.add('off'); info.textContent = `場所：${area}\nヒント：${hints.length ? hints.join('・') : 'なし'}`; };
     p.appendChild(hb);
     const bs = options.map(o => { const b = el('button', 'item', o); p.appendChild(b); return b; });
     bs.forEach((b, i) => b.onclick = () => {
