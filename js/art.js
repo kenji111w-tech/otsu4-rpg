@@ -1268,7 +1268,8 @@ function alcStaff(ctx, x, y, R, t, gem) { ctx.save(); ctx.translate(x, y + R * .
 function alcPlate(ctx, x, y, R, n) { ctx.fillStyle = 'rgba(90,130,190,.9)'; rr(ctx, x - R * .17, y - R * .08, R * .34, R * .16, R * .04); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = `bold ${R * .12}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n, x, y + R * .005); }
 function hslToHex(h, s, l) { const a = s * Math.min(l, 1 - l); const f = n => { const k = (n + h / 30) % 12; const c = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(255 * c).toString(16).padStart(2, '0'); }; return `#${f(0)}${f(8)}${f(4)}`; }
 
-export function drawEnemyHQ(ctx, id, cx, cy, R, t, fallback) {
+export function drawEnemyHQ(ctx, id, cx, cy, R, t, fallback) { _tagPlaced = []; try { return drawEnemyHQ0(ctx, id, cx, cy, R, t, fallback); } finally { _tagPlaced = null; } }
+function drawEnemyHQ0(ctx, id, cx, cy, R, t, fallback) {
   const im = Assets.enemies[id];
   if (im) { const s = (R * 2.2) / Math.max(im.width, im.height); const bob = Math.sin(t / 20) * R * .03; ctx.drawImage(im, cx - im.width * s / 2, cy + R * .95 - im.height * s + bob, im.width * s, im.height * s); return; }
   if (ENEMY_HQ[id]) return ENEMY_HQ[id](ctx, cx, cy, R, t);
@@ -1424,11 +1425,19 @@ function cuteFace(ctx, cx, cy, R, mood = 'smile', look = 0) {
 }
 
 // 札（覚える数字や言葉を書く）と、大きな×
-let _noTag = false, _tagLog = null; // 仲間として小さく出すときは札を描かない／まものあて用に札の言葉を集める
+let _noTag = false, _tagLog = null, _tagPlaced = null; // 仲間として小さく出すときは札を描かない／まものあて用に札の言葉を集める
 function tag(ctx, x, y, text, R, opt = {}) {
   if (_tagLog) _tagLog.push(text);
   if (_noTag) return;
   const fs = R * Math.max(opt.fs || .15, .2), w = Math.max(R * .3, ctx.measureText ? (ctx.font = `bold ${fs}px sans-serif`, ctx.measureText(text).width + R * .14) : R * .6), h = fs * 1.6;
+  if (_tagPlaced) { // 札どうしが重ならないよう、空いている所へずらす（絵の外にははみ出さない）
+    const CW = (ctx.canvas && ctx.canvas.width) || 360, CH = (ctx.canvas && ctx.canvas.height) || 360, cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const fit = (bx, by) => ({ x: cl(bx, w / 2 + 2, CW - w / 2 - 2), y: cl(by, h / 2 + 2, CH - h / 2 - 2) });
+    const hit = b => _tagPlaced.some(o => Math.abs(b.x - o.x) < (w + o.w) / 2 + R * .02 && Math.abs(b.y - o.y) < (h + o.h) / 2 + R * .02);
+    let b = fit(x, y);
+    for (let k = 1; k <= 8 && hit(b); k++) { const c = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(([dx, dy]) => fit(x + dx * w * .55 * k, y + dy * h * .6 * k)).find(c => !hit(c)); if (c) { b = c; break; } }
+    x = b.x; y = b.y; _tagPlaced.push({ x, y, w, h });
+  }
   ctx.save(); ctx.translate(x, y); ctx.rotate(opt.rot || 0); ctx.fillStyle = opt.bg || '#fffbea'; rr(ctx, -w / 2, -h / 2, w, h, R * .05); ctx.fill(); ctx.strokeStyle = opt.line || '#8a6a3a'; ctx.lineWidth = R * .022; ctx.stroke();
   ctx.fillStyle = opt.color || '#c33'; ctx.font = `bold ${fs}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, fs * .06); ctx.restore();
 }
