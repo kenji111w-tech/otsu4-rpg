@@ -1366,8 +1366,8 @@ export function outlined(src, w = 6, color = [90, 58, 42], cut = 150) {
 }
 const _soft = document.createElement('canvas');
 const _softCache = {}; // 敵ごとに、縁取りした絵を3フレームのあいだ使い回す（iPhoneでの負担を減らす）
-export function drawEnemySoft(ctx, id, cx, cy, R, t, fallback) {
-  const S = 360, k0 = R * 2.6 / S, c = _softCache[id];
+export function drawEnemySoft(ctx, id, cx, cy, R, t, fallback, small = false) {
+  const S = 360, k0 = R * 2.6 / S, key = small ? id + '#s' : id, c = _softCache[key];
   if (c && t >= c.t && t - c.t < 3) { ctx.save(); ctx.fillStyle = 'rgba(30,40,70,.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * 1.08, R * .62, R * .11, 0, 0, 7); ctx.fill(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c.img, cx - S * k0 / 2, cy - S * k0 / 2 - R * .05, S * k0, S * k0); ctx.restore(); return; }
   _soft.width = _soft.height = S; const b = _soft.getContext('2d'); b.clearRect(0, 0, S, S);
   if (!b.__num) { // 鎧の数字（指定数量など）は大きく、縁取りして読みやすく
@@ -1377,12 +1377,12 @@ export function drawEnemySoft(ctx, id, cx, cy, R, t, fallback) {
       return ft(txt, x, y, mw);
     };
   }
-  drawEnemyHQ(b, id, 180, 190, 125, t, fallback);
+  _noTag = small; drawEnemyHQ(b, id, 180, 190, 125, t, fallback); _noTag = false;
   const k = R * 2.6 / S, cut = { hibana: 255, wisp: 255, kemurin: 200, steamdragon: 170 }[id] || 150;
   ctx.save(); ctx.fillStyle = 'rgba(30,40,70,.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * 1.08, R * .62, R * .11, 0, 0, 7); ctx.fill(); ctx.restore();
   let img = cut >= 255 ? _soft : outlined(_soft, 8, [70, 44, 30], cut);
   if (img === _soft) { const cp = document.createElement('canvas'); cp.width = cp.height = S; cp.getContext('2d').drawImage(_soft, 0, 0); img = cp; }
-  _softCache[id] = { t, img };
+  _softCache[key] = { t, img };
   ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, cx - S * k / 2, cy - S * k / 2 - R * .05, S * k, S * k); ctx.restore();
 }
 export function characterSoft(look, dir = 'down', fr = 0) {
@@ -1418,7 +1418,9 @@ function cuteFace(ctx, cx, cy, R, mood = 'smile', look = 0) {
 }
 
 // 札（覚える数字や言葉を書く）と、大きな×
+let _noTag = false; // 仲間として小さく出すときは札を描かない
 function tag(ctx, x, y, text, R, opt = {}) {
+  if (_noTag) return;
   const fs = R * Math.max(opt.fs || .15, .17), w = Math.max(R * .3, ctx.measureText ? (ctx.font = `bold ${fs}px sans-serif`, ctx.measureText(text).width + R * .14) : R * .6), h = fs * 1.6;
   ctx.save(); ctx.translate(x, y); ctx.rotate(opt.rot || 0); ctx.fillStyle = opt.bg || '#fffbea'; rr(ctx, -w / 2, -h / 2, w, h, R * .05); ctx.fill(); ctx.strokeStyle = opt.line || '#8a6a3a'; ctx.lineWidth = R * .022; ctx.stroke();
   ctx.fillStyle = opt.color || '#c33'; ctx.font = `bold ${fs}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, fs * .06); ctx.restore();
