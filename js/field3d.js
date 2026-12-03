@@ -184,7 +184,7 @@ export class Field3D {
     return false;
   }
   moveAnalog(dt) {
-    const v = this.vec, sp = 4.6 * v.m * dt; let dx = v.x * sp, dy = v.y * sp;
+    const v = this.vec, sp = 5.8 * v.m * dt; let dx = v.x * sp, dy = v.y * sp;
     // 絵の向き：縦に近いときは上下の絵（横向きの絵になる角度をせまく）
     const face = Math.abs(v.y) >= Math.abs(v.x) * .7 ? (v.y < 0 ? 'up' : 'down') : (v.x < 0 ? 'left' : 'right'); if (face !== this.dir) { this.dir = face; this.setDirTex(); }
     // 万一、壁に重なってしまったときは、ぶつかり判定なしで抜け出させる
