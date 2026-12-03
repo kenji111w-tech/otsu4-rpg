@@ -3,6 +3,11 @@ import * as THREE from '../vendor/three.module.min.js';
 import { drawCharacter, Assets, STYLE, characterDot, characterSoft } from './art.js';
 
 const BLOCK = new Set(['T', '~', '#', 'R', 'W', 'X']);
+// 作り込んだ見た目で描く地図（まずは始まりの村だけ。よければ広げる）
+const HD_MAPS = new Set(['village']);
+// 決まった並びの乱数（地図ごとに毎回同じ模様になるように）
+const rnd = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const canvasTex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } return t; };
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], ul: [-1, -1], ur: [1, -1], dl: [-1, 1], dr: [1, 1] };
 export function dir8(dx, dy) { const a = Math.atan2(dy, dx), k = ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8; return ['right', 'dr', 'down', 'dl', 'left', 'ul', 'up', 'ur'][k]; }
 const FACE = { ul: 'left', dl: 'left', ur: 'right', dr: 'right' };
@@ -54,6 +59,7 @@ export class Field3D {
     this.mapId = mapId; this.map = this.world.maps[mapId]; this.x = x; this.y = y; this.prev = { x, y: y + 1 }; this.anim = null;
     const scene = this.scene = new THREE.Scene();
     const town = mapId !== 'field' && !this.map.encounter && mapId !== 'village' ? true : false;
+    this.hd = HD_MAPS.has(mapId); // 作り込んだ見た目（地面の絵・丸い木・切妻屋根）で描く地図
     scene.background = new THREE.Color(0x9ccfff); scene.fog = new THREE.Fog(0x9ccfff, 24, 56);
     this.hemi = new THREE.HemisphereLight(0xdfefff, 0x5a7a3a, 1.1); scene.add(this.hemi);
     const sun = this.sun = new THREE.DirectionalLight(0xfff2d8, 2.2); sun.position.set(-6, 12, 6); sun.castShadow = !this.lowPower;
@@ -74,15 +80,19 @@ export class Field3D {
     }
     const inst = (geo, mat, arr, f) => { const m = new THREE.InstancedMesh(geo, mat, arr.length); const d = new THREE.Object3D(); arr.forEach((p, k) => { f(d, p, k, m); d.updateMatrix(); m.setMatrixAt(k, d.matrix); }); m.receiveShadow = true; scene.add(m); return m; };
     const col = new THREE.Color();
+    if (this.hd) { this.buildGround(W, H, M); this.water = null; this.buildWaterHD(lists.water); this.buildGrassTufts(lists.grass, trees, flowers); } else {
     inst(geoTile, mats.grass, lists.grass, (d, [i, j], k, m) => { d.position.set(i, -.1, j); col.setHSL(.29 + ((i * 7 + j * 13) % 5) * .006, .5, .38 + ((i * 3 + j * 5) % 4) * .02); m.setColorAt(k, col); });
     inst(geoTile, mats.road, lists.road, (d, [i, j]) => d.position.set(i, -.08, j));
     inst(geoTile, mats.stone, lists.stone, (d, [i, j], k, m) => { d.position.set(i, -.08, j); col.setHSL(.09, .12, .62 + ((i + j) % 2) * .05); m.setColorAt(k, col); });
     inst(geoTile, mats.stone, lists.floor, (d, [i, j], k, m) => { d.position.set(i, -.08, j); if (this.map.theme === 'castle') col.setHSL(.98, .45, .34 + ((i * 3 + j * 7) % 3) * .02); else if (this.map.theme === 'cave') col.setHSL(.04, .3, .3 + ((i * 3 + j * 7) % 3) * .03); else if (this.map.theme === 'lab') col.setHSL(.5, .12, .42 + ((i * 3 + j * 7) % 3) * .03); else col.setHSL(.09, this.map.theme === 'pass' ? .35 : .1, (this.map.theme === 'pass' ? .55 : .42) + ((i * 3 + j * 7) % 3) * .03); m.setColorAt(k, col); });
     this.water = inst(new THREE.BoxGeometry(1, .1, 1), mats.water, lists.water, (d, [i, j]) => d.position.set(i, -.25, j));
     inst(geoTile, mats.dark, lists.dark, (d, [i, j]) => d.position.set(i, -.06, j));
+    }
     // 木
+    if (this.hd) this.buildTreesHD(trees); else {
     const trunk = inst(new THREE.CylinderGeometry(.08, .12, .6, 8), new THREE.MeshLambertMaterial({ color: 0x6a4428 }), trees, (d, [i, j]) => d.position.set(i, .3, j)); trunk.castShadow = true;
     const leaf = inst(new THREE.IcosahedronGeometry(.48, 1), new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }), trees, (d, [i, j], k, m) => { const s = .85 + ((i * 31 + j * 17) % 7) * .05; d.position.set(i + ((i * 13) % 3 - 1) * .06, .85 * s, j); d.scale.set(s, s * 1.1, s); col.setHSL(.3 + ((i + j) % 3) * .01, .55, .28 + ((i * 7 + j) % 4) * .03); m.setColorAt(k, col); }); leaf.castShadow = true;
+    }
     // 石の壁
     const wh = this.map.dungeon ? 1.0 : .9; const wm = inst(new THREE.BoxGeometry(1, wh, 1), new THREE.MeshLambertMaterial({ color: this.map.dungeon ? 0xffffff : 0x9a96a0 }), walls, (d, [i, j], k, m) => { d.position.set(i, wh / 2, j); if (this.map.dungeon) { if (this.map.theme === 'pass') col.setHSL(.07, .28, .38 + ((i * 5 + j * 3) % 4) * .04); else if (this.map.theme === 'cave') col.setHSL(.02, .38, .3 + ((i * 5 + j * 3) % 4) * .04); else if (this.map.theme === 'lab') col.setHSL(.55, .18, .5 + ((i * 5 + j * 3) % 4) * .04); else col.setHSL(.07, .12, .52 + ((i * 5 + j * 3) % 4) * .04); m.setColorAt(k, col); } }); wm.castShadow = true;
     // 花
@@ -214,6 +224,116 @@ export class Field3D {
     g.userData = Object.assign(g.userData, { s, look }); this.scene.add(g); return g;
   }
   setParty(list) { this.party = list.slice(0, 2); if (this.scene && this.party[1] && !this.mateObj) { this.mateObj = this.mkChar(this.party[1]); this.placeParty(this.x, this.y, this.prev.x, this.prev.y); } }
+  // ---------- 作り込んだ見た目（HD） ----------
+  kindAt(i, j) { // 地面の種類：g=草 r=道 w=水 f=床
+    const W = this.map.tiles[0].length, H = this.map.tiles.length;
+    const c = i >= 0 && j >= 0 && i < W && j < H ? this.map.tiles[j][i] : 'T';
+    if (c === '=' || c === 'S' || c === 'D') return 'r'; if (c === '~' || c === 'B') return 'w'; if (c === ',') return 'f'; if (c === 'X') return 'x'; return 'g';
+  }
+  buildGround(W, H, M) {
+    const S = 40, cw = (W + 2 * M) * S, ch = (H + 2 * M) * S, R = rnd(W * 131 + H * 7);
+    const tx = canvasTex(cw, ch, (x) => {
+      const px = i => (i + M) * S + S / 2, py = j => (j + M) * S + S / 2;
+      // 草：色むら → 細かい草の線
+      x.fillStyle = '#5f9b3e'; x.fillRect(0, 0, cw, ch);
+      for (let n = 0; n < (W + 2 * M) * (H + 2 * M) * 3; n++) { const r = 10 + R() * 30; x.fillStyle = `hsla(${92 + R() * 22},${42 + R() * 18}%,${30 + R() * 16}%,.22)`; x.beginPath(); x.arc(R() * cw, R() * ch, r, 0, 7); x.fill(); }
+      for (let n = 0; n < (W + 2 * M) * (H + 2 * M) * 26; n++) { const a = R() * cw, b = R() * ch; x.strokeStyle = `hsla(${88 + R() * 30},${45 + R() * 20}%,${R() < .5 ? 24 + R() * 10 : 46 + R() * 14}%,.55)`; x.lineWidth = 1 + R(); x.beginPath(); x.moveTo(a, b); x.lineTo(a + (R() - .5) * 3, b - 3 - R() * 5); x.stroke(); }
+      // 木の下は少し暗く
+      for (let j = -M; j < H + M; j++) for (let i = -M; i < W + M; i++) { const c = i >= 0 && j >= 0 && i < W && j < H ? this.map.tiles[j][i] : 'T'; if (c === 'T') { const g = x.createRadialGradient(px(i), py(j), 2, px(i), py(j), S * .75); g.addColorStop(0, 'rgba(20,50,10,.45)'); g.addColorStop(1, 'rgba(20,50,10,0)'); x.fillStyle = g; x.fillRect(px(i) - S, py(j) - S, S * 2, S * 2); } }
+      // 道・水：やわらかいふちで、となり同士をつなぐ
+      const blob = (kind, rad, color) => { x.fillStyle = color; x.strokeStyle = color; for (let j = -1; j <= H; j++) for (let i = -1; i <= W; i++) { if (this.kindAt(i, j) !== kind) continue; x.beginPath(); x.arc(px(i), py(j), S * rad, 0, 7); x.fill(); x.lineWidth = S * rad * 2; x.lineCap = 'round';
+        [[1, 0], [0, 1], [1, 1], [1, -1]].forEach(([dx, dy]) => { if (this.kindAt(i + dx, j + dy) === kind && (!(dx && dy) || (this.kindAt(i + dx, j) === kind && this.kindAt(i, j + dy) === kind))) { x.beginPath(); x.moveTo(px(i), py(j)); x.lineTo(px(i + dx), py(j + dy)); x.stroke(); } }); } };
+      blob('r', .62, 'rgba(120,92,50,.35)'); blob('r', .56, '#c9a467'); blob('r', .5, '#d3b177');
+      for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (this.kindAt(i, j) === 'r') for (let n = 0; n < 14; n++) { x.fillStyle = R() < .5 ? 'rgba(150,115,70,.55)' : 'rgba(235,215,170,.6)'; x.beginPath(); x.ellipse(px(i) + (R() - .5) * S, py(j) + (R() - .5) * S, 1.5 + R() * 3, 1 + R() * 2, R() * 3, 0, 7); x.fill(); }
+      blob('x', .62, 'rgba(40,30,20,.5)'); blob('x', .52, '#3a2f26'); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (this.kindAt(i, j) === 'x') for (let n = 0; n < 10; n++) { x.fillStyle = R() < .5 ? 'rgba(20,15,10,.7)' : 'rgba(90,70,50,.5)'; x.beginPath(); x.arc(px(i) + (R() - .5) * S, py(j) + (R() - .5) * S, 2 + R() * 4, 0, 7); x.fill(); }
+      blob('w', .66, '#d9c58c'); blob('w', .56, '#3f7f8c'); blob('w', .45, '#2e6676');
+    });
+    tx.generateMipmaps = true; tx.minFilter = THREE.LinearMipmapLinearFilter;
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(W + 2 * M, H + 2 * M), new THREE.MeshLambertMaterial({ map: tx }));
+    g.rotation.x = -Math.PI / 2; g.position.set((W - 1) / 2, 0, (H - 1) / 2); g.receiveShadow = true; this.scene.add(g);
+  }
+  buildWaterHD(list) {
+    if (!list.length) return;
+    this.waterTex = canvasTex(128, 128, (x, w, h) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(120,170,220,.55)'; x.lineWidth = 3; for (let k = 0; k < 6; k++) { x.beginPath(); for (let a = 0; a <= w; a += 8) x.lineTo(a, k * 22 + 8 + Math.sin(a / 14 + k) * 4); x.stroke(); } }, true);
+    const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.04, 1.04), new THREE.MeshPhongMaterial({ color: 0x5aaee8, map: this.waterTex, shininess: 120, specular: 0xffffff, transparent: true, opacity: .72 }), list.length);
+    const d = new THREE.Object3D(); list.forEach(([i, j], k) => { d.position.set(i, .03, j); d.rotation.x = -Math.PI / 2; d.updateMatrix(); m.setMatrixAt(k, d.matrix); }); m.receiveShadow = true; this.scene.add(m);
+  }
+  buildGrassTufts(grass, trees, flowers) {
+    const R = rnd(77), W = this.map.tiles[0].length, H = this.map.tiles.length, pts = [];
+    grass.forEach(([i, j]) => { if (i < -1 || j < -1 || i > W || j > H) return; const c = this.tile(i, j); if (c !== '.' && c !== 'F') return; const n = 2 + Math.floor(R() * 3); for (let k = 0; k < n; k++) pts.push([i + (R() - .5) * .9, j + (R() - .5) * .9, R()]); });
+    if (!pts.length) return;
+    const geo = new THREE.ConeGeometry(.05, .26, 4); geo.translate(0, .13, 0);
+    const m = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), pts.length * 3), d = new THREE.Object3D(), col = new THREE.Color(); let k = 0;
+    pts.forEach(([x, z, r]) => { for (let b = 0; b < 3; b++) { d.position.set(x + (b - 1) * .05, 0, z + (b % 2) * .04); d.rotation.set((b - 1) * .35, r * 6, (b - 1) * .3); const s = .7 + r * .6; d.scale.set(s, s, s); d.updateMatrix(); m.setMatrixAt(k, d.matrix); col.setHSL(.24 + r * .07, .5, .32 + b * .05); m.setColorAt(k++, col); } });
+    this.scene.add(m);
+  }
+  buildTreesHD(trees) {
+    const R = rnd(5), trunkG = new THREE.CylinderGeometry(.07, .13, .7, 8); trunkG.translate(0, .35, 0);
+    const trunk = new THREE.InstancedMesh(trunkG, new THREE.MeshLambertMaterial({ color: 0x6b4426 }), trees.length);
+    const ball = new THREE.IcosahedronGeometry(.36, 2), leaf = new THREE.InstancedMesh(ball, new THREE.MeshLambertMaterial({ color: 0xffffff }), trees.length * 4);
+    const d = new THREE.Object3D(), col = new THREE.Color(); let k = 0;
+    trees.forEach(([i, j], t) => {
+      const ox = (R() - .5) * .2, oz = (R() - .5) * .2, sc = .85 + R() * .35;
+      d.position.set(i + ox, 0, j + oz); d.rotation.set(0, R() * 6, 0); d.scale.set(1, sc, 1); d.updateMatrix(); trunk.setMatrixAt(t, d.matrix);
+      [[0, .95, 0, 1.15], [-.2, .78, .1, .9], [.2, .8, -.08, .9], [0, 1.22, .02, .75]].forEach(([a, y, b, s]) => {
+        d.position.set(i + ox + a * sc, y * sc, j + oz + b * sc); d.rotation.set(R(), R(), R()); const q = s * sc * (.9 + R() * .2); d.scale.set(q, q * .92, q); d.updateMatrix(); leaf.setMatrixAt(k, d.matrix);
+        col.setHSL(.27 + R() * .06, .48 + R() * .12, .26 + y * .1 + R() * .05); leaf.setColorAt(k++, col);
+      });
+    });
+    trunk.castShadow = leaf.castShadow = true; leaf.receiveShadow = true; this.scene.add(trunk); this.scene.add(leaf);
+  }
+  wallTex(fire) {
+    return canvasTex(256, 256, (x, w, h) => {
+      const R = rnd(fire ? 9 : 3);
+      x.fillStyle = fire ? '#c33a2c' : '#efe2c4'; x.fillRect(0, 0, w, h);
+      for (let n = 0; n < 900; n++) { x.fillStyle = `rgba(${fire ? '90,20,10' : '120,100,70'},${R() * .08})`; x.fillRect(R() * w, R() * h, 2 + R() * 6, 2 + R() * 6); }
+      if (fire) { x.strokeStyle = 'rgba(80,15,10,.35)'; x.lineWidth = 2; for (let y = 0; y < h; y += 16) { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); for (let a = (y / 16 % 2) * 16; a < w; a += 32) { x.beginPath(); x.moveTo(a, y); x.lineTo(a, y + 16); x.stroke(); } } }
+      else { x.fillStyle = '#7a5434'; x.fillRect(0, 0, w, 14); x.fillRect(0, 0, 12, h); x.fillRect(w - 12, 0, 12, h); }
+      x.fillStyle = fire ? '#8a8a8a' : '#9a9488'; x.fillRect(0, h - 34, w, 34); x.strokeStyle = 'rgba(60,55,50,.5)'; x.lineWidth = 2; for (let a = 0; a < w; a += 22) { x.beginPath(); x.moveTo(a, h - 34); x.lineTo(a, h); x.stroke(); }
+    }, true);
+  }
+  roofTex(color) {
+    return canvasTex(256, 256, (x, w, h) => {
+      x.fillStyle = color; x.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 26) { const g = x.createLinearGradient(0, y, 0, y + 26); g.addColorStop(0, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(0,0,0,.28)'); x.fillStyle = g; x.fillRect(0, y, w, 26);
+        x.strokeStyle = 'rgba(0,0,0,.3)'; x.lineWidth = 2; for (let a = (y / 26 % 2) * 16; a < w; a += 32) { x.beginPath(); x.moveTo(a, y); x.lineTo(a, y + 26); x.stroke(); } }
+    }, true);
+  }
+  buildHouseHD(i, j, w, h, cx, cz, bev, fire) {
+    const sc = this.scene, wallH = 1.25, top = wallH;
+    const wt = this.wallTex(fire); wt.repeat.set(Math.max(1, w / 1.6), 1);
+    const wt2 = this.wallTex(fire); wt2.repeat.set(Math.max(1, h / 1.6), 1);
+    const plain = new THREE.MeshLambertMaterial({ color: fire ? 0xc33a2c : 0xefe2c4 });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w - .1, wallH, h - .1), [new THREE.MeshLambertMaterial({ map: wt2 }), new THREE.MeshLambertMaterial({ map: wt2 }), plain, plain, new THREE.MeshLambertMaterial({ map: wt }), new THREE.MeshLambertMaterial({ map: wt })]);
+    body.position.set(cx, wallH / 2, cz); body.castShadow = body.receiveShadow = true; sc.add(body);
+    // 切妻屋根：家の幅に合わせ、軒を少しだけ出す
+    const color = fire ? '#5b6068' : bev && bev.id === 'inn' ? '#3d6fa8' : bev && bev.id === 'shop' ? '#3f8a4c' : '#b4472f';
+    const hd = (h - .1) / 2 + .2, peak = .55 + h * .2, L = Math.hypot(hd, peak), ww = w + .2;
+    const rt = this.roofTex(color); rt.repeat.set(ww / 1.2, L / 1.2);
+    const rm = new THREE.MeshLambertMaterial({ map: rt, side: THREE.DoubleSide });
+    [1, -1].forEach(sg => { const p = new THREE.Mesh(new THREE.PlaneGeometry(ww, L), rm); p.rotation.x = -sg * Math.atan2(hd, peak); p.position.set(cx, top + peak / 2, cz + sg * hd / 2); p.castShadow = true; p.receiveShadow = true; sc.add(p);
+      const eave = new THREE.Mesh(new THREE.BoxGeometry(ww, .06, .08), new THREE.MeshLambertMaterial({ color: 0x4a3020 })); eave.position.set(cx, top + .01, cz + sg * hd); sc.add(eave); });
+    const gable = new THREE.Shape([new THREE.Vector2(-(h - .1) / 2, 0), new THREE.Vector2((h - .1) / 2, 0), new THREE.Vector2(0, peak * (h - .1) / 2 / hd)]);
+    [1, -1].forEach(sg => { const gm = new THREE.Mesh(new THREE.ShapeGeometry(gable), plain); gm.rotation.y = sg * Math.PI / 2; gm.position.set(cx + sg * (w - .1) / 2, top, cz); gm.castShadow = true; sc.add(gm); });
+    const ridge = new THREE.Mesh(new THREE.BoxGeometry(ww + .04, .08, .1), new THREE.MeshLambertMaterial({ color: 0x3a3030 })); ridge.position.set(cx, top + peak + .02, cz); sc.add(ridge);
+    if (!fire && w >= 2) { const ch = new THREE.Mesh(new THREE.BoxGeometry(.2, .5, .2), new THREE.MeshLambertMaterial({ color: 0x8a6a5a })); ch.position.set(i + w - .7, top + peak * .7, cz - hd * .35); ch.castShadow = true; sc.add(ch); }
+    // 窓（枠と十字の桟）
+    if (!this._winTex) this._winTex = canvasTex(64, 64, (x) => { x.fillStyle = '#f4efe4'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#5c8fb8'; x.fillRect(7, 7, 50, 50); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(9, 9, 18, 12); x.fillStyle = '#f4efe4'; x.fillRect(30, 7, 4, 50); x.fillRect(7, 30, 50, 4); });
+    for (let a = 0; a < w; a++) { if (this.tile(i + a, j + h) === 'D') continue; const win = new THREE.Mesh(new THREE.PlaneGeometry(.36, .36), new THREE.MeshLambertMaterial({ map: this._winTex, emissive: 0x000000 })); win.position.set(i + a, .78, cz + (h - .1) / 2 + .006); sc.add(win); (this.windows = this.windows || []).push(win);
+      const box = new THREE.Mesh(new THREE.BoxGeometry(.42, .06, .1), new THREE.MeshLambertMaterial({ color: 0x6a4428 })); box.position.set(i + a, .57, cz + (h - .1) / 2 + .05); sc.add(box); }
+    // 扉（枠つき）と、石の段
+    for (let a = 0; a < w; a++) if (this.tile(i + a, j + h) === 'D') {
+      const fz = cz + (h - .1) / 2;
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(fire ? .74 : .56, fire ? .9 : .86, .05), new THREE.MeshLambertMaterial({ color: fire ? 0xdddddd : 0x4a3020 })); frame.position.set(i + a, fire ? .45 : .43, fz + .02); sc.add(frame);
+      const door = new THREE.Mesh(new THREE.BoxGeometry(fire ? .64 : .44, fire ? .82 : .76, .06), new THREE.MeshLambertMaterial({ color: fire ? 0xf4f4f4 : 0x7a4a26 })); door.position.set(i + a, fire ? .41 : .38, fz + .04); sc.add(door);
+      const step = new THREE.Mesh(new THREE.BoxGeometry(.7, .08, .3), new THREE.MeshLambertMaterial({ color: 0xa8a29a })); step.position.set(i + a, .04, fz + .18); step.receiveShadow = true; sc.add(step);
+    }
+    if (fire) {
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(.14, 14, 10), new THREE.MeshBasicMaterial({ color: 0xff2a20 })); lamp.position.set(cx, top + peak + .18, cz); sc.add(lamp);
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(.3, 1.3, .3), new THREE.MeshLambertMaterial({ color: 0xdedede })); tower.position.set(i + w - .45, top + .45, cz - (h - .1) / 2 + .2); tower.castShadow = true; sc.add(tower);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(.28, .3, 4), new THREE.MeshLambertMaterial({ color: 0x5b6068 })); cap.position.set(i + w - .45, top + 1.25, cz - (h - .1) / 2 + .2); cap.rotation.y = Math.PI / 4; sc.add(cap);
+    }
+  }
   buildBlocks(ch, H, W) {
     const seen = new Set();
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
@@ -224,6 +344,7 @@ export class Field3D {
       // 建物の種類（扉の前のイベント）で見た目を変える：消防署は赤い壁・灰色の屋根・赤色灯・白い車庫の扉
       const bev = house ? (this.map.events || []).find(e => e.type === 'building' && e.y === j + h && e.x >= i && e.x < i + w) : null;
       const fire = bev && (bev.id === 'office' || bev.id === 'firehouse');
+      if (house && this.hd) { this.buildHouseHD(i, j, w, h, cx, cz, bev, fire); continue; }
       const body = new THREE.Mesh(new THREE.BoxGeometry(w - .1, house ? 1.3 : 1.1, h - .1), new THREE.MeshLambertMaterial({ color: fire ? 0xc8322a : house ? 0xf0e2c4 : 0x9a7048 }));
       body.position.set(cx, house ? .65 : .55, cz); body.castShadow = body.receiveShadow = true; this.scene.add(body);
       if (house) {
@@ -249,6 +370,10 @@ export class Field3D {
     if (this.map.dungeon && this.map.theme !== 'pass') { this.hemi.intensity = .8; this.sun.intensity = 1.3; this.sun.color.set(0xd8d0ff); this.scene.background.set(0x14121a); this.scene.fog.color.set(0x14121a); this.scene.fog.near = 20; this.scene.fog.far = 38; return; }
     this.hemi.intensity = night ? .35 : 1.1; this.sun.intensity = night ? .25 : 2.2; this.sun.color.set(night ? 0x8aa0ff : 0xfff2d8);
     this.scene.background.set(night ? 0x0c1430 : 0x9ccfff); this.scene.fog.color.set(night ? 0x0c1430 : 0x9ccfff);
+    if (this.hd && !night) { // 昼：少し暖かい光と、遠くがかすむ空気
+      this.hemi.color.set(0xd8ecff); this.hemi.groundColor.set(0x6a7a48); this.hemi.intensity = 1.0; this.sun.intensity = 2.5; this.sun.color.set(0xffe6c2);
+      this.scene.background.set(0xb4dcff); this.scene.fog.color.set(0xc6e2f6); this.scene.fog.near = 16; this.scene.fog.far = 44;
+    }
     (this.windows || []).forEach(w => w.material.emissive.set(night ? 0xffb04a : 0x000000));
   }
   placeParty(hx, hy, mx, my) { this.heroObj.position.set(hx, 0, hy); if (this.mateObj) this.mateObj.position.set(mx, 0, my); }
@@ -343,6 +468,7 @@ export class Field3D {
     this.npcs.forEach((g, i) => g.userData.s.position.y = g.userData.y0 + Math.abs(Math.sin(t * 1.5 + i)) * .03);
     this.marks.forEach(m => { const vis = this.hooks.stageVisible(m.e.id), done = this.hooks.stageCleared(m.e.id); m.g.visible = vis; m.gem.rotation.y = t * 2; m.gem.position.y = 1.1 + Math.sin(t * 3) * .08; m.gem.material.color.set(done ? 0x9a9a9a : 0xff3a2a); m.gem.material.emissive.set(done ? 0x202020 : 0x801010); m.ring.material.color.set(done ? 0x888888 : 0xff5a3a); });
     if (this.water) this.water.position.y = Math.sin(t * 1.5) * .015;
+    if (this.waterTex && this.hd) { this.waterTex.offset.x = (t * .05) % 1; this.waterTex.offset.y = (t * .02) % 1; }
     if (this.night !== (this.hooks.isNight && this.hooks.isNight())) this.applyNight();
     // カメラ：斜め上から主人公を追う
     if (!this.cam || this.cam.map !== this.mapId) this.cam = { x: hx, z: hy, map: this.mapId };
