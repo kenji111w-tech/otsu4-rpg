@@ -54,13 +54,13 @@ function party(cv) {
 export function makeTitle(style, verText) {
   const t = el('div', 'titlescr t' + style);
   if (style === 'A') {
-    t.innerHTML = `<canvas class="fx"></canvas><div class="glow"></div>${FLAME}<div class="logo">乙4 RPG</div><div class="ribbon">～危険物の世界～</div><div class="exam"><span>難易度 <b>★★</b><i>☆☆☆</i></span><span>合格率 約32%<small>（令和7年度）</small></span></div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas><div class="glow"></div>${FLAME}<div class="logo">乙4 RPG</div><div class="ribbon">～危険物の世界～</div><div class="exam"><div>難易度 <b>★★</b><i>☆☆☆</i><span class="sep">｜</span>勉強時間 約40〜60時間</div><div>合格率 約32%<small>（令和7年度）</small></div></div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => particles(t.querySelector('.fx'), 'ember'));
   } else if (style === 'B') {
-    t.innerHTML = `<canvas class="fx"></canvas>${LAND}<div class="logo">乙4 RPG</div><div class="sub">～危険物の世界～</div>${crests()}<div class="exam"><span>難易度 <b>★★</b><i>☆☆☆</i></span><span>合格率 約32%<small>（令和7年度）</small></span></div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas>${LAND}<div class="logo">乙4 RPG</div><div class="sub">～危険物の世界～</div>${crests()}<div class="exam"><div>難易度 <b>★★</b><i>☆☆☆</i><span class="sep">｜</span>勉強時間 約40〜60時間</div><div>合格率 約32%<small>（令和7年度）</small></div></div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => particles(t.querySelector('.fx'), 'star'));
   } else {
-    t.innerHTML = `<canvas class="fx"></canvas><div class="banner"><div class="logo">乙4 RPG</div><div class="sub">～危険物の世界～</div></div><canvas class="party"></canvas><div class="ground"></div><div class="exam"><span>難易度 <b>★★</b><i>☆☆☆</i></span><span>合格率 約32%<small>（令和7年度）</small></span></div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas><div class="banner"><div class="logo">乙4 RPG</div><div class="sub">～危険物の世界～</div></div><canvas class="party"></canvas><div class="ground"></div><div class="exam"><div>難易度 <b>★★</b><i>☆☆☆</i><span class="sep">｜</span>勉強時間 約40〜60時間</div><div>合格率 約32%<small>（令和7年度）</small></div></div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => { particles(t.querySelector('.fx'), 'ember'); party(t.querySelector('.party')); });
   }
   return t;
