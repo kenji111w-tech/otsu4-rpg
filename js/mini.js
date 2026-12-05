@@ -265,7 +265,7 @@ function minesRound(f, def, R, i, N) {
   f.body.textContent = ''; let miss = 0, mode = 'flag';
   if (def.rule) ruleBox(f.body, def.rule);
   const g = mk('div', 'grid'); g.style.gridTemplateColumns = `repeat(${R.w},1fr)`; f.body.appendChild(g);
-  const row = mk('div', 'row'), bf = mk('button', 'btn ok', '🚩 違反'), bo = mk('button', 'btn', '✓ 問題なし'); row.append(bf, bo); f.body.appendChild(row);
+  const row = mk('div', 'row'), bf = mk('button', 'btn ok', def.flagLabel || '🚩 違反'), bo = mk('button', 'btn', def.safeLabel || '✓ 問題なし'); row.append(bf, bo); f.body.appendChild(row);
   const setMode = m => { mode = m; bf.classList.toggle('ok', m === 'flag'); bo.classList.toggle('ok', m === 'safe'); }; bf.onclick = () => setMode('flag'); bo.onclick = () => setMode('safe');
   const left = () => R.cells.filter(c => !c.done).length; if (window.__miniTest) window.__cells = R.cells;
   f.msg(def.hint || 'マスの中身を読んで、違反なら「🚩違反」、守れていれば「✓問題なし」でたたこう。');
@@ -276,7 +276,7 @@ function minesRound(f, def, R, i, N) {
       d.onclick = async () => {
         if (c.done) return; const want = c.bad ? 'flag' : 'safe';
         if (mode === want) { c.done = true; d.classList.add('got'); if (c.bad) { d.style.background = '#5a2a2a'; d.style.borderColor = '#f88'; d.textContent = '🚩 ' + c.t; } f.se('ok'); f.msg((c.bad ? '🚩 ' : '✓ ') + (c.why || '')); }
-        else { miss++; f.se('ng'); f.miss(c.kid); d.classList.add('bad'); setTimeout(() => d.classList.remove('bad'), 400); f.msg(`× ${c.bad ? 'これは違反。' : 'これは問題なし。'}${c.why || ''}`); }
+        else { miss++; f.se('ng'); f.miss(c.kid); d.classList.add('bad'); setTimeout(() => d.classList.remove('bad'), 400); f.msg(`× これは${c.bad ? (def.badWord || '違反') : (def.okWord || '問題なし')}。${c.why || ''}`); }
         upd(); if (!left()) { await wait(1200); res(miss); }
       };
     });
