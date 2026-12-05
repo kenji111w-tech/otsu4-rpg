@@ -4,9 +4,10 @@
 //   def.type: 'memory'（神経衰弱） 'sort'（仕分け） 'order'（ならべ替え） 'soko'（倉庫番） 'place'（配置） 'mines'（マインスイーパー）
 
 const CSS = `
+.mini,.mini *{box-sizing:border-box}
 .mini{position:fixed;inset:0;z-index:60;background:#0f1320;color:#eef;display:flex;flex-direction:column;font-family:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .mini .mh{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 6px;background:#1b2238;border-bottom:2px solid #ffd76a55}
-.mini .mh b{flex:1;font-size:15px}.mini .mh span{font-size:12px;color:#cde}
+.mini .mh b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini .mh span{font-size:11px;color:#cde;white-space:nowrap}
 .mini .mx{background:#333a55;border:1px solid #889;color:#fff;border-radius:8px;padding:4px 10px;font-size:13px}
 .mini .mb{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .mini .mf{padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 10px);background:#161c2e;border-top:1px solid #334;min-height:64px}
@@ -53,7 +54,7 @@ function frame(def, opts) {
 }
 // 結果画面。押すと閉じて結果を返す
 async function finish(f, res, note) {
-  f.body.textContent = ''; f.msg('');
+  f.body.textContent = ''; f.msg(''); f.root.querySelector('.mx').style.visibility = 'hidden';
   const box = mk('div', 'res'); box.appendChild(mk('div', 'rk', res.rank));
   box.appendChild(mk('div', '', `まちがい ${res.misses}回　${res.sec}秒`));
   if (res.extra) box.appendChild(mk('div', '', res.extra));
@@ -125,14 +126,15 @@ async function order(f, def) {
   if (def.rule) ruleBox(f.body, def.rule);
   const g = mk('div', 'grid'); g.style.gridTemplateColumns = 'repeat(2,1fr)'; f.body.appendChild(g);
   f.msg(def.hint || (def.reverse ? '大きい順にたたこう。' : '小さい順にたたこう。'));
+  let lockO = false;
   return new Promise(res => {
     const upd = () => f.stat(`${k}/${items.length}　まちがい ${misses}`); upd();
     items.forEach(it => {
       const d = mk('div', 'card', it.t); g.appendChild(d);
       d.onclick = async () => {
-        if (it.done) return;
+        if (it.done || lockO) return;
         if (it === want[k] || it.v === want[k].v) { it.done = true; k++; d.classList.add('got'); d.textContent = `${k}. ${it.t}${it.show ? '\n' + it.show : ''}`; d.style.whiteSpace = 'pre-wrap'; f.se('ok'); f.msg(it.why || ''); }
-        else { misses++; f.se('ng'); f.miss(it.kid); d.classList.add('bad'); f.msg(`× まだ早い。次は《${want[k].t}》。`); setTimeout(() => d.classList.remove('bad'), 400); }
+        else { misses++; f.se('ng'); f.miss(it.kid); d.classList.add('bad'); f.msg(`× まだ早い。次は《${want[k].t}》。`); lockO = true; setTimeout(() => { d.classList.remove('bad'); lockO = false; }, 600); }
         upd(); if (k === items.length) { await wait(900); res(result(f, misses, def.ranks || [0, 1, 2, 4])); }
       };
     });
@@ -177,24 +179,28 @@ function sokoLevel(f, def, L, li) {
       const X = b.x * cs, Y = b.y * cs, q = goalAt(b.x, b.y), ok = q && q.key === b.key, ng = q && !ok;
       g.fillStyle = ok ? '#3f8a50' : ng ? '#8a3f3f' : '#6a5a8a'; g.beginPath(); g.roundRect(X + 3, Y + 3, cs - 6, cs - 6, 6); g.fill();
       g.strokeStyle = '#0006'; g.beginPath(); g.moveTo(X + 4, Y + cs * .3); g.lineTo(X + cs - 4, Y + cs * .3); g.moveTo(X + 4, Y + cs * .7); g.lineTo(X + cs - 4, Y + cs * .7); g.stroke();
-      g.fillStyle = '#fff'; g.textAlign = 'center'; const t = b.t, n = t.length > 5 ? 2 : 1, fs = Math.floor(cs * (t.length > 8 ? .19 : .23)); g.font = `bold ${fs}px sans-serif`;
+      g.fillStyle = '#fff'; g.textAlign = 'center'; const t = b.t, n = t.length > 5 ? 2 : 1, fs = Math.max(10, Math.floor(cs * (t.length > 8 ? .19 : .23))); g.font = `bold ${fs}px sans-serif`;
       if (n === 1) g.fillText(t, X + cs / 2, Y + cs / 2 + fs / 3); else { const h = Math.ceil(t.length / 2); g.fillText(t.slice(0, h), X + cs / 2, Y + cs / 2 - 1); g.fillText(t.slice(h), X + cs / 2, Y + cs / 2 + fs); }
     });
     const X = px * cs + cs / 2, Y = py * cs + cs / 2; g.fillStyle = '#ffcf9a'; g.beginPath(); g.arc(X, Y - cs * .12, cs * .16, 0, 7); g.fill(); g.fillStyle = '#d33'; g.beginPath(); g.roundRect(X - cs * .2, Y + cs * .02, cs * .4, cs * .3, 4); g.fill();
     f.stat(`${li + 1}/${def.levels.length}面　動かした回数 ${moves}`);
   };
   return new Promise(res => {
+    let fin = false;
     const step = (dx, dy) => {
+      if (fin) return;
       const nx = px + dx, ny = py + dy; if (wall.has(nx + ',' + ny)) return;
       const b = boxAt(nx, ny);
       if (b) { const bx = nx + dx, by = ny + dy; if (wall.has(bx + ',' + by) || boxAt(bx, by)) return; hist.push({ px, py, b, bx: b.x, by: b.y }); b.x = bx; b.y = by; const q = goalAt(bx, by); if (q) { if (q.key === b.key) { f.se('ok'); f.msg(`○ 《${b.t}》は《${q.key}》。${b.why || ''}`); } else { f.se('ng'); f.msg(`× 《${b.t}》は《${q.key}》ではない。`); } } }
       else hist.push({ px, py });
       px = nx; py = ny; moves++; draw();
-      if (solved()) { setTimeout(() => res({ moves, resets }), 500); f.msg('全部、正しい場所に入った！'); }
+      if (solved()) { fin = true; document.removeEventListener('keydown', key); setTimeout(() => res({ moves, resets }), 500); f.msg('全部、正しい場所に入った！'); }
     };
     [['', null], ['↑', () => step(0, -1)], ['', null], ['←', () => step(-1, 0)], ['↓', () => step(0, 1)], ['→', () => step(1, 0)]].forEach(([t, fn]) => pad.appendChild(fn ? B(t, fn) : mk('span')));
-    const row = mk('div', 'row'); row.append(B('1手もどす', () => { const h = hist.pop(); if (!h) return; px = h.px; py = h.py; if (h.b) { h.b.x = h.bx; h.b.y = h.by; } moves++; draw(); }), B('やりなおす', () => { resets++; while (hist.length) { const h = hist.pop(); px = h.px; py = h.py; if (h.b) { h.b.x = h.bx; h.b.y = h.by; } } draw(); }));
+    const row = mk('div', 'row'); row.append(B('1手もどす', () => { const h = hist.pop(); if (!h) return; px = h.px; py = h.py; if (h.b) { h.b.x = h.bx; h.b.y = h.by; } moves = Math.max(0, moves - 1); draw(); }), B('やりなおす', () => { if (fin || !hist.length) return; resets++; while (hist.length) { const h = hist.pop(); px = h.px; py = h.py; if (h.b) { h.b.x = h.bx; h.b.y = h.by; } } draw(); }));
     f.body.append(pad, row);
+    const key = e => { const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (!d) return; if (!document.body.contains(cv)) { document.removeEventListener('keydown', key); return; } e.preventDefault(); step(...d); };
+    document.addEventListener('keydown', key);
     let sx = null, sy = null; cv.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
     cv.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return; if (Math.abs(dx) > Math.abs(dy)) step(Math.sign(dx), 0); else step(0, Math.sign(dy)); });
     f.msg(L.say || def.hint || '荷物を押して、札と同じ場所に入れよう。（矢印か、画面をなぞって動く）'); draw();
@@ -228,7 +234,7 @@ function placeRound(f, def, R, i, N) {
       g.textAlign = 'center';
       if (o.kind === 'line') { g.strokeStyle = '#ddd'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, o.y * sc); g.lineTo(cw, o.y * sc); g.stroke(); g.lineWidth = 1; g.fillStyle = '#eee'; g.font = 'bold 11px sans-serif'; g.textAlign = 'left'; g.fillText(o.t, 4, o.y * sc - 4); return; }
       g.fillStyle = o.color || '#ddd'; g.beginPath(); g.roundRect(o.x * sc - 13, o.y * sc - 11, 26, 22, 4); g.fill(); g.font = '15px sans-serif'; g.fillText(o.icon || '■', o.x * sc, o.y * sc + 5);
-      g.fillStyle = '#fff'; g.font = 'bold 11px sans-serif'; g.fillText(o.t, o.x * sc, o.y * sc + 24);
+      g.fillStyle = '#fff'; g.font = 'bold 11px sans-serif'; { const tw = g.measureText(o.t).width / 2 + 2; g.fillText(o.t, Math.min(cw - tw, Math.max(tw, o.x * sc)), o.y * sc + 24); }
     });
     if (sel) R.objs.forEach(o => { const d = distTo(o, sel), ok = d >= o.need; g.strokeStyle = ok ? '#7d7' : '#f66'; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(sel.x * sc, sel.y * sc); g.lineTo(o.kind === 'line' ? sel.x * sc : o.x * sc, o.y * sc); g.stroke(); g.setLineDash([]); const mx = (sel.x + (o.kind === 'line' ? sel.x : o.x)) / 2 * sc, my = (sel.y + o.y) / 2 * sc; g.fillStyle = '#000a'; g.fillRect(mx - 18, my - 9, 36, 16); g.fillStyle = reveal ? (ok ? '#9f9' : '#f99') : '#fff'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; g.fillText(Math.floor(d) + 'm', mx, my + 3); });
     R.spots.forEach(s => { const on = s === sel; g.fillStyle = s.used ? '#844' : on ? '#ffd76a' : '#4a7ad0'; g.beginPath(); g.arc(s.x * sc, s.y * sc, 12, 0, 7); g.fill(); g.fillStyle = '#000'; g.font = 'bold 13px sans-serif'; g.textAlign = 'center'; g.fillText(s.n, s.x * sc, s.y * sc + 5); });
@@ -237,11 +243,12 @@ function placeRound(f, def, R, i, N) {
   f.msg(def.hint || '候補地（A〜D）をたたくと、まわりまでの距離が出る。全部の保安距離を守れる場所に建てよう。');
   draw(false); if (window.__miniTest) window.__spots = R.spots.map(s => [s.x * sc, s.y * sc]);
   return new Promise(res => {
-    cv.addEventListener('pointerdown', e => { const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / sc, y = (e.clientY - b.top) / sc; const s = R.spots.find(s => Math.hypot(s.x - x, s.y - y) < 22 / sc); if (!s || s.used) return; sel = s; go.disabled = false; draw(false); f.msg(`候補地${s.n}：` + R.objs.map(o => `${o.t}まで${Math.floor(distTo(o, s))}m`).join('、')); });
+    let doneP = false;
+    cv.addEventListener('pointerdown', e => { if (doneP) return; const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / sc, y = (e.clientY - b.top) / sc; const s = R.spots.find(s => Math.hypot(s.x - x, s.y - y) < 22 / sc); if (!s || s.used) return; sel = s; go.disabled = false; draw(false); f.msg(`候補地${s.n}：` + R.objs.map(o => `${o.t}まで${Math.floor(distTo(o, s))}m`).join('、')); });
     go.onclick = async () => {
       if (!sel) return; draw(true);
       const bad = R.objs.filter(o => distTo(o, sel) < o.need);
-      if (!bad.length) { f.se('ok'); f.msg(`○ 候補地${sel.n}なら、どれも保安距離を守れている。`); go.disabled = true; await wait(1500); return res(miss); }
+      if (!bad.length) { doneP = true; f.se('ok'); f.msg(`○ 候補地${sel.n}なら、どれも保安距離を守れている。`); go.disabled = true; await wait(1500); return res(miss); }
       miss++; f.se('ng'); bad.forEach(o => f.miss(o.kid)); sel.used = true; f.msg('× ' + bad.map(o => `《${o.t}》とは《${o.need}m以上》必要（いまは${Math.floor(distTo(o, sel))}m）`).join('。') + '。'); sel = null; go.disabled = true; draw(false);
     };
   });
@@ -263,7 +270,7 @@ function minesRound(f, def, R, i, N) {
   const left = () => R.cells.filter(c => !c.done).length; if (window.__miniTest) window.__cells = R.cells;
   f.msg(def.hint || 'マスの中身を読んで、違反なら「🚩違反」、守れていれば「✓問題なし」でたたこう。');
   return new Promise(res => {
-    const upd = () => f.stat(`${i + 1}/${N}面　のこり ${left()}マス　まちがい ${miss}`); upd();
+    const upd = () => f.stat(`${i + 1}/${N}面 残り${left()} ミス${miss}`); upd();
     R.cells.forEach(c => {
       const d = mk('div', 'card', c.t); d.style.fontSize = '11px'; d.style.minHeight = '58px'; g.appendChild(d);
       d.onclick = async () => {

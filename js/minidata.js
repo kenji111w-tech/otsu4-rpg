@@ -25,7 +25,7 @@ function genHoan() {
     const round = { size: [W, H], objs, spots };
     // 候補地どうし・建物と近すぎないこと
     if (spots.some((s, i) => spots.some((u, j) => j > i && Math.hypot(s.x - u.x, s.y - u.y) < 14))) continue;
-    if (spots.some(s => objs.some(o => o.kind !== 'line' && Math.hypot(s.x - o.x, s.y - o.y) < 6))) continue;
+    if (spots.some(s => objs.some(o => o.kind !== 'line' && Math.hypot(s.x - o.x, s.y - o.y) < 11))) continue;
     if (objs.some((o, i) => objs.some((p, j) => j > i && o.kind !== 'line' && p.kind !== 'line' && Math.hypot(o.x - p.x, o.y - p.y) < 14))) continue;
     const ok = spots.filter(s => placeOk(round, s));
     // 正解はちょうど1つ。外れの候補地は、どれか1つの距離が「あと少し」足りない（惜しい）ものを含める
@@ -50,7 +50,7 @@ export const MINIS = [
       ...['重油', 'クレオソート油', 'グリセリン', 'アニリン', 'エチレングリコール'].map(t => ({ t, bin: '第3石油類', kid: 'K-PN-3' })),
       ...['ギヤー油', 'シリンダー油'].map(t => ({ t, bin: '第4石油類', kid: 'K-PN-4' })),
       { t: '発火点が100℃以下', bin: '特殊引火物', kid: 'K-PN-S' },
-      { t: '引火点が21℃未満', bin: '第1石油類', kid: 'K-PN-1' },
+      { t: '引火点が21℃未満（特殊引火物・アルコール類を除く）', bin: '第1石油類', kid: 'K-PN-1' },
       { t: '引火点が21℃以上70℃未満', bin: '第2石油類', kid: 'K-PN-2' },
       { t: '引火点が70℃以上200℃未満', bin: '第3石油類', kid: 'K-PN-3' },
       { t: '引火点が200℃以上250℃未満', bin: '第4石油類', kid: 'K-PN-4' },
@@ -93,8 +93,7 @@ export const MINIS = [
       ['水溶性の液体の火災', '耐アルコール泡', '水溶性の液体は泡を消してしまうので《耐アルコール泡》を使う。', 'H-SHO-TAIAL'],
       ['棒状の強化液', '普通火災にだけ使う', '強化液は《棒状》だと普通火災のみ。', 'P-SHO-KYOKA'],
       ['霧状の強化液', '油・電気の火災にも使える', '強化液は《霧状》にすれば油火災・電気火災にも使える。', 'P-SHO-KYOKA'],
-      ['泡消火剤', '電気火災には向かない', '泡は水分を含み《感電》のおそれがあるので電気火災に適さない。', 'P-SHO-C'],
       ['消火の原理', '燃焼の要素を1つ以上取り除く', '燃焼に必要な要素のうち《1つ以上》を取り除けば消える。', 'P-SHO-GENRI'],
     ],
-    after: '第4類の火災は《窒息》や《抑制》で消す（泡・二酸化炭素・ハロゲン化物・粉末・霧状の強化液など）。' },
+    after: '第4類の火災は《窒息》や《抑制》で消す（泡・二酸化炭素・ハロゲン化物・粉末・霧状の強化液など）。泡は感電のおそれがあるので電気火災には向かない。' },
 ];
