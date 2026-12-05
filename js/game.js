@@ -114,7 +114,8 @@ class Game {
     if (v === 'exam') { await this.examCenter(saved); return this.title(); }
     if (v === 'new') {
       if (saved) { const ok = await choose('前の冒険の記録（届出）は消えます。学習記録は残ります。', [{ label: 'はじめる', value: 1 }]); if (!ok) return this.title(); }
-      const name = ((await prompt('主人公の名前は？', { value: 'ユウ' })) || 'ユウ').slice(0, 8);
+      const nm = await prompt('主人公の名前は？', { value: 'ユウ' }); if (nm === null) return this.title();
+      const name = (nm || 'ユウ').slice(0, 8);
       this.state = this.newState(name);
       this.enterWorld();
       await this.opening();
@@ -960,7 +961,8 @@ class Game {
       const qs = run.ids.map(id => this.qById[id]).filter(Boolean), form = { ...FORMS.honban, set: run.set };
       await say(`本番模試（第${run.set}回）の途中です。続きから再開します。アプリを閉じていた間も時間は進んでいます。`);
       Learn.examMode = true; const r = await runExam(this.ui, qs, form, run); Learn.examMode = false;
-      if (!r.aborted) await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid)); return;
+      if (r.aborted) { await say('中断しました。この回は判定に数えません。'); return; }
+      await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid)); return;
     }
     const hist = Learn.d.mocks || [], nset = nextMockSet(this.questions);
     const items = Object.entries(FORMS).filter(([k]) => k !== 'retry' || (all && !nset)).map(([k, f]) => ({ label: f.name, value: k, disabled: k === 'honban' && (!all || !nset), note: k === 'honban' ? (!all ? '物語をクリアすると受けられます' : nset ? `第${nset}回` : '6回分を受け終えました') : k === 'retry' ? '判定には数えません' : '' }));
@@ -968,7 +970,7 @@ class Game {
     const v = await choose('どれを受けますか？', items); if (!v) return;
     if (v === 'hist') { await say(['【これまでの模試】'].concat(hist.slice(-10).map(h => `${h.day} ${h.form}：` + Object.entries(h.by).map(([sj, x]) => `${sj}${x.ok}/${x.n}`).join('・') + (h.pass ? '　合格' : '　不合格')))); return this.examCenter(saved); }
     const form = v === 'honban' ? { ...FORMS.honban, set: nset } : FORMS[v];
-    if (v === 'retry') { const ok = await choose('再挑戦模試は、模試専用問題のうち前回から30日以上たった問題を中心に35問を組みます。既出の問題を含むので、推奨条件の判定には数えません。始めますか？', [{ label: '始める', value: 1 }]); if (!ok) return; Learn.examMode = true; Learn.subject = '模試'; const r = await runExam(this.ui, buildRetry(this.questions), FORMS.retry); Learn.examMode = false; await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid)); return; }
+    if (v === 'retry') { const ok = await choose('再挑戦模試は、模試専用問題のうち前回から30日以上たった問題を中心に35問を組みます。既出の問題を含むので、推奨条件の判定には数えません。始めますか？', [{ label: '始める', value: 1 }]); if (!ok) return; Learn.examMode = true; Learn.subject = '模試'; const r = await runExam(this.ui, buildRetry(this.questions), FORMS.retry); Learn.examMode = false; if (r.aborted) { await say('やめました。この回は記録していません。'); return; } await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid)); return; }
     if (v === 'honban') { const ok = await choose(`本番模試 第${nset}回。模試専用の問題35問を2時間で解きます。途中でアプリを閉じても時間は進み、開き直すと続きから再開します。中断すると判定に数えません。2時間とれますか？`, [{ label: '始める', value: 1 }]); if (!ok) return;
       const qs = this.questions.filter(q => q.pool === 'mock' && q.mock_set === nset); Learn.examMode = true; Learn.subject = '模試';
       const r = await runExam(this.ui, qs, form); Learn.examMode = false; if (r.aborted) { await say('中断しました。この回は判定に数えません。'); return; } await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid)); return; }
@@ -980,6 +982,7 @@ class Game {
     Learn.examMode = true; Learn.subject = '模試';
     const r = await runExam(this.ui, buildExam(pool, form), form);
     Learn.examMode = false;
+    if (r.aborted) { await say('やめました。この回は記録していません。'); return; }
     await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid));
   }
   areaOf(kid) { const it = (this._syl || []).find(x => (x.kid_prefixes || []).some(p => kid.startsWith(p))); return it ? `${it.area}` : 'その他'; }

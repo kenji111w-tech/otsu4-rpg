@@ -82,6 +82,7 @@ export function runExam(layer, qs, form, resume = null) {
       const bk = el('button', 'exbtn', '問題に戻る'); bk.onclick = show;
       const fin = el('button', 'exbtn exfin', '採点する'); fin.onclick = async () => { const un = ans.filter(a => a === null).length; const ok = await choose(un ? `未回答が${un}問あります。採点しますか？（未回答は不正解）` : '採点しますか？', [{ label: '採点する', value: 1 }]); if (ok) end(false); };
       if (form.mock) { const ab = el('button', 'exbtn', '中断'); ab.onclick = async () => { const ok = await choose('中断すると、この回は判定に数えず、問題を見たので使用済みになります。中断しますか？', [{ label: '中断する', value: 1 }]); if (ok) end(false, true); }; nav.append(ab); }
+      else { const ab = el('button', 'exbtn', 'やめる'); ab.onclick = async () => { const ok = await choose('やめると、この回は採点も記録もしません。やめますか？', [{ label: 'やめる', value: 1 }]); if (ok) end(false, true); }; nav.append(ab); }
       nav.append(bk, fin);
     };
     let done = false;

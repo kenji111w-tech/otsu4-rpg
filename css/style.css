@@ -50,6 +50,7 @@ textarea.inp { height: 160px; }
 .cmd { display: grid; grid-template-columns: 1fr 1fr; }
 .cmd .title { grid-column: 1 / -1; }
 .titlemenu { bottom: 22%; }
+.titlemenu .note { word-break: keep-all; }
 .titlescr { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, #4a2a1a, #101020 70%); text-align: center; padding-top: 18dvh; z-index: 5; }
 .titlescr .logo { font-size: 52px; font-weight: 800; letter-spacing: .05em; color: #ffd76a; text-shadow: 0 0 18px #ff7a1e, 3px 3px 0 #7a1d18; }
 .titlescr .sub { font-size: 20px; margin-top: 6px; } .titlescr .ver { font-size: 11px; color: #aab; margin-top: 10px; }
@@ -104,6 +105,7 @@ textarea.inp { height: 160px; }
 .choice.erased { opacity: .25; text-decoration: line-through; pointer-events: none; }
 /* 試験センター（模擬試験） */
 .exam { top: calc(8px + env(safe-area-inset-top)); bottom: calc(8px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; z-index: 40; border-color: #9ad0ff; }
+.exam ~ .menu { z-index: 45; } /* 模試の画面の上に確認を出す */
 .exhead { display: flex; justify-content: space-between; font-size: 13px; color: #cde; margin-bottom: 8px; gap: 8px; }
 .extime { color: #ffd76a; font-weight: bold; white-space: nowrap; }
 .exbody { flex: 1; overflow-y: auto; }
