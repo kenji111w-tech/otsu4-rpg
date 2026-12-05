@@ -260,7 +260,7 @@ function minesRound(f, def, R, i, N) {
   const g = mk('div', 'grid'); g.style.gridTemplateColumns = `repeat(${R.w},1fr)`; f.body.appendChild(g);
   const row = mk('div', 'row'), bf = mk('button', 'btn ok', '🚩 違反'), bo = mk('button', 'btn', '✓ 問題なし'); row.append(bf, bo); f.body.appendChild(row);
   const setMode = m => { mode = m; bf.classList.toggle('ok', m === 'flag'); bo.classList.toggle('ok', m === 'safe'); }; bf.onclick = () => setMode('flag'); bo.onclick = () => setMode('safe');
-  const left = () => R.cells.filter(c => !c.done).length;
+  const left = () => R.cells.filter(c => !c.done).length; if (window.__miniTest) window.__cells = R.cells;
   f.msg(def.hint || 'マスの中身を読んで、違反なら「🚩違反」、守れていれば「✓問題なし」でたたこう。');
   return new Promise(res => {
     const upd = () => f.stat(`${i + 1}/${N}面　のこり ${left()}マス　まちがい ${miss}`); upd();
