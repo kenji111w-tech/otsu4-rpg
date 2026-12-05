@@ -119,12 +119,12 @@ async function sort(f, def) {
   });
 }
 
-// ── ならべ替え：items [{t, v}] を v の小さい順（def.desc なら大きい順）にたたく
+// ── ならべ替え：items [{t, v}] を v の小さい順（def.reverse なら大きい順）にたたく
 async function order(f, def) {
-  const items = shuf(def.items).slice(0, def.n || 6), want = items.slice().sort((a, b) => def.desc ? b.v - a.v : a.v - b.v); let k = 0, misses = 0;
+  const items = shuf(def.items).slice(0, def.n || 6), want = items.slice().sort((a, b) => def.reverse ? b.v - a.v : a.v - b.v); let k = 0, misses = 0;
   if (def.rule) ruleBox(f.body, def.rule);
   const g = mk('div', 'grid'); g.style.gridTemplateColumns = 'repeat(2,1fr)'; f.body.appendChild(g);
-  f.msg(def.hint || (def.desc ? '大きい順にたたこう。' : '小さい順にたたこう。'));
+  f.msg(def.hint || (def.reverse ? '大きい順にたたこう。' : '小さい順にたたこう。'));
   return new Promise(res => {
     const upd = () => f.stat(`${k}/${items.length}　まちがい ${misses}`); upd();
     items.forEach(it => {
