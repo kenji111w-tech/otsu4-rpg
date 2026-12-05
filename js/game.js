@@ -9,6 +9,8 @@ import { Field } from './field.js';
 import { Field3D, dir8, Gfx } from './field3d.js';
 import { loadAssets, drawEnemySoft, drawEnemySilhouette, enemyKeywords } from './art.js';
 import { Battle } from './battle.js';
+import { runMini } from './mini.js';
+import { MINIS } from './minidata.js';
 import { FORMS, examPool, buildExam, runExam, showResult, nextMockSet, buildRetry, applyConfig } from './exam.js';
 
 const BASE = {
@@ -22,7 +24,7 @@ class Game {
     setupNative(); await restoreNativeStore(); // アプリ版：端末の保存領域から記録を戻す
     const [w, qd] = await Promise.all([fetch('data/world.json').then(r => r.json()), fetch('data/questions.json').then(r => r.json())]);
     this.world = w; this.questions = qd.questions; this.dataVersion = qd.data_version;
-    this.qById = {}; this.questions.forEach(q => this.qById[q.id] = q);
+    this.qById = {}; this.questions.forEach(q => this.qById[q.id] = q); this.qByKid = new Set(this.questions.map(q => q.knowledge_id));
     this.ui = $('#ui'); initUI(this.ui);
     Learn.init(this.questions, this.dataVersion); Learn.startClock();
     this.buildKidEnemy();
@@ -749,6 +751,7 @@ class Game {
     if (S.doc && !(s.docs || (s.docs = [])).includes(S.doc)) { s.docs.push(S.doc); await say([`大事なもの「${S.doc}」を手に入れた！`, [G, S.doc === '許可書' ? '設置の許可を受けた証です。次は工事、そして完成検査。手続きには順番があります。' : '完成検査で基準に適合していると認められた証です。これでようやく使い始められます。']]); }
     if (S.clue) { const c = (s.clues = s.clues || {})[id.split('-')[0]] = (s.clues[id.split('-')[0]] || []); if (!c.includes(S.clue.name)) { c.push(S.clue.name); await say([`手がかり「${S.clue.name}」を手に入れた！`, [G, hl(S.clue.text)]]); } }
     if (S.boss && M && M.after) { s.flags['solved_' + town0] = true; await say(M.after.map(l => Array.isArray(l) ? [l[0], hl(l[1])] : l)); }
+    { const nm = MINIS.find(m => m.unlock === id); if (nm) { Sound.se('heal'); await say([`メニューの「あそびば」に、ミニゲーム「${nm.name}」が増えた！`, `${nm.desc}。いつでも遊べる。`]); } }
     if (S.boss && id[0] === 'R') return this.fireClear(id);
     if (S.boss) { await ({ 'L1-boss': () => this.ending(), 'L2-boss': () => this.ending2(), 'L3-boss': () => this.ending3(), 'D1-boss': () => this.ending4(), 'D2-boss': () => this.ending5(), 'D3-boss': () => this.ending6(), 'P1-boss': () => this.ending7(), 'P2-boss': () => this.ending8(), 'P3-boss': () => this.ending9(), 'P4-boss': () => this.ending10(), 'H1-boss': () => this.ending11(), 'H2-boss': () => this.ending12(), 'H3-boss': () => this.ending13(), 'H4-boss': () => this.ending14(), 'H5-boss': () => this.ending15(), 'H6-boss': () => this.ending16(), 'H7-boss': () => this.ending17(), 'H8-boss': () => this.ending18(), 'F-boss': () => this.finalBoss() })[id](); Sound.bgm(this.mapBgm()); return; } // しんみりした曲などのあとは、その場所の曲にもどす
     // ホアンの確認：そのステージの五肢択一から2問（未出題を優先）
@@ -797,7 +800,7 @@ class Game {
       while (true) {
         const v = await choose('メニュー', [
           { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まものあて', value: 'mg', note: 'シルエットで名前当て' }, { label: 'せってい', value: 'set' }]);
+          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'あそびば', value: 'mg', note: 'ミニゲームで数字や組み合わせを覚える' }, { label: 'せってい', value: 'set' }]);
         if (!v) break;
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
         if (v === 'nk') await this.mates();
@@ -806,10 +809,28 @@ class Game {
         if (v === 'rec') await this.recordScreen(); // メニューからは成長指標だけ
         if (v === 'weak') await this.weakReport(false);
         if (v === 'zk') { const z = this.state.zukan; const ks = Object.keys(z).filter(k => z[k].defeated); await say(ks.length ? ks.map(k => `${this.world.enemies[k].name}（倒した数 ${z[k].defeated}）弱点：${z[k].weak || '？（物質識別で見抜くと記録される）'}`) : 'まだ魔物を倒していない。'); }
-        if (v === 'mg') await this.monsterQuiz();
+        if (v === 'mg') await this.playground();
         if (v === 'set') { const r = await this.settings(); if (r) { this.field.busy = false; return this.title(); } }
       }
     } finally { this.field.busy = false; }
+  }
+  // あそびば：ボスを倒すと開くミニゲーム。開いたものはいつでも遊べる
+  miniOpen(M) { return !M.unlock || !!(this.state && this.state.cleared[M.unlock]); }
+  async playground() {
+    const s = this.state; s.miniBest = s.miniBest || {};
+    while (true) {
+      const items = [{ label: 'まものあて', value: 'mg', note: `シルエットで名前当て${s.mgBest ? `（最高 ${s.mgBest}点）` : ''}` }].concat(MINIS.map(M => {
+        const open = this.miniOpen(M), b = s.miniBest[M.id], st = this.world.stages[M.unlock];
+        return { label: open ? M.name : '？？？', value: M.id, disabled: !open, note: open ? `${M.desc}${b ? `（最高 ${b.rank}・${b.score}点）` : ''}` : `「${st ? st.name : M.unlock}」のボスを倒すと遊べる` };
+      }));
+      const v = await choose('あそびば', items); if (!v) return;
+      if (v === 'mg') { await this.monsterQuiz(); continue; }
+      const M = MINIS.find(m => m.id === v);
+      const r = await runMini(M, { se: n => Sound.se(n), onMiss: kid => { if (this.qByKid && this.qByKid.has(kid)) { Learn.updateReview(kid, { correct: false }); Learn.save(); } } });
+      if (!r) { toast('途中でやめた（記録はしない）'); continue; }
+      const b = s.miniBest[v];
+      if (!b || r.score > b.score) { s.miniBest[v] = { rank: r.rank, score: r.score }; this.dirty = true; toast(`★新記録 ${r.rank}・${r.score}点（届出で保存）`, 2200); }
+    }
   }
   // まものあて：倒した魔物のシルエットとヒント（札の言葉）から名前を当てる。10問
   async monsterQuiz() {
