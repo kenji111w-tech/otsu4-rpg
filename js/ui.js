@@ -85,6 +85,8 @@ export function choose(title, items, { cancel = true, cls = '' } = {}) {
       p.appendChild(b);
     });
     if (cancel) { const c = el('button', 'item cancel', 'もどる'); c.onclick = () => { close(p); res(null); }; p.appendChild(c); }
+    // 項目が多くてスクロールできるときは、下に「まだある」目印を出す
+    requestAnimationFrame(() => { if (p.scrollHeight <= p.clientHeight + 4) return; const m = el('div', 'more', '▼ 下にもあります'); p.appendChild(m); const upd = () => m.classList.toggle('hide', p.scrollTop + p.clientHeight >= p.scrollHeight - 30); p.addEventListener('scroll', upd, { passive: true }); upd(); });
   });
 }
 

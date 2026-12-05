@@ -39,6 +39,8 @@ button { font: inherit; color: inherit; }
 @keyframes blink { 50% { opacity: .2; } }
 .menu { bottom: calc(10px + env(safe-area-inset-bottom)); max-height: 72dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
 .menu .mhead { position: sticky; top: -12px; z-index: 2; display: flex; align-items: flex-start; gap: 8px; background: inherit; padding-top: 2px; }
+.menu .more { position: sticky; bottom: -12px; margin: -6px -14px -12px; padding: 14px 6px 6px; text-align: center; font-size: 12px; color: #ffd76a; background: linear-gradient(rgba(11,11,24,0), #0b0b18 55%); pointer-events: none; }
+.menu .more.hide { visibility: hidden; }
 .menu .mhead .title { flex: 1; margin-bottom: 0; }
 .xclose { flex: none; font-size: 14px; padding: 6px 12px; border-radius: 10px; border: 1px solid #556; background: #2a2a3a; color: #fff; }
 .xclose:active { background: #44446a; }
