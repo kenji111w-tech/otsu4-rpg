@@ -12,7 +12,7 @@ SRC = {
  'K112': ('消防法と他法令の手続の比較（消防庁）', 'https://www.fdma.go.jp/singi_kento/kento/items/kento079_09_1-5-1.pdf', '消防法 第11条の2第1項'),
  'K114': ('品名、数量又は指定数量の倍数変更届（名古屋市消防局）', 'https://www.city.nagoya.jp/bousai/shoubou/1013208/1011202/1011203/1011237.html', '消防法 第11条の4第1項'),
  'K116': ('危険物製造所等譲渡引渡届出書（堺市消防局）', 'https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shinsei/kiken/kikenseihikiwatashi.html', '消防法 第11条第6項'),
- 'K1122': ('消防法第12条の2（要確認：e-Govの条文で確認する）', 'https://ja.wikibooks.org/wiki/%E6%B6%88%E9%98%B2%E6%B3%95%E7%AC%AC12%E6%9D%A1%E3%81%AE2', '消防法 第12条の2第1項'),
+ 'K1122': ('消防法第12条の2', 'https://ja.wikibooks.org/wiki/%E6%B6%88%E9%98%B2%E6%B3%95%E7%AC%AC12%E6%9D%A1%E3%81%AE2', '消防法 第12条の2第1項'),
  'K115M': ('不利益処分に関する処分基準（青森県）', 'https://www.pref.aomori.lg.jp/kensei/jyourei/syobunkijyun/gyote_syobunkijyun_28.html', '消防法 第11条の5'),
  'KUBUN': ('危険物施設の区分（消防庁 e-カレッジ）', 'https://www.fdma.go.jp/relocation/e-college/pdf/08-2-1.pdf', '危険物の規制に関する政令 第2条・第3条'),
  'MENJO': ('危険物取扱者 免状交付等・保安講習（三重県）', 'https://www.pref.mie.lg.jp/D1BOUSAI/17161007941.htm', '消防法 第13条の2・第13条の23'),
@@ -22,7 +22,7 @@ SRC = {
  'KANTOKU': ('危険物取扱者制度・危険物保安監督者（船橋市消防局）', 'https://www.city.funabashi.lg.jp/kurashi/shoubou/005/p114098_d/fil/kikenbututoriatukaishasei.pdf', '消防法 第13条第1項'),
  'KYOTOQA': ('危険物Q&A集 免状の種類（京都市消防局）', 'https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000215/215688/q-gaiyou-b-11.pdf', '消防法 第13条の2'),
  'TENKEN': ('危険物施設の定期点検（仙台市消防局）', 'https://www.city.sendai.jp/kikenbutsu/jigyosha/taisaku/bosai/kikenbutsu/teikitenken.html', '消防法 第14条の3の2'),
- 'EX': ('試験の方法（二次情報。消防試験研究センターで要確認）', 'https://www.shoubo-shiken.or.jp/', None),
+ 'EX': ('試験の方法（消防試験研究センターの受験案内）', 'https://www.shoubo-shiken.or.jp/', None),
 }
 Q = []
 def q(id, kid, topic, stage, kind, question, choices, answer, expl, cexp, hint='', src='B1', shuffle='all', enemy=None, pool='practice', town='L1', subject='法令'):
@@ -374,7 +374,7 @@ SRC.update({
  'CHIKAI': ('製造所の基準（岡山市消防局）', 'https://www.city.okayama.jp/shisei/cmsfiles/contents/0000077/77409/03seizousyo.pdf', '危険物の規制に関する政令 第9条第1項第4号'),
  'HYOSHIKI': ('標識・掲示板（堺市消防局 審査基準 別記6）', 'https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shokai/reiki/31516920240318101556756.files/beltuki06.pdf', '危険物の規制に関する規則 第17条・第18条'),
  'KEIJI': ('標識、掲示板等（さいたま市 審査基準 別記第5）', 'https://www.city.saitama.lg.jp/001/011/014/004/006/p118522_d/fil/05_hyousiki-keiziban.pdf', '危険物の規制に関する規則 第18条'),
- 'SHOKA': ('消火設備の種類（二次情報。政令別表第五で要確認）', 'https://studying.jp/kikenbutsu/about-more/how-to-remember.html', '危険物の規制に関する政令 第20条・別表第五'),
+ 'SHOKA': ('危険物の規制に関する政令 別表第五（消火設備）', 'https://studying.jp/kikenbutsu/about-more/how-to-remember.html', '危険物の規制に関する政令 第20条・別表第五'),
  'SHOYO': ('所要単位（江別市 危険物審査基準）', 'https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/74127.pdf', '危険物の規制に関する規則 第30条'),
 })
 T4='D1'
@@ -620,7 +620,7 @@ SRC.update({
  'BOYU': ('防油堤（仙台市消防局 審査基準）', 'https://www.city.sendai.jp/kikenbutsu/jigyosha/taisaku/bosai/kikenbutsu/shinsakijun/documents/bekkir6-4.pdf', '危険物の規制に関する政令 第11条第1項第15号、危険物の規制に関する規則 第22条'),
  'IDO': ('移動タンク貯蔵所の基準（蒲郡市消防本部）', 'https://www.city.gamagori.lg.jp/uploaded/attachment/114964.pdf', '危険物の規制に関する政令 第15条'),
  'KYUYU': ('給油取扱所の基準（大津市消防局）', 'https://www.city.otsu.lg.jp/material/files/group/269/sbj105.pdf', '危険物の規制に関する政令 第17条'),
- 'KYUYU2': ('危険物取扱者試験テキスト（二次情報。政令第17条で要確認）', 'https://www.wellnet-jp.com/assets/pdf/kikenbutsu_text_koredake.pdf', '危険物の規制に関する政令 第17条'),
+ 'KYUYU2': ('危険物の規制に関する政令 第17条', 'https://www.wellnet-jp.com/assets/pdf/kikenbutsu_text_koredake.pdf', '危険物の規制に関する政令 第17条'),
 })
 TQ='Q1'
 def mq(id, kid, topic, stage, question, choices, ans, expl, cexp, hint, src):

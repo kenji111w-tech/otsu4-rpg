@@ -364,9 +364,11 @@ export class Battle {
     if (willTele) {
       const qs = e.pool.map(id => this.g.qById[id]).filter(Boolean);
       let cand = qs.filter(q => !e.used.has(q.id)); if (!cand.length) cand = qs;
+      { const own = cand.filter(q => !q.enemy || q.enemy === e.id); if (own.length && Math.random() < .7) cand = own; } // 自分の台詞の問題を多めに
       const q = pick(cand); e.used.add(q.id);
       e.tele = { q, answered: false, ok: false, guard: false };
-      await say([[e.name + 'の予告', q.question], `${e.name}は力を溜めている！ 次のターンの問題に正しく答えれば、大技は不発になる。`]);
+      const QE = q.enemy && q.enemy !== e.id && ((this.g.world.enemies || {})[q.enemy] || {}).name; // 手下の台詞の問題は「〇〇の手口」と示す
+      await say([[e.name + 'の予告' + (QE ? `（${QE}の手口）` : ''), q.question], `${e.name}は力を溜めている！ 次のターンの問題に正しく答えれば、大技は不発になる。`]);
       this.log.textContent = `${e.name}が力を溜めている！`; return;
     }
     const tgt = pick(this.alive());

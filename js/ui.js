@@ -12,7 +12,7 @@ const close = p => p.remove();
 // 会話・ナレーション。lines: [[話者, 文], ...] または文字列
 // 《》でかこんだ所を、目立つ色で表示する（重要な所のハイライト）
 function markText(box, text) {
-  String(text).replace(/》《/g, '》、《').split(/(《[^》]*》)/).forEach(part => { // 光る所が続くときは「、」で区切る
+  String(text).split(/(《[^》]*》)/).forEach(part => {
     if (part.startsWith('《') && part.endsWith('》')) box.appendChild(el('span', 'hl', part.slice(1, -1)));
     else if (part) box.appendChild(document.createTextNode(part));
   });

@@ -141,12 +141,12 @@ class Game {
   }
   roadmapLines() {
     const T = Learn.d.time.bySubject || {};
-    return [['導入', 3], ['法令', 17], ['物理・化学', 13], ['性質・消火', 13], ['弱点復習', 7], ['模擬試験', 14], ['最終確認', 3]].map(([k, h]) => `${k} ${fmtMin(T[k] || 0)}／${h}時間`);
+    return [['導入', 2], ['法令', 12], ['物理・化学', 9], ['性質・消火', 9], ['弱点復習', 5], ['模擬試験', 10], ['最終確認', 3]].map(([k, h]) => `${k} ${fmtMin(T[k] || 0)}／${h}時間`);
   }
   async homeReport() {
     const st = Learn.stats(); const lines = [];
     lines.push(`今日の学習時間：${fmtMin(Learn.d.time.byDay[studyDay()] || 0)}／今週：${fmtMin(Learn.weekSeconds())}／累計：${fmtMin(Learn.d.time.total)}`);
-    lines.push('ロードマップ（目安70時間）：' + this.roadmapLines().slice(0, 2).join('、'));
+    lines.push('ロードマップ（目安50時間）：' + this.roadmapLines().slice(0, 2).join('、'));
     lines.push(st.due ? `復習の時期が来た知識が${st.due}こあります。草原に「復活した魔物」として現れます。` : '今日の復習はありません。');
     const lb = Learn.d.lastBackup; const days = lb ? Math.floor((Date.now() - new Date(lb)) / 86400e3) : null;
     if (st.answers > 0 && (days == null || days >= 14)) lines.push('しばらくバックアップをしていません。消防署の窓口の「バックアップ」から書き出しておくと安心です。');
@@ -366,7 +366,7 @@ class Game {
       ['ケミ', '理由がわかれば、こわさの正体も見えるわ。'],
       ['セキユ', '知っていれば防げる。それを、ずっと覚えておくよ。'],
       '――エピローグ――',
-      '数日後。ユウは村に戻り、本物の試験に向けて最後の仕上げを始めた。',
+      `数日後。${n}は村に戻り、本物の試験に向けて最後の仕上げを始めた。`,
       ['ショウボウ老師', '試験センターで、本番と同じ形の「模擬試験」が受けられるようになったぞ。法令15問、物理・化学10問、性質・消火10問。科目ごとに6割で合格じゃ。'],
       ['ショウボウ老師', '苦手な問題は、宿屋の手紙と「にがて」で何度でも復習できる。合格の日まで、気をゆるめるでないぞ。'],
       ['ショウボウ老師', '試験センターは、タイトル画面から行けるぞ。'],
@@ -454,7 +454,7 @@ class Game {
       ['セキユ', 'やったな……。第4類の共通の性質、7つの品名、それに事故を防ぐ知恵。危険物の国は、これで取り戻した。'],
       ['セキユ', `${n}。おれはこの国に残って、親父の店を建て直す。今度は、油のしみたぼろ布なんか、ぜったいにためこまねえ店にな。`],
       ['セキユ', 'だが、おまえが本当の試練に挑むときは、かならず駆けつける。ホアンも、ケミも、きっと同じ気持ちだ。'],
-      'セキユが拳を突き出した。ユウも拳を合わせた。',
+      `セキユが拳を突き出した。${n}も拳を合わせた。`,
       '――第3章「危険物の国」完。',
       ['ショウボウ老師', '（どこからか声が響く）よくぞここまで来た。法令、物理・化学、そして危険物。3つの国の知恵がそろったな。'],
       ['ショウボウ老師', '……だが、この国々に炎をもたらした「エンジョウ」は、まだ試練の塔の上におる。あやつの正体については、わしからも話さねばならんことがある。'],
@@ -725,10 +725,10 @@ class Game {
     }
     if (S.boss) { // ボス戦の前の作戦会議：この町で学んだ要点とボスの弱点の手がかり
       const town = id.split('-')[0];
-      const pts = Object.entries(this.world.stages).filter(([k, X]) => k.startsWith(town + '-') && !X.boss).map(([, X]) => X.core ? X.core[0][1] : X.lesson[X.lesson.length - 1][1]);
+      const pts = Object.entries(this.world.stages).filter(([k, X]) => k.startsWith(town + '-') && !X.boss).map(([, X]) => X.core ? X.core[0] : X.lesson[X.lesson.length - 1]); // [話す人, 台詞] のまま（ほかの人の台詞を案内役が言わない）
       const E = this.world.enemies[S.enemy];
       const c = await choose(`${G}「ボスに挑む前に、作戦会議をしますか？」`, [{ label: '作戦会議をする', value: 1 }, { label: 'すぐに挑む', value: 2 }], { cancel: false });
-      if (c === 1) await say([[G, 'この町で学んだことを振り返りましょう。']].concat(pts.map(p => [G, hl(p)])).concat([[G, `${E.name}の弱点は「${E.weak}」に関わる知識のはずです。予告が出たら、落ち着いて思い出しましょう。`]]));
+      if (c === 1) await say([[G, 'この町で学んだことを振り返りましょう。']].concat(pts.map(p => [p[0] || G, hl(p[1])])).concat([[G, `${E.name}の弱点は「${E.weak}」に関わる知識のはずです。予告が出たら、落ち着いて思い出しましょう。`]]));
     }
     if (id === 'F-4') Sound.bgm('sad'); // 老師の告白
     Learn.subject = id[0] === 'P' ? '物理・化学' : id[0] === 'H' ? '性質・消火' : id[0] === 'F' ? '総合' : id[0] === 'R' ? '火の国（他類）' : '法令';
@@ -752,9 +752,10 @@ class Game {
     if (S.doc && !(s.docs || (s.docs = [])).includes(S.doc)) { s.docs.push(S.doc); await say([`大事なもの「${S.doc}」を手に入れた！`, [G, S.doc === '許可書' ? '設置の許可を受けた証です。次は工事、そして完成検査。手続きには順番があります。' : '完成検査で基準に適合していると認められた証です。これでようやく使い始められます。']]); }
     if (S.clue) { const c = (s.clues = s.clues || {})[id.split('-')[0]] = (s.clues[id.split('-')[0]] || []); if (!c.includes(S.clue.name)) { c.push(S.clue.name); await say([`手がかり「${S.clue.name}」を手に入れた！`, [G, hl(S.clue.text)]]); } }
     if (S.boss && M && M.after) { s.flags['solved_' + town0] = true; await say(M.after.map(l => Array.isArray(l) ? [l[0], hl(l[1])] : l)); }
-    { const nm = MINIS.find(m => m.unlock === id); if (nm) { Sound.se('heal'); await say([`メニューの「あそびば」に、ミニゲーム「${nm.name}」が増えた！`, `${nm.desc}。いつでも遊べる。`]); } }
+    const miniNote = async () => { const nm = MINIS.find(m => m.unlock === id); if (nm) { Sound.se('heal'); await say([`メニューの「あそびば」に、ミニゲーム「${nm.name}」が増えた！`, `${nm.desc}。いつでも遊べる。`]); } }; // あそびばの知らせ（ボスのときはエンディングの後）
+    if (!S.boss || id[0] === 'R') await miniNote();
     if (S.boss && id[0] === 'R') return this.fireClear(id);
-    if (S.boss) { await ({ 'L1-boss': () => this.ending(), 'L2-boss': () => this.ending2(), 'L3-boss': () => this.ending3(), 'D1-boss': () => this.ending4(), 'D2-boss': () => this.ending5(), 'D3-boss': () => this.ending6(), 'P1-boss': () => this.ending7(), 'P2-boss': () => this.ending8(), 'P3-boss': () => this.ending9(), 'P4-boss': () => this.ending10(), 'H1-boss': () => this.ending11(), 'H2-boss': () => this.ending12(), 'H3-boss': () => this.ending13(), 'H4-boss': () => this.ending14(), 'H5-boss': () => this.ending15(), 'H6-boss': () => this.ending16(), 'H7-boss': () => this.ending17(), 'H8-boss': () => this.ending18(), 'F-boss': () => this.finalBoss() })[id](); Sound.bgm(this.mapBgm()); return; } // しんみりした曲などのあとは、その場所の曲にもどす
+    if (S.boss) { await ({ 'L1-boss': () => this.ending(), 'L2-boss': () => this.ending2(), 'L3-boss': () => this.ending3(), 'D1-boss': () => this.ending4(), 'D2-boss': () => this.ending5(), 'D3-boss': () => this.ending6(), 'P1-boss': () => this.ending7(), 'P2-boss': () => this.ending8(), 'P3-boss': () => this.ending9(), 'P4-boss': () => this.ending10(), 'H1-boss': () => this.ending11(), 'H2-boss': () => this.ending12(), 'H3-boss': () => this.ending13(), 'H4-boss': () => this.ending14(), 'H5-boss': () => this.ending15(), 'H6-boss': () => this.ending16(), 'H7-boss': () => this.ending17(), 'H8-boss': () => this.ending18(), 'F-boss': () => this.finalBoss() })[id](); await miniNote(); Sound.bgm(this.mapBgm()); return; } // しんみりした曲などのあとは、その場所の曲にもどす
     // ホアンの確認：そのステージの五肢択一から2問（未出題を優先）
     const done = new Set(Learn.d.answers.map(a => a.qid));
     const [town, sn] = id.split('-');
@@ -1058,7 +1059,7 @@ class Game {
       `学習時間：今日 ${fmtMin(Learn.d.time.byDay[studyDay()] || 0)}／今週 ${fmtMin(Learn.weekSeconds())}／累計 ${fmtMin(Learn.d.time.total)}`,
       `判断・解答 ${st.answers}回（正しい ${st.correct}回・${st.rate}%）／迷った ${st.unsure}回／ヒント ${st.hint}回`,
       `今日の復習：${st.due}こ${st.held ? `／保留の記録 ${st.held}件` : ''}`,
-      'ロードマップの進み具合（目安70時間）：\n' + this.roadmapLines().join('\n'),
+      'ロードマップの進み具合（目安50時間）：\n' + this.roadmapLines().join('\n'),
     ]);
   }
   async settings() {
@@ -1114,7 +1115,7 @@ class Game {
     if (p.error) return say(p.error);
     const ok = await choose('この内容で上書きしますか？\n' + p.summary, [{ label: '先に今のデータを書き出してから上書き', value: 'bk' }, { label: '上書きする', value: 'ow' }]);
     if (!ok) return;
-    if (ok === 'bk') { const a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = `otsu4rpg-before-import-${studyDay()}.json`; document.body.appendChild(a); a.click(); a.remove(); }
+    if (ok === 'bk') { const fn = `otsu4rpg-before-import-${studyDay()}.json`; if (isNative()) await shareBackupFile(fn, text); else { const a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); } }
     const held = Learn.applyImport(p.ok);
     await say([`読み込みました。${held ? `問題データにない記録 ${held}件は「保留」にしました。` : ''}`, 'タイトルにもどります。']);
     return 'reset';
