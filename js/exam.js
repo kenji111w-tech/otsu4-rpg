@@ -145,7 +145,7 @@ export function buildRetry(questions) {
   const last = {}; for (const a of Learn.d.answers) if (a.mode === 'mock') last[a.qid] = Math.max(last[a.qid] || 0, a.ts || 0);
   const out = [], old = Date.now() - 30 * 864e5;
   for (const [sj, n] of Object.entries(FORMS.retry.parts)) {
-    const cand = shuffle(questions.filter(q => q.pool === 'mock' && q.subject === sj));
+    const cand = shuffle(questions.filter(q => q.pool === 'mock' && q.subject === sj && q.topic !== '試験のしくみ'));
     cand.sort((a, b) => ((last[a.id] || 0) > old) - ((last[b.id] || 0) > old) || (last[a.id] || 0) - (last[b.id] || 0));
     out.push(...cand.slice(0, n));
   }
