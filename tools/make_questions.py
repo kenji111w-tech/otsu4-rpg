@@ -33,7 +33,7 @@ def q(id, kid, topic, stage, kind, question, choices, answer, expl, cexp, hint='
         answer=answer, shuffle=shuffle, hint=hint, weakness_tag=None, explanation=expl,
         choice_explanations=cexp, source_title=t, source_url=u, legal_reference=ref,
         checked_date='2026-11-18', effective_from=None, drafted_by='Claude', checked_by=None,
-        approved_by=None, review_status='draft', data_version='2026.11.18-proto'))
+        approved_by=None, review_status='draft', data_version='2026.12.06'))
 
 M, S = 'mcq5', 'situation'
 CLS = ['酸化性固体', '可燃性固体', '自然発火性物質及び禁水性物質', '引火性液体', '自己反応性物質', '酸化性液体']
@@ -1771,6 +1771,6 @@ if os.path.exists(_vp):
     _v = {l.strip() for l in open(_vp) if l.strip() and not l.startswith('#')}
     for _q in Q:
         if 'ALL' in _v or _q['id'] in _v: _q['review_status'] = 'verified'
-json.dump({'data_version': '2026.11.18-proto', 'questions': Q}, open(sys.argv[1], 'w'), ensure_ascii=False, indent=1)
+json.dump({'data_version': '2026.12.06', 'questions': Q}, open(sys.argv[1], 'w'), ensure_ascii=False, indent=1)
 from collections import Counter
 print(len(Q), Counter(x['kind'] for x in Q), Counter(x['pool'] for x in Q))
