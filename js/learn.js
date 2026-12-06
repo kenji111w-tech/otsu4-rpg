@@ -116,7 +116,7 @@ export const Learn = {
   },
   markBackup() { this.d.lastBackup = new Date().toISOString(); this.save(); },
   parseImport(text) {
-    let o; try { o = JSON.parse(text); } catch (e) { return { error: 'JSONとして読めませんでした。' }; }
+    let o; try { o = JSON.parse(text); } catch (e) { return { error: 'バックアップの文字を読み取れませんでした。コピーした文字が最初から最後までそろっているか、確かめてください。' }; }
     if (!o || o.app !== 'otsu4rpg' || !o.learn) return { error: '乙4 RPGのバックアップではありません。' };
     if (o.schema_version > SCHEMA_VERSION) return { error: `新しい形式（${o.schema_version}）のバックアップです。アプリを更新してから読み込んでください。` };
     if (!(o.schema_version >= 1)) return { error: '形式の番号がない、または古すぎるバックアップです。読み込めません。' };

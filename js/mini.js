@@ -114,7 +114,7 @@ async function sort(f, def) {
       if (lock) return; lock = true; const c = deck[k], ok = def.bins[bi] === c.bin;
       if (ok) { f.se('ok'); e.classList.add('ok'); f.msg(c.why ? `○ ${c.why}` : '○ 正解'); await wait(650); }
       else { misses++; f.se('ng'); f.miss(c.kid); btns.forEach(b => { b.disabled = b.textContent !== c.bin; }); btns.find(b => b.textContent === c.bin).classList.add('ok'); f.msg(`× 正しくは《${c.bin}》。${c.why || ''}`); await wait(1800); }
-      k++; lock = false; if (k >= deck.length) return res(result(f, misses, def.ranks || [0, 1, 3, 5])); show();
+      k++; lock = false; if (k >= deck.length) { f.stat(`${deck.length}/${deck.length}　まちがい ${misses}`); return res(result(f, misses, def.ranks || [0, 1, 3, 5])); } show();
     });
     show();
   });
