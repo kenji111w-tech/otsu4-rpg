@@ -99,7 +99,7 @@ class Game {
     let saved = store.get('game');
     if (saved && !this.validGame(saved)) { store.set('game-broken-' + Date.now(), saved); store.del('game'); saved = null; await say('冒険の記録（届出）が壊れていたため、使わないことにしました。学習の記録は残っています。'); }
     if (Learn.brokenFound) { Learn.brokenFound = false; await say('学習の記録が壊れていたため、新しく始めます。壊れた記録は端末内に別に保管しました。バックアップがあれば読み込んでください。'); }
-    const t = makeTitle('A', `試作品 ${APP_VERSION}／問題データ ${this.dataVersion}`);
+    const t = makeTitle('A', `ver.${APP_VERSION}／問題データ ${this.dataVersion}`);
     this.ui.appendChild(t);
     const items = [];
     if (saved) items.push({ label: 'つづきから', value: 'cont', note: `${saved.name}・${this.world.maps[saved.map].name}` });
@@ -1066,7 +1066,7 @@ class Game {
     if (v === 's') { await this.soundSettings(); return this.settings(); }
     if (v === 'g') { const m = await choose('画質（選ぶとすぐ変わります）', [{ label: '自動', value: 'auto', note: '重い端末では自動で軽くする' }, { label: 'きれい', value: 'high', note: '影・草・細かい地面' }, { label: '軽い', value: 'low', note: '古い機種や電池を長持ちさせたいとき' }]); if (m) { Gfx.mode = m; if (this.field && this.field.load) this.field.load(this.field.mapId, this.field.x, this.field.y); toast('画質を変えました'); } return this.settings(); }
     if (v === 'b') return this.backupMenu();
-    if (v === 'v') await say([`アプリ ${APP_VERSION}`, `問題データ ${this.dataVersion}（確認前の問題を含む試作版）`, `表示：${isNative() ? 'アプリ版' : isStandalone() ? 'ホーム画面版' : 'Safari版（お試し）'}`, `最終バックアップ：${Learn.d.lastBackup ? new Date(Learn.d.lastBackup).toLocaleString('ja-JP') : 'まだ'}`]);
+    if (v === 'v') await say([`アプリ ${APP_VERSION}`, `問題データ ${this.dataVersion}`, '個人情報は集めません。記録は端末の中だけに保存し、広告・アクセス解析・通信はありません。', `表示：${isNative() ? 'アプリ版' : isStandalone() ? 'ホーム画面版' : 'ブラウザ版'}`, `最終バックアップ：${Learn.d.lastBackup ? new Date(Learn.d.lastBackup).toLocaleString('ja-JP') : 'まだ'}`]);
     if (v === 't') { const ok = await choose('届出していない進み具合は失われます（学習記録は残ります）。', [{ label: 'タイトルにもどる', value: 1 }]); if (ok) return 'title'; }
   }
   async soundSettings() { // 音楽と効果音を別々にオン・オフ（設定は端末に保存）
