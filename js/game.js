@@ -99,7 +99,7 @@ class Game {
     let saved = store.get('game');
     if (saved && !this.validGame(saved)) { store.set('game-broken-' + Date.now(), saved); store.del('game'); saved = null; await say('冒険の記録（届出）が壊れていたため、使わないことにしました。学習の記録は残っています。'); }
     if (Learn.brokenFound) { Learn.brokenFound = false; await say('学習の記録が壊れていたため、新しく始めます。壊れた記録は端末内に別に保管しました。バックアップがあれば読み込んでください。'); }
-    const t = makeTitle('A', `ver.${APP_VERSION}／問題データ ${this.dataVersion}`);
+    const t = makeTitle('A', `非公式の学習アプリ　ver.${APP_VERSION}／問題データ ${this.dataVersion}`);
     this.ui.appendChild(t);
     const items = [];
     if (saved) items.push({ label: 'つづきから', value: 'cont', note: `${saved.name}・${this.world.maps[saved.map].name}` });
@@ -114,7 +114,7 @@ class Game {
     if (v === 'exam') { await this.examCenter(saved); return this.title(); }
     if (v === 'new') {
       if (saved) { const ok = await choose('前の冒険の記録（届出）は消えます。学習記録は残ります。', [{ label: 'はじめる', value: 1 }]); if (!ok) return this.title(); }
-      const nm = await prompt('主人公の名前は？', { value: 'ユウ' }); if (nm === null) return this.title();
+      const nm = await prompt('主人公の名前は？（8文字まで）', { value: 'ユウ', max: 8 }); if (nm === null) return this.title();
       const name = (nm || 'ユウ').slice(0, 8);
       this.state = this.newState(name);
       this.enterWorld();
@@ -238,7 +238,7 @@ class Game {
     this.state.flags['focus_' + town] = true;
     const r = await this.battle(st.enemy, { stage: true, town, stageId: ids[ids.length - 1], focusUnseen: true, training: true });
     const m = this.meter(town);
-    await say([[this.guide(), hl(`出題メーター：${m.pct}%（${m.seen}問／${m.total}問）。` + (m.pct >= 80 ? 'ボスに挑めます！' : 'あと少し。特訓を続けましょう。'))]]);
+    await say([[this.guide(), hl(`出題メーター：${m.pct}%（${m.seen}問／${m.total}問）。` + (m.pct >= 80 ? 'ボスに挑めます！' : (m.pct >= 50 ? 'あと少し。特訓を続けましょう。' : '特訓を続けて、いろいろな問題に出会いましょう。')))]]);
     this.updateMeter(); return r;
   }
   // 仲間のプロフィール：担当・口ぐせ・試験で思い出す覚え方
@@ -1066,7 +1066,7 @@ class Game {
     if (v === 's') { await this.soundSettings(); return this.settings(); }
     if (v === 'g') { const m = await choose('画質（選ぶとすぐ変わります）', [{ label: '自動', value: 'auto', note: '重い端末では自動で軽くする' }, { label: 'きれい', value: 'high', note: '影・草・細かい地面' }, { label: '軽い', value: 'low', note: '古い機種や電池を長持ちさせたいとき' }]); if (m) { Gfx.mode = m; if (this.field && this.field.load) this.field.load(this.field.mapId, this.field.x, this.field.y); toast('画質を変えました'); } return this.settings(); }
     if (v === 'b') return this.backupMenu();
-    if (v === 'v') await say([`アプリ ${APP_VERSION}`, `問題データ ${this.dataVersion}`, '個人情報は集めません。記録は端末の中だけに保存し、広告・アクセス解析・通信はありません。', `表示：${isNative() ? 'アプリ版' : isStandalone() ? 'ホーム画面版' : 'ブラウザ版'}`, `最終バックアップ：${Learn.d.lastBackup ? new Date(Learn.d.lastBackup).toLocaleString('ja-JP') : 'まだ'}`]);
+    if (v === 'v') await say([`アプリ ${APP_VERSION}`, `問題データ ${this.dataVersion}`, '非公式の学習アプリです。試験の実施団体とは関係がなく、合格を保証するものではありません。法令は改正されることがあるので、最新の情報は公的な情報で確かめてください。', '個人情報は集めません。記録は端末の中だけに保存し、広告・アクセス解析・通信はありません。', `表示：${isNative() ? 'アプリ版' : isStandalone() ? 'ホーム画面版' : 'ブラウザ版'}`, `最終バックアップ：${Learn.d.lastBackup ? new Date(Learn.d.lastBackup).toLocaleString('ja-JP') : 'まだ'}`]);
     if (v === 't') { const ok = await choose('届出していない進み具合は失われます（学習記録は残ります）。', [{ label: 'タイトルにもどる', value: 1 }]); if (ok) return 'title'; }
   }
   async soundSettings() { // 音楽と効果音を別々にオン・オフ（設定は端末に保存）
@@ -1091,7 +1091,7 @@ class Game {
     }
     if (v === 'file') {
       const a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = `otsu4rpg-backup-${studyDay()}.json`; document.body.appendChild(a); a.click(); a.remove();
-      Learn.markBackup(); return say(['バックアップのファイルを書き出しました。「ファイル」アプリなどに保存してください。', '（保存の画面が出なかった場合は、「テキストをコピー」を使ってください。claude.ai上の試作品ではファイル保存が使えません）']);
+      Learn.markBackup(); return say(['バックアップのファイルを書き出しました。「ファイル」アプリなどに保存してください。', '（保存の画面が出なかった場合は、「テキストをコピー」を使ってください。ブラウザによってはファイル保存が使えません）']);
     }
     if (v === 'copy') {
       try { await navigator.clipboard.writeText(text); Learn.markBackup(); return say('バックアップをコピーしました。メモアプリなどに貼り付けて保存してください。'); }

@@ -12,7 +12,7 @@ const close = p => p.remove();
 // 会話・ナレーション。lines: [[話者, 文], ...] または文字列
 // 《》でかこんだ所を、目立つ色で表示する（重要な所のハイライト）
 function markText(box, text) {
-  String(text).split(/(《[^》]*》)/).forEach(part => {
+  String(text).replace(/》《/g, '》、《').split(/(《[^》]*》)/).forEach(part => { // 光る所が続くときは「、」で区切る
     if (part.startsWith('《') && part.endsWith('》')) box.appendChild(el('span', 'hl', part.slice(1, -1)));
     else if (part) box.appendChild(document.createTextNode(part));
   });
@@ -95,12 +95,12 @@ export function toast(text, ms = 1600) {
 }
 
 // テキスト入力（名前・バックアップ貼り付け）
-export function prompt(title, { value = '', multiline = false, ok = '決定' } = {}) {
+export function prompt(title, { value = '', multiline = false, ok = '決定', max = 0 } = {}) {
   return new Promise(res => {
     const p = panel('menu');
     p.appendChild(el('div', 'title', title));
     const inp = multiline ? el('textarea', 'inp') : el('input', 'inp');
-    inp.value = value; p.appendChild(inp);
+    inp.value = value; if (max) inp.maxLength = max; p.appendChild(inp);
     const b = el('button', 'item', ok); b.onclick = () => { close(p); res(inp.value); }; p.appendChild(b);
     const c = el('button', 'item cancel', 'もどる'); c.onclick = () => { close(p); res(null); }; p.appendChild(c);
     setTimeout(() => inp.focus(), 50);
