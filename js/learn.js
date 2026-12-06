@@ -121,7 +121,7 @@ export const Learn = {
     if (o.schema_version > SCHEMA_VERSION) return { error: `新しい形式（${o.schema_version}）のバックアップです。アプリを更新してから読み込んでください。` };
     if (!(o.schema_version >= 1)) return { error: '形式の番号がない、または古すぎるバックアップです。読み込めません。' };
     if (!this.valid(o.learn)) return { error: '学習記録の中身が壊れています。読み込めません。（今のデータは変わっていません）' };
-    return { ok: o, summary: `保存日時：${o.saved_at && !isNaN(new Date(o.saved_at)) ? new Date(o.saved_at).toLocaleString('ja-JP') : '不明'}\n保存した場所：${o.saved_from === 'home' ? 'ホーム画面版' : 'Safari版'}\n解答数：${(o.learn.answers || []).length}件\n形式：${o.schema_version}／問題データ：${o.data_version}` };
+    return { ok: o, summary: `保存日時：${o.saved_at && !isNaN(new Date(o.saved_at)) ? new Date(o.saved_at).toLocaleString('ja-JP') : '不明'}\n保存した場所：${o.saved_from === 'home' ? 'ホーム画面版・アプリ' : 'ブラウザ版'}\n解答数：${(o.learn.answers || []).length}件\n形式：${o.schema_version}／問題データ：${o.data_version}` };
   },
   applyImport(o) {
     this.d = Object.assign(this.blank(), o.learn);

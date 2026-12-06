@@ -177,12 +177,12 @@ export class Battle {
   }
   pickQ(kinds, prefer) {
     if (this.weak && this.weak.length && Math.random() < .5) { // ボスでは、苦手な問題を半分くらい混ぜる
-      const w = this.weak.filter(q => kinds.includes(q.kind) && !this.e.used.has(q.id));
+      const w = this.weak.filter(q => kinds.includes(q.kind) && (q.kind !== 'situation' || q.enemy === this.e.id) && !this.e.used.has(q.id));
       if (w.length) { const q = pick(w); this.e.used.add(q.id); return q; }
     }
     const e = this.e, all = this.g.questions.filter(q => kinds.includes(q.kind) && this.taught(q) && q.topic !== 'identify' && !q.call && q.pool !== 'mock' && (!e.subjects || e.subjects.includes(q.subject)));
     let cand = all.filter(q => !e.used.has(q.id)); if (!cand.length) cand = all;
-    { const own = cand.filter(q => q.kind !== 'situation' || q.town === e.area); if (own.length) cand = own; } // 状況問題は別の魔物が出てくる話なので、その場所の問題だけにする
+    { const own = cand.filter(q => q.kind !== 'situation' || q.enemy === e.id); if (own.length) cand = own; } // 状況問題は魔物の台詞の話なので、いま戦っている魔物の問題だけにする
     const area = cand.filter(q => q.town === e.area), pref = prefer ? cand.filter(prefer) : [];
     if ((this.opt.focusUnseen || this.g.state.flags['focus_' + e.area]) && !this.g.state.cleared[e.area + '-boss'] && Math.random() < .85) { // 特訓：まだ出会っていない問題を中心に
       const seen = this.g.seenSet(), un = area.filter(q => !seen.has(q.id));

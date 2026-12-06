@@ -1071,7 +1071,7 @@ class Game {
   }
   async soundSettings() { // 音楽と効果音を別々にオン・オフ（設定は端末に保存）
     while (true) {
-      const v = await choose('音の設定（iPhoneのマナーモード中は鳴りません）', [{ label: `音楽：${Sound.prefs.bgm ? 'オン' : 'オフ'}`, value: 'b', note: 'たたくと切りかえ' }, { label: `効果音：${Sound.prefs.se ? 'オン' : 'オフ'}`, value: 's', note: 'たたくと切りかえ' }]);
+      const v = await choose('音の設定（マナーモード・消音のときは鳴らないことがあります）', [{ label: `音楽：${Sound.prefs.bgm ? 'オン' : 'オフ'}`, value: 'b', note: 'たたくと切りかえ' }, { label: `効果音：${Sound.prefs.se ? 'オン' : 'オフ'}`, value: 's', note: 'たたくと切りかえ' }]);
       if (!v) return;
       if (v === 'b') Sound.setBgm(!Sound.prefs.bgm);
       if (v === 's') { Sound.setSe(!Sound.prefs.se); Sound.se('ok'); }
