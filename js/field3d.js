@@ -172,7 +172,7 @@ export class Field3D {
     // 💬：まだ話していない人・話が変わった人・用事のある建物の上に出す
     this.bubbles = [];
     (this.map.npcs || []).forEach((n, i) => { const b = this.mkBubble(); b.material.depthTest = true; this.npcs[i].add(b); b.position.set(0, 2.2, 0); this.bubbles.push({ b, kind: 'npc', d: n }); });
-    (this.map.events || []).filter(e => e.type === 'building').forEach(e => { const b = this.mkBubble(); b.position.set(e.x, 2.85, e.y - .7); scene.add(b); this.bubbles.push({ b, kind: 'building', d: e }); });
+    (this.map.events || []).filter(e => e.type === 'building').forEach(e => { const b = this.mkBubble(); b.position.set(e.x + 1.25, 2.85, e.y - .7); scene.add(b); this.bubbles.push({ b, kind: 'building', d: e }); });
     this.bubbleT = 0;
     this.applyNight();
   }
