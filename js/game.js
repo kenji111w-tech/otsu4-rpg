@@ -2,7 +2,7 @@
 import { $, el, store, studyDay, isStandalone, isNative, restoreNativeStore, fmtMin, pick, APP_VERSION } from './util.js';
 import { setupNative, hideSplash, shareBackupFile } from './native.js';
 import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound, showTable } from './ui.js';
-import { initOboe } from './oboe.js';
+import { initOboe, tablesFor, tableById } from './oboe.js';
 import { Learn } from './learn.js';
 import { Sound } from './sound.js';
 import { makeTitle, TITLE_STYLES } from './titlescreen.js';
@@ -728,17 +728,28 @@ class Game {
       const town = id.split('-')[0];
       const pts = Object.entries(this.world.stages).filter(([k, X]) => k.startsWith(town + '-') && !X.boss).map(([, X]) => X.core ? X.core[0] : X.lesson[X.lesson.length - 1]); // [話す人, 台詞] のまま（ほかの人の台詞を案内役が言わない）
       const E = this.world.enemies[S.enemy];
-      const c = await choose(`${G}「ボスに挑む前に、作戦会議をしますか？」`, [{ label: '作戦会議をする', value: 1 }, { label: 'すぐに挑む', value: 2 }], { cancel: false });
+      const tbs = tablesFor(this.questions, town);
+      const c = await choose(`${G}「ボスに挑む前に、作戦会議をしますか？」`, [{ label: '作戦会議をする', value: 1 }].concat(tbs.length ? [{ label: '表でおさらいする', value: 3, note: tbs.map(t => tableById(t).title).join('・') }] : []).concat([{ label: 'すぐに挑む', value: 2 }]), { cancel: false });
+      if (c === 3) { await say([[G, 'この町で出てきたことを、表で見直しましょう。']]); for (const t of tbs) await showTable(t); }
       if (c === 1) await say([[G, 'この町で学んだことを振り返りましょう。']].concat(pts.map(p => [p[0] || G, hl(p[1])])).concat([[G, `${E.name}の弱点は「${E.weak}」に関わる知識のはずです。予告が出たら、落ち着いて思い出しましょう。`]]));
     }
     if (id === 'F-4') Sound.bgm('sad'); // 老師の告白
     Learn.subject = id[0] === 'P' ? '物理・化学' : id[0] === 'H' ? '性質・消火' : id[0] === 'F' ? '総合' : id[0] === 'R' ? '火の国（他類）' : '法令';
     const lines = L => L.map(l => Array.isArray(l) ? [l[0], hl(l[1])] : hl(l)); // 授業：数字や大事な言葉を光らせる
+    const stb = S.boss ? null : tablesFor(this.questions, id.split('-')[0], id.split('-')[1])[0]; // 授業の終わりに見られる表
+    const tbItem = stb ? [{ label: '表で覚える（まとめ表）', value: 'tbl', note: tableById(stb).title }] : [];
     if (S.core) { // 短い授業（3行まで）。くわしい話は「もっと聞く」で
       await say(lines(S.core));
-      let more = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }], { cancel: false });
-      if (more === 'more') { await say(lines(S.lesson)); }
-    } else await say(lines(S.lesson));
+      while (true) {
+        const more = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }].concat(tbItem), { cancel: false });
+        if (more === 'more') await say(lines(S.lesson));
+        else if (more === 'tbl') await showTable(stb);
+        else break;
+      }
+    } else {
+      await say(lines(S.lesson));
+      if (stb && (await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }].concat(tbItem), { cancel: false })) === 'tbl') await showTable(stb);
+    }
     if (S.skill && !s.skills.includes(S.skill)) {
       s.skills.push(S.skill); const K = this.world.skills[S.skill];
       await say([`${K.user === 'hero' ? s.name : this.world.memberNames[K.user] || K.user}は「${K.name}」を覚えた！`, K.desc]);

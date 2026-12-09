@@ -164,3 +164,9 @@ export function oboeFor(q) {
   return null;
 }
 export const tableById = id => TABLES.find(t => t.id === id);
+// 場面（町・番号）に合う表。n を省くと町全体。多く出てくる順
+export function tablesFor(questions, town, n) {
+  const c = {};
+  questions.forEach(q => { if (q.town !== town || (n != null && String(q.stage) !== String(n))) return; const o = oboeFor(q); if (o) c[o.table] = (c[o.table] || 0) + 1; });
+  return Object.keys(c).sort((a, b) => c[b] - c[a]);
+}
