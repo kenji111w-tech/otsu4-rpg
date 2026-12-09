@@ -4,6 +4,7 @@ import { Learn } from './learn.js';
 import { Sound } from './sound.js';
 
 let layer;
+import { oboeFor, tableById, TABLES } from './oboe.js';
 export function initUI(root) { layer = root; }
 
 function panel(cls) { const p = el('div', 'win ' + (cls || '')); layer.appendChild(p); return p; }
@@ -162,6 +163,11 @@ export function ask(q, { title = '', hint = null, showDraft = true, mode = null,
       p.appendChild(el('div', 'verdict ' + (correct ? 'good' : 'bad'), correct ? (unsure ? '正解！（迷った）' : '正解！') : '不正解……'));
       p.appendChild(el('div', 'qtext small', q.question));
       const ex = el('div', 'expl'); ex.textContent = q.explanation; p.appendChild(ex);
+      const ob = !correct && oboeFor(q);
+      if (ob) {
+        const mb = el('div', 'oboe'); mb.appendChild(el('b', '', '📝 まちがえやすい')); mb.appendChild(el('span', '', ob.text));
+        const tb = el('button', 'hintbtn', '表で覚える'); tb.onclick = () => showTable(ob.table); mb.appendChild(tb); p.appendChild(mb);
+      }
       const det = el('div', 'cexps');
       order.forEach((oi, k) => {
         const row = el('div', 'cexp' + (oi === q.answer ? ' ans' : '') + (oi === sel && oi !== q.answer ? ' mine' : ''));
@@ -177,5 +183,33 @@ export function ask(q, { title = '', hint = null, showDraft = true, mode = null,
     };
     ok.onclick = () => sel != null && finish(false);
     uns.onclick = () => sel != null && finish(true);
+  });
+}
+
+// まとめ表：覚え方の表を1枚ずつ見る。id を渡すとその表から、渡さなければ一覧から
+export function showTable(id) {
+  return new Promise(res => {
+    const p = panel('quiz tbl'); let cur = id ? TABLES.findIndex(t => t.id === id) : 0; if (cur < 0) cur = 0;
+    const draw = () => {
+      const T = TABLES[cur]; p.innerHTML = '';
+      const head = el('div', 'qhead'); head.appendChild(el('span', 'qtitle', `まとめ表 ${cur + 1}/${TABLES.length}`)); p.appendChild(head);
+      p.appendChild(el('div', 'tbltitle', T.title));
+      if (T.cols.length > 3) { // 列が多い表は、行ごとのカードにする（スマホの縦画面で読めるように）
+        T.rows.forEach(r => { const c = el('div', 'ocard'); c.appendChild(el('div', 'ochead', r[0]));
+          r.slice(1).forEach((v, k) => { const ln = el('div', 'ocln'); ln.appendChild(el('span', 'ocl', T.cols[k + 1])); ln.appendChild(el('span', '', v)); c.appendChild(ln); }); p.appendChild(c); });
+      } else {
+        const tb = el('table', 'otbl'); const tr0 = el('tr'); T.cols.forEach(c => tr0.appendChild(el('th', '', c))); tb.appendChild(tr0);
+        T.rows.forEach(r => { const tr = el('tr'); r.forEach(c => tr.appendChild(el('td', '', c))); tb.appendChild(tr); });
+        const wrap = el('div', 'tblwrap'); wrap.appendChild(tb); p.appendChild(wrap);
+      }
+      T.notes.forEach(n => { const d = el('div', 'tblnote'); markText(d, hl(n)); p.appendChild(d); });
+      const nav = el('div', 'tblnav');
+      const pv = el('button', 'item', '◀ まえ'), nx = el('button', 'item', 'つぎ ▶'), cl = el('button', 'item', 'とじる');
+      pv.onclick = () => { cur = (cur + TABLES.length - 1) % TABLES.length; draw(); };
+      nx.onclick = () => { cur = (cur + 1) % TABLES.length; draw(); };
+      cl.onclick = () => { close(p); res(); };
+      [pv, nx, cl].forEach(b => nav.appendChild(b)); p.appendChild(nav); p.scrollTop = 0;
+    };
+    draw();
   });
 }
