@@ -166,7 +166,7 @@ export function ask(q, { title = '', hint = null, showDraft = true, mode = null,
       const ob = !correct && oboeFor(q);
       if (ob) {
         const mb = el('div', 'oboe'); mb.appendChild(el('b', '', '📝 まちがえやすい')); mb.appendChild(el('span', '', ob.text));
-        const tb = el('button', 'hintbtn', '表で覚える'); tb.onclick = () => showTable(ob.table); mb.appendChild(tb); p.appendChild(mb);
+        if (ob.table) { const tb = el('button', 'hintbtn', '表で覚える'); tb.onclick = () => showTable(ob.table); mb.appendChild(tb); } p.appendChild(mb);
       }
       const det = el('div', 'cexps');
       order.forEach((oi, k) => {

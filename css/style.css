@@ -193,7 +193,7 @@ textarea.inp { height: 160px; }
 .otbl { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.45; }
 .otbl th { background: #26365a; color: #fff; padding: 5px; border: 1px solid #456; white-space: nowrap; }
 .otbl td { padding: 5px; border: 1px solid #345; background: #141e30; vertical-align: top; }
-.otbl td:first-child { font-weight: bold; color: #ffe9a8; white-space: nowrap; }
+.otbl td:first-child { font-weight: bold; color: #ffe9a8; width: 38%; }
 .tblnote { background: #15253a; border-radius: 6px; padding: 6px 8px; margin: 6px 0; font-size: 14px; line-height: 1.6; }
 .tblnav { display: flex; gap: 6px; margin-top: 8px; } .tblnav .item { flex: 1; }
 .ocard { background: #141e30; border: 1px solid #345; border-radius: 6px; padding: 6px 8px; margin: 6px 0; font-size: 14px; line-height: 1.5; }
