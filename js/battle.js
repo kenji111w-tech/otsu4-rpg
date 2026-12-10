@@ -74,7 +74,24 @@ export class Battle {
       this.status.appendChild(b);
     });
   }
-  async msg(text, wait = 700) { this.log.textContent = text; this.refresh(); await sleep(wait); }
+  // 戦いの言葉は、タップ（またはキー）で次へ進む。読んでいる途中で消えないように
+  // （自動テストのブラウザでは、今までどおり時間で進む。window.__tapMsg を true にするとテストでもタップ待ち）
+  async msg(text, wait = 700) {
+    this.log.textContent = text; this.refresh();
+    if (navigator.webdriver && !window.__tapMsg) { await sleep(wait); return; }
+    this.log.classList.add('wait');
+    await new Promise(res => {
+      const t0 = Date.now();
+      const go = (e) => {
+        if (Date.now() - t0 < 250) return; // 前の操作のタップで飛ばないように
+        if (e.type === 'keydown' && !['Enter', ' ', 'z', 'Z'].includes(e.key)) return;
+        e.preventDefault(); e.stopPropagation();
+        document.removeEventListener('click', go, true); document.removeEventListener('keydown', go, true); res();
+      };
+      document.addEventListener('click', go, true); document.addEventListener('keydown', go, true);
+    });
+    if (this.log) this.log.classList.remove('wait');
+  }
 
   // ---------- 本体 ----------
   alive() { return this.party.filter(m => m.hp > 0); }

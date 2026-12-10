@@ -199,3 +199,8 @@ textarea.inp { height: 160px; }
 .ocard { background: #141e30; border: 1px solid #345; border-radius: 6px; padding: 6px 8px; margin: 6px 0; font-size: 14px; line-height: 1.5; }
 .ochead { font-weight: bold; color: #ffe9a8; font-size: 15px; margin-bottom: 2px; }
 .ocln { display: flex; gap: 8px; } .ocl { flex: 0 0 6.5em; color: #9ab; font-size: 12px; padding-top: 2px; }
+
+/* 戦いの言葉：タップで次へ（▼が点滅） */
+.blog.wait { cursor: pointer; padding-right: 28px; }
+.blog.wait::after { content: '▼'; position: absolute; right: 10px; bottom: 6px; font-size: 14px; animation: blogNext 1s steps(2) infinite; }
+@keyframes blogNext { 50% { opacity: 0; } }
