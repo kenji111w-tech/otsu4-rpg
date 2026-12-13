@@ -204,3 +204,7 @@ textarea.inp { height: 160px; }
 .blog.wait { cursor: pointer; padding-right: 28px; }
 .blog.wait::after { content: '▼'; position: absolute; right: 10px; bottom: 6px; font-size: 14px; animation: blogNext 1s steps(2) infinite; }
 @keyframes blogNext { 50% { opacity: 0; } }
+
+/* キュッポ工房の帯（kyuppo-brand.js が入れる）：タイトルの間だけ、画面の上に重ねて出す。読めないとき（空）は何も出ない */
+#other-games-slot { position: fixed; z-index: 55; top: calc(6px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(480px, 100%); padding: 0 10px; }
+#other-games-slot:empty, body:not(.on-title) #other-games-slot { display: none; }

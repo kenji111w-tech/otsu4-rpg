@@ -101,6 +101,7 @@ class Game {
     if (saved && !this.validGame(saved)) { store.set('game-broken-' + Date.now(), saved); store.del('game'); saved = null; await say('冒険の記録（届出）が壊れていたため、使わないことにしました。学習の記録は残っています。'); }
     if (Learn.brokenFound) { Learn.brokenFound = false; await say('学習の記録が壊れていたため、新しく始めます。壊れた記録は端末内に別に保管しました。バックアップがあれば読み込んでください。'); }
     const t = makeTitle('A', `非公式の学習アプリ　ver.${APP_VERSION}／問題データ ${this.dataVersion}`);
+    document.body.classList.add('on-title'); $('#app').removeAttribute('data-kyuppo-play'); // キュッポ工房の帯はタイトルの間だけ
     this.ui.appendChild(t);
     const items = [];
     if (saved) items.push({ label: 'つづきから', value: 'cont', note: `${saved.name}・${this.world.maps[saved.map].name}` });
@@ -109,7 +110,7 @@ class Game {
     items.push({ label: 'バックアップ', value: 'backup' });
     items.push({ label: '音の設定', value: 'sound', note: `音楽${Sound.prefs.bgm ? 'オン' : 'オフ'}・効果音${Sound.prefs.se ? 'オン' : 'オフ'}` });
     const v = await choose(null, items, { cancel: false, cls: 'titlemenu' });
-    t.remove();
+    t.remove(); document.body.classList.remove('on-title'); $('#app').setAttribute('data-kyuppo-play', '');
     if (v === 'backup') { await this.backupMenu(); return this.title(); }
     if (v === 'sound') { await this.soundSettings(); return this.title(); }
     if (v === 'exam') { await this.examCenter(saved); return this.title(); }

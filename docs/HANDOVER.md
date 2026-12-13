@@ -96,3 +96,4 @@
   - Playwright の evaluate は Promise を待つので、`() => { g.x(); }` の形で包む。
 - ビルド用フォルダ（/home/claude/build）：仕様書 v1.9（content.js → build.js）、レビュー用の資料、ストア掲載文の下書き、衛生管理者RPGの企画案。
 - 2026-12-13 16:18 ユーザーの依頼で index.html の head に キュッポ工房のタグ（meta kyuppo-game＝otsu4-rpg と https://kenji111w-tech.github.io/kit/kyuppo-brand.js）を入れた。作業場所からは github.io に届かないので、バーの表示は確かめられていない（アプリ自体はエラーなく動く）。
+- 2026-12-13 16:57 キュッポ工房の帯はタイトル画面だけに出すようにした（#other-games-slot に入る。ほかの画面では帯をかくし、右下の刻印も data-kyuppo-play で消す）。キットを手元に取って画面で確かめた（帯が出る・ほかの画面で消える）。 smoke・check_data 0。
