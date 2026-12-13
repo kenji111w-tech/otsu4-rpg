@@ -760,7 +760,7 @@ class Game {
     }
     if (S.skill && !s.skills.includes(S.skill)) {
       s.skills.push(S.skill); const K = this.world.skills[S.skill];
-      await say([`${K.user === 'hero' ? s.name : this.world.memberNames[K.user] || K.user}は「${K.name}」を覚えた！`, K.desc]);
+      await say([`${K.user === 'hero' ? s.name : this.world.memberNames[K.user] || K.user}は「${K.name}」を覚えた！`, K.desc].concat((S.skill === 'miyaburu' || (K.effect && K.effect.type === 'identify')) && s.skills.filter(x => x === 'miyaburu' || ((this.world.skills[x] || {}).effect || {}).type === 'identify').length === 1 ? [[G, `大事なことです。「再生」する魔物は、正体を見抜かないと、何回こうげきしても倒せません。戦いが始まったら、まず「とくぎ」→「${K.name}」を使いましょう！`]] : []));
     }
     const BL = S.boss && (this.chars.boss || {})[id];
     if (BL) await say([[this.world.enemies[S.enemy].name, BL.lie]]); // ボスのうその決めゼリフ（試験のひっかけそのもの）

@@ -23,6 +23,8 @@ export class Battle {
       await this.msg(prefix);
       if (E.look && !opt.revived && !((this.g.state.zukan[this.e.id] || {}).defeated)) await say(E.look);
       if (opt.revived && opt.reviveQ) await this.revivalTrial(opt.reviveQ);
+      if (E.boss && !opt.tutorial) await this.teach('boss', 'ボス戦です。ボスは「くずれた」ときしか、とどめをさせません。くずすには、ボスが「力を溜めている」ときの予告の問題に、次のターンで正しく答えること。くずれたら、こうげきのダメージは2倍です。ボス戦は、にげられません。');
+      if (this.e.regen > 0 && !opt.tutorial && !((this.g.state.zukan || {})[this.e.id] || {}).identified) { const nm = this.idSkill(); await say([[this.g.guide(), `${E.name}は「再生」する魔物です。正体を見抜かないと、何回こうげきしても倒せません！` + (nm ? `まず「とくぎ」→「${nm}」で、正体を見抜きましょう。` : '正体を見抜くとくぎを覚えてから、来ましょう。')]]); }
       this.weak = (E.boss || E.midboss) ? this.weakQs() : [];
       if (window.__log && (E.boss || E.midboss)) window.__log.push('weakpool:' + this.weak.length);
       if (this.weak.length) await say([[this.g.guide(), `気をつけて。この章で${this.g.state.name}さんが苦手だった問題も、ぶつけてくるみたい。`]]);
@@ -157,9 +159,14 @@ export class Battle {
     const e = this.e, d = this.dmg(m, mult); e.hp -= d; this.flash = 8;
     await this.msg(`${label || m.name + 'のこうげき！'} ${e.name}に${d}のダメージ！`, 800);
     // 強い敵は、正体を見抜かないと倒れない。ボスは、くずれた時しかとどめが通らない（第4-4節）
-    if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。`, 1100); }
-    else if (e.hp <= 0 && e.boss && !e.broken) { e.hp = 1; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。`, 1100); }
+    if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; const nm = this.idSkill(); await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。` + (nm ? `（とくぎ「${nm}」で見抜こう。MPがなければ、にげるか、どうぐでMPを回復）` : '（正体を見抜くとくぎが必要）'), 1400); }
+    else if (e.hp <= 0 && e.boss && !e.broken) { e.hp = 1; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。（予告の問題に正しく答えて、くずそう）`, 1400); }
   }
+  // 正体を見抜くとくぎの名前（覚えているもの）。なければ null
+  idSkill() { const W = this.g.world, st = this.g.state; const ids = (st.skills || []).filter(id => { const K = W.skills[id]; return K && (id === 'miyaburu' || (K.effect && K.effect.type === 'identify')); }); return ids.length ? W.skills[ids[0]].name : null; }
+  // はじめての時だけ、しくみを案内役が教える（一度教えたら state.flags に印）
+  async teach(key, text) { const f = this.g.state.flags || (this.g.state.flags = {}); if (f['tut_' + key]) return; f['tut_' + key] = true; await say([[this.g.guide(), text]]); }
+  guardSkill() { const W = this.g.world, st = this.g.state; const ids = (st.skills || []).filter(id => { const K = W.skills[id]; return K && (id === 'kikensatchi' || (K.effect && K.effect.type === 'guard')); }); return ids.length ? W.skills[ids[0]].name : null; }
   async exec(m, a) {
     if (a.type === 'atk') return this.quizAttack(m);
     if (a.type === 'spell') return this.spell(m);
@@ -374,6 +381,7 @@ export class Battle {
     if (e.calls.length && (e.turn === 4 || (e.boss && e.turn === 7))) {
       const qs = e.calls.map(id => this.g.qById[id]).filter(Boolean); let cand = qs.filter(q => !e.used.has(q.id)); if (!cand.length) cand = qs;
       const q = pick(cand); if (q) { e.used.add(q.id); e.tele = { q, answered: false, ok: false, guard: false, call: true, ally: q.ally };
+      if (q) await this.teach('call', '仲間を呼ぶ予告です。次のターンの問題に正しく答えると、仲間は帰っていきます。まちがえると、仲間が加わって、こうげきが激しくなります。');
         await say([[e.name + 'の仲間呼び', q.question]]); this.log.textContent = `${e.name}が仲間を呼んでいる！ 次のターン、問題に正しく答えれば仲間は帰る。`; return; }
     }
     // 予告するか
@@ -386,6 +394,7 @@ export class Battle {
       e.tele = { q, answered: false, ok: false, guard: false };
       const QE = q.enemy && q.enemy !== e.id && ((this.g.world.enemies || {})[q.enemy] || {}).name; // 手下の台詞の問題は「〇〇の手口」と示す
       await say([[e.name + 'の予告' + (QE ? `（${QE}の手口）` : ''), q.question], `${e.name}は力を溜めている！ 次のターンの問題に正しく答えれば、大技は不発になる。`]);
+      { const gn = this.guardSkill(); await this.teach('tele', '「力を溜めている」のは、大技の前ぶれです。次のターンの問題（たいさく）に正しく答えると、大技は不発になり、敵がくずれます。くずれた敵には、こうげきが2倍で当たります。' + (gn ? `予告が出ているあいだに、とくぎ「${gn}」を使っておくと、まちがえても大技のダメージが半分になります。` : '')); }
       this.log.textContent = `${e.name}が力を溜めている！`; return;
     }
     const tgt = pick(this.alive());
