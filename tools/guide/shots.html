@@ -4,6 +4,11 @@
 // 攻略サイト用の絵を、ゲームの描画コード（js/sprites.js）でかく。tools/guide/shots.py が使う
 import { drawTile, drawPerson, drawEnemy, drawStageMark, LOOKS } from '../../js/sprites.js';
 window.LOOKS_ = LOOKS;
+import * as ART from '../../js/art.js';
+// 戦いの画面と同じ描き方（art.js の drawEnemySoft）。ゲームと同じく world.json の art・look2 を登録する
+const W = await (await fetch('../../data/world.json')).json();
+for (const [k, E] of Object.entries(W.enemies)) { if (E.art && ART.ART_ALIAS) ART.ART_ALIAS[k] = E.art; if (E.look2 && ART.LOOK2) ART.LOOK2[k] = E.look2; }
+if (ART.loadAssets) { try { await ART.loadAssets(); } catch (e) {} }
 const c = document.getElementById('c'), ctx = c.getContext('2d');
 // 屋内（衛生の職場）は、ゲームの3Dの色に近い「見取り図」でかく
 const IN = { office: { floor: '#efe9dd', floor2: '#e6dfd0', wall: '#c9c3b8', room: '#b8bcc4' }, canteen: { floor: '#f2e8d4', floor2: '#e8dcc4', wall: '#c9c3b8', room: '#b8bcc4' },
@@ -29,7 +34,7 @@ window.drawMap = (tiles, ts, indoor) => {
 };
 window.drawEnemyPng = (id, size) => {
   c.width = size; c.height = size; ctx.clearRect(0, 0, size, size);
-  drawEnemy(ctx, id, size / 2, size / 2, size * 0.22, 0);
+  if (ART.drawEnemySoft) ART.drawEnemySoft(ctx, id, size / 2, size / 2, size * 0.22, 0, drawEnemy, false, true); else drawEnemy(ctx, id, size / 2, size / 2, size * 0.22, 0);
   return c.toDataURL('image/png');
 };
 window.drawPersonPng = (look, size) => {
