@@ -36,6 +36,7 @@ tbody tr:nth-child(even) td{background:#fcfaf7}
 .card b{display:block;font-size:18px;color:var(--brand2)}.card small{color:var(--sub);font-size:15px}
 a.card:hover{border-color:var(--brand)}
 .world{margin:10px auto;max-width:520px}.world svg{display:block}.world a:focus rect{stroke:#f0a020}
+.shot{margin:8px 0;max-width:320px}.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.shot figcaption{font-size:14px;color:var(--sub)}
 .map{margin:10px 0}.mapwrap{position:relative;max-width:640px}
 .mapwrap img{display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated;border:1px solid var(--line)}
 .pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;line-height:28px;text-align:center;text-decoration:none;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}

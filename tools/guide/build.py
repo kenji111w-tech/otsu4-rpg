@@ -130,6 +130,11 @@ def table_html(t, cap=True):
     return (f'<div class="tbl stack"><table>{"<caption>" + e(t["title"]) + "</caption>" if cap else ""}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
             + box('memo', 'ここを覚える', memo) + box('miss', 'まちがえやすい', miss))
 
+def battle_img(eid, depth):
+    # ボス戦の画面の写真（tools/guide/battle_shots.py で撮る）。なければ出さない
+    if not os.path.exists(os.path.join(G, 'img', 'battle', eid + '.jpg')): return ''
+    return f'<figure class="shot"><img src="{"../" * depth}img/battle/{eid}.jpg" alt="{e(W["enemies"][eid]["name"])}との戦いの画面" width="390" height="470" loading="lazy"><figcaption>戦いの画面</figcaption></figure>'
+
 def enemy_img(eid, cls='en'):
     n = W['enemies'][eid]['name']
     return f'<img class="{cls}" src="IMGUP/img/enemy/{eid}.png" alt="{e(n)}の絵" width="96" height="96" loading="lazy">'
@@ -235,7 +240,7 @@ def stage_section(sid, depth):
     if tips: out.append(box('miss', 'まちがえやすい', tips))
     if tabs: out.append('<p class="rel">関係する表：' + '、'.join(f'<a href="{"../" * depth}study/tables.html#{t}">{e(TABLES[t]["title"])}</a>' for t in tabs) + '</p>')
     if s.get('lesson') and s.get('core'): out.append(f'<details class="lesson"><summary>授業をぜんぶ読む</summary>{say(s["lesson"])}</details>')
-    if s.get('boss') and E: out.append(f'<p class="rel">👑 <a href="{"../" * depth}bosses.html#{en}">このボスの倒し方</a></p>')
+    if s.get('boss') and E: out.append(battle_img(en, depth) + f'<p class="rel">👑 <a href="{"../" * depth}bosses.html#{en}">このボスの倒し方</a></p>')
     out.append('</section>')
     return fix_img(''.join(out), depth)
 
@@ -281,6 +286,7 @@ tbody tr:nth-child(even) td{background:#fcfaf7}
 .card b{display:block;font-size:18px;color:var(--brand2)}.card small{color:var(--sub);font-size:15px}
 a.card:hover{border-color:var(--brand)}
 .world{margin:10px auto;max-width:520px}.world svg{display:block}.world a:focus rect{stroke:#f0a020}
+.shot{margin:8px 0;max-width:320px}.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.shot figcaption{font-size:14px;color:var(--sub)}
 .map{margin:10px 0}.mapwrap{position:relative;max-width:640px}
 .mapwrap img{display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated;border:1px solid var(--line)}
 .pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;line-height:28px;text-align:center;text-decoration:none;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
@@ -467,7 +473,7 @@ def build_bosses():
         calls = '、'.join(e(W['enemies'][c.split('-', 1)[1]]['name']) for c in E.get('calls', []) if c.split('-', 1)[-1] in W['enemies'])
         out.append(fix_img(f'''<section class="stage bossst" id="{en}"><h3>👑 {e(E["name"])}</h3><div class="stinfo">{enemy_img(en)}<dl>
 <dt>場所</dt><dd>{stage_link(sid, 0)}（{e(W["maps"][STAGE_MAP[sid]]["name"])}）</dd><dt>HP</dt><dd>{E["hp"]}（再生 {E.get("regen", 0)}）</dd><dt>攻撃・守り</dt><dd>{E["atk"]}・{E["def"]}</dd></dl></div>
-<dl class="kv"><dt>入れる条件</dt><dd>{stage_link(s["need"], 0) + " を解決したあと" if s.get("need") else "はじめから"}</dd><dt>弱点の知識</dt><dd>{e(E.get("weak", ""))}</dd>{"<dt>呼ぶ仲間</dt><dd>" + calls + "</dd>" if calls else ""}</dl>
+{battle_img(en, 0)}<dl class="kv"><dt>入れる条件</dt><dd>{stage_link(s["need"], 0) + " を解決したあと" if s.get("need") else "はじめから"}</dd><dt>弱点の知識</dt><dd>{e(E.get("weak", ""))}</dd>{"<dt>呼ぶ仲間</dt><dd>" + calls + "</dd>" if calls else ""}</dl>
 <ol class="flow"><li>戦う前に「<a href="study/{s_topic_page(sid)}#{sid}">このボスの問題</a>」と、下の「まちがえやすい」を読む。</li>{'<li>はじめに正体を見抜いて、再生を止める（再生 ' + str(E.get('regen', 0)) + '／ターン）。</li>' if E.get('regen') else 'f'}<li>予告が出たら、{GUARD}があれば使い、次のターンのたいさくに正しく答えて、ボスをくずす。</li><li>くずれたら、すぐに攻撃（ダメージ2倍。とどめはこの時だけ）。</li>{'<li>4ターン目と7ターン目に仲間を呼ぶ予告がある。</li>' if E.get('calls') else ''}<li>HPが減ったら、やくそうで回復。</li></ol>
 {box("miss", "まちがえやすい", tps)}</section>''', 0))
     page('bosses.html', 'ボス攻略', ''.join(out), [('', 'ボス攻略')])
