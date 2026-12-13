@@ -313,11 +313,14 @@ def build_maps():
         page(f'map/{mid}.html', m['name'], body, [('world.html', '世界のマップ'), ('', m['name'])])
 
 def build_world():
-    out = ['<p class="lead">世界は6つの地方に分かれています。上から下へ、ゲームの進む順に並んでいます。場所をタップすると、くわしいページへ。</p>', world_svg(),
+    out = [f'<p class="lead">世界は{len(REGIONS)}つの地方に分かれています。上から下へ、ゲームの進む順に並んでいます。場所をタップすると、くわしいページへ。</p>', world_svg(),
            box('memo', 'ここを覚える', ['実線は、出口でつながっている道。点線は、別の行き方（ワープなど）でつながる所。', '👑 はボスがいる場所。ボスを倒すと、次の地方への道が開きます。'])]
     for rid, name, desc, mids in REGIONS:
         cards = ''.join(f'<a class="card" href="map/{m}.html"><img src="img/map/{m}.png" alt="" style="width:100%;height:auto;border-radius:8px;image-rendering:pixelated"><b>{e(W["maps"][m]["name"])}</b><small>{map_counts(m)}</small></a>' for m in mids)
         out.append(f'<h2 id="{rid}">{e(name)}</h2><p>{e(desc)}</p><div class="cards">{cards}</div>')
+    if W.get('floors'):
+        fl = ''.join(f'<tr><th scope="row">{e(f["label"])}</th><td><a href="map/{f["map"]}.html">{e(W["maps"][f["map"]]["name"])}</a></td><td>{stage_link(f["need"], 0) + " を解決したあと" if f.get("need") else "はじめから"}</td></tr>' for f in W['floors'])
+        out.append('<h2>エレベーターで行ける階</h2>' + box('memo', 'ここを覚える', ['前の階のボスを倒すと、次の階に行けるようになります。']) + '<div class="tbl stack"><table><thead><tr><th>階</th><th>場所</th><th>行ける条件</th></tr></thead><tbody>' + fl.replace('<td><a', '<td data-l="場所"><a').replace('<td>', '<td data-l="行ける条件">') + '</tbody></table></div>')
     # つながり
     links = []
     for mid in ORDER:
@@ -407,7 +410,7 @@ def area_name(a):
 
 def build_bosses():
     out = ['<p class="lead">ボスの倒し方です。ボスは強い大技を使ってきます。予告を見たら、あわてずに「たいさく」を選びましょう。</p>',
-           box('memo', 'ボス戦の基本', ['ボスは「くずれた」ときしか、とどめをさせない。くずすには、予告の問題（たいさく）に正しく答える。', '再生するボスは、まず正体を見抜く（再生が止まり、ダメージ1.5倍）。くずれたときはダメージ2倍。', 'ボス戦はにげられない。回復の泉と道具屋で、HP・MP・やくそうをととのえてから入る。'])]
+           box('memo', 'ボス戦の基本', ['ボスは「くずれた」ときしか、とどめをさせない。くずすには、予告の問題（たいさく）に正しく答える。', '再生するボスは、まず正体を見抜く（再生が止まり、ダメージ1.5倍）。くずれたときはダメージ2倍。', f'ボス戦はにげられない。{INN}・{SHOP}で、HP・MP・やくそうをととのえてから入る。'])]
     for sid, s in W['stages'].items():
         if not s.get('boss'): continue
         en = s['enemy']; E = W['enemies'][en]
@@ -429,7 +432,7 @@ def build_skills():
     for sid, s in W['stages'].items():
         if s.get('skill'): learn.setdefault(s['skill'], sid)
     rows = ''.join(f'<tr id="{k}"><th scope="row">{e(v["name"])}</th><td>{e(W["memberNames"].get(v.get("user"), v.get("user", "")))}</td><td>{v.get("mp", "")}</td><td>{e(v.get("desc", ""))}</td><td>{stage_link(learn[k], 0) if k in learn else ""}</td></tr>' for k, v in W['skills'].items())
-    out = [box('memo', 'ここを覚える', ['とくぎはMPを使います。MPは宿屋・回復の泉・まほうのみずで回復。', f'見抜いた敵には「{IDENTIFY}」は使えません（「もう見抜いた」と出ます）。']),
+    out = [box('memo', 'ここを覚える', [f'とくぎはMPを使います。MPは{INN}・まほうのみずなどで回復。', f'見抜いた敵には「{IDENTIFY}」は使えません（「もう見抜いた」と出ます）。']),
            f'<div class="tbl"><table><thead><tr><th>とくぎ</th><th>使う人</th><th>MP</th><th>効果</th><th>覚える現場</th></tr></thead><tbody>{rows}</tbody></table></div>']
     page('skills.html', 'とくぎ一覧', ''.join(out), [('', 'とくぎ')])
 
@@ -437,7 +440,7 @@ def build_items():
     rows = ''.join(f'<tr><th scope="row">{e(v["name"])}</th><td>{v["price"] or "売っていない"}</td><td>{e(v["desc"])}</td></tr>' for v in W['items'].values())
     rec = ''.join(f'<tr><th scope="row">{e(W["items"][k]["name"])}</th><td>' + '＋'.join(f'{e(W["items"][i]["name"])}×{n}' for i, n in r['need']) + '</td></tr>' for k, r in W['recipes'].items())
     chests = ''.join(f'<tr><th scope="row"><a href="map/{mid}.html">{e(W["maps"][mid]["name"])}</a></th><td>{e(W["items"][ev["item"]]["name"])} ×{ev.get("n", 1)}</td></tr>' for mid in ORDER for ev in W['maps'][mid]['events'] if ev['type'] == 'chest')
-    out = [box('memo', 'ここを覚える', ['やくそうは道具屋で買える。上やくそう・けしけし草は「知恵の釜」で作る。', 'けしけし草を使うと、まちがいの選択肢が消える（ヒントを使ったあつかい）。']),
+    out = [box('memo', 'ここを覚える', [f'やくそうは{SHOP}で買える。上やくそう・けしけし草は「知恵の釜」で作る。', 'けしけし草を使うと、まちがいの選択肢が消える（ヒントを使ったあつかい）。']),
            '<h2>道具</h2><div class="tbl"><table><thead><tr><th>道具</th><th>値段</th><th>効果</th></tr></thead><tbody>' + rows + '</tbody></table></div>',
            '<h2>知恵の釜で作る</h2><div class="tbl"><table><thead><tr><th>できる物</th><th>材料</th></tr></thead><tbody>' + rec + '</tbody></table></div>',
            '<h2>宝箱の中身</h2><div class="tbl"><table><thead><tr><th>場所</th><th>中身</th></tr></thead><tbody>' + chests + '</tbody></table></div>']
@@ -474,7 +477,7 @@ def build_battle():
             + f'<li><b>予告 → 大技</b>：予告の問題に、次のターンで正しく答えれば不発（敵はくずれる）。まちがえると、味方全員に大ダメージ。予告中に「{GUARD}」を使っておくと、大技のダメージが半分。</li>'
             + '<li><b>仲間を呼ぶ</b>：呼ぶ魔物がいる敵は、4ターン目（ボスは7ターン目にも）に仲間呼びの予告をする。</li></ul>'
             + box('miss', 'まちがえやすい', ['ボスは「にげる」ができない。準備してから入る。', f'「{GUARD}」は、予告が出ていないときに使っても効果がない（MPは使わない）。', f'見抜いた敵に「{IDENTIFY}」は使えない（「もう見抜いた」と出る）。'])
-            + box('hint', '負けてしまったら', ['最後に泊まった宿屋にもどります。失うものはありません。', '前の現場で経験値をためてレベルを上げる。', 'その現場の「覚えること」「まちがえやすい」を読んでから、もう一度。']))
+            + box('hint', '負けてしまったら', [f'最後に休んだ{INN}にもどります。失うものはありません。', '前の現場で経験値をためてレベルを上げる。', 'その現場の「覚えること」「まちがえやすい」を読んでから、もう一度。']))
     page('battle.html', '戦いのしくみ', body, [('', '戦いのしくみ')])
 
 
