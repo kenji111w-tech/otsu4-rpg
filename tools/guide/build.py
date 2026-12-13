@@ -122,9 +122,11 @@ def stage_link(sid, depth):
 def q_html(q, i):
     ch = ''.join(f'<li>{rich(c)}</li>' for c in q['choices'])
     ce = q.get('choice_explanations') or []
+    tp = tip_for(q['topic'])
+    tipline = f'<p class="qtip">⚠️ まちがえやすい：{rich(tp["text"])}（<a href="tables.html#{tp["table"]}">表を見る</a>）</p>' if tp else ''
     why = ''.join(f'<li class="{"ok" if k == q["answer"] else "ng"}"><b>{"○" if k == q["answer"] else "×"}</b> {rich(q["choices"][k])}<br><small>{rich(ce[k]) if k < len(ce) else ""}</small></li>' for k in range(len(q['choices'])))
     return f'''<article class="q" id="{e(q['id'])}"><p class="qn">問{i}</p><p class="qt">{rich(q['question'])}</p><ol class="ch">{ch}</ol>
-<details><summary>答えと解説を見る</summary><p class="ans">答え：<b>{q['answer'] + 1}. {rich(q['choices'][q['answer']])}</b></p><p>{rich(q.get('explanation', ''))}</p><ul class="why">{why}</ul></details></article>'''
+<details><summary>答えと解説を見る</summary><p class="ans">答え：<b>{q['answer'] + 1}. {rich(q['choices'][q['answer']])}</b></p><p>{rich(q.get('explanation', ''))}</p><ul class="why">{why}</ul>{tipline}</details></article>'''
 
 # ---------- 地図 ----------
 MARK = {'stage': ('現場', '#d93a2b'), 'exit': ('出口', '#1f5fbf'), 'chest': ('宝箱', '#b07800'), 'spring': ('回復の泉', '#0f8a7a'), 'building': ('建物', '#6a3fb5'), 'sign': ('看板', '#555')}
@@ -267,6 +269,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .ans{font-size:18px;margin:6px 0}
 .why{list-style:none;padding:0}.why li{padding:6px 8px;border-radius:8px;margin:4px 0}
 .why .ok{background:var(--memo)}.why .ng{background:#f7f3ee}
+.qtip{background:var(--miss);border:1px solid var(--missL);border-radius:8px;padding:6px 10px;margin:8px 0}
 .why small{color:var(--sub);font-size:15px}
 .grid2{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
 .encard{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;scroll-margin-top:70px}
@@ -503,9 +506,30 @@ def build_study():
                            + ''.join(q_html(q, i + 1) for i, q in enumerate(qs)) + '</section>')
             title = f'{area_name(town)}の要点と問題'
             page(f'study/q-{town}.html', title, ('<p class="lead">答えは「答えと解説を見る」をタップすると出ます。先に自分で考えてから開きましょう。</p>' + ''.join(out)), [('study/index.html', '勉強'), ('', title)])
-    # 要点まとめ（分野ごとに要点だけ）
-    for gname, towns in STUDY_GROUPS:
-        pass
+    # 要点まとめ（分野ごとに要点だけ）と、試験直前まとめ
+    last = []
+    for gi, (gname, towns) in enumerate(STUDY_GROUPS):
+        out = [box('hint', '読み方', ['現場の順に「覚えること」だけを並べています。くわしくは各見出しの「問題へ」から。'])]
+        for town in towns:
+            out.append(f'<h2>{e(area_name(town))}</h2>')
+            for sid in [x for x in W['stages'] if x.split('-')[0] == town]:
+                st = W['stages'][sid]; core = [c[1] if isinstance(c, list) else c for c in (st.get('core') or [])]
+                if not core: continue
+                out.append(f'<section class="stage" id="{sid}"><h3>{"👑 " if st.get("boss") else ""}{e(st["name"])} <a class="tag" href="q-{town}.html#{sid}">問題へ</a></h3><ul>' + ''.join(f'<li>{rich(c)}</li>' for c in core) + '</ul></section>')
+        page(f'study/points-{gi}.html', f'要点：{gname}', ''.join(out), [('study/index.html', '勉強'), ('', f'要点：{gname}')])
+        tps = collections.Counter(q['topic'] for q in Q if q['town'] in towns and q['pool'] != 'mock')
+        miss, tabs = [], []
+        for tp, _ in tps.most_common():
+            t = tip_for(tp)
+            if not t: continue
+            if t['text'] not in miss: miss.append(t['text'])
+            if t['table'] not in tabs: tabs.append(t['table'])
+        memo = [n for t in tabs for n in (TABLES[t].get('notes') or []) if not n.startswith('まちがえやすい')]
+        miss += [n.replace('まちがえやすい：', '') for t in tabs for n in (TABLES[t].get('notes') or []) if n.startswith('まちがえやすい')]
+        if memo or miss:
+            last.append(f'<h2>{e(gname)}</h2>' + box('memo', 'ここだけは覚える', list(dict.fromkeys(memo))) + box('miss', 'まちがえやすい', list(dict.fromkeys(miss)))
+                        + '<p class="rel">表：' + '、'.join(f'<a href="tables.html#{t}">{e(TABLES[t]["title"])}</a>' for t in tabs) + '</p>')
+    page('study/last.html', '試験直前：ここだけは覚える', '<p class="lead">試験の前に、ここだけ読み返しましょう。分野ごとに「覚えること」と「まちがえやすいところ」を短くまとめました。</p>' + ''.join(last), [('study/index.html', '勉強'), ('', '試験直前')])
     # 出題範囲
     kid_stage = collections.defaultdict(set)
     for q in Q:
@@ -525,7 +549,9 @@ def build_study():
         gl += f'<h2>{e(gname)}</h2><div class="cards">{cards}</div>'
     members = ''.join(f'<li><b>{e(v["name"])}</b>' + (f'（{e(v["subject"])}）' if v.get('subject') else '') + '<ul>' + ''.join(f'<li>{rich(x)}</li>' for x in v.get('tips', [])) + '</ul></li>' for v in CH['members'].values())
     body = ('<p class="lead">ゲームをしなくても、ここだけで勉強できます。表 → 要点 → 問題 の順がおすすめです。</p>'
-            + '<div class="cards"><a class="card" href="tables.html"><b>📊 まとめ表</b><small>6つの類・第4類の品名・保安距離・消火設備など ' + str(len(OB['tables'])) + ' 枚</small></a>'
+            + '<div class="cards"><a class="card" href="last.html" style="border:2px solid var(--brand)"><b>⏰ 試験直前：ここだけは覚える</b><small>分野ごとの「覚える」と「まちがえやすい」</small></a>'
+            + ''.join(f'<a class="card" href="points-{gi}.html"><b>📝 要点：{e(g)}</b><small>現場の「覚えること」を続けて読む</small></a>' for gi, (g, _) in enumerate(STUDY_GROUPS))
+            + '<a class="card" href="tables.html"><b>📊 まとめ表</b><small>6つの類・第4類の品名・保安距離・消火設備など ' + str(len(OB['tables'])) + ' 枚</small></a>'
             + '<a class="card" href="miss.html"><b>⚠️ まちがえやすい一覧</b><small>分野ごとの「ここで迷う」1行</small></a>'
             + '<a class="card" href="range.html"><b>✅ 出題範囲</b><small>項目と、勉強できる所</small></a></div>'
             + box('memo', '案内役のアドバイス', [] ) .replace('<ul></ul>', '') + (f'<section class="box memo"><h2>✅ 案内役のアドバイス</h2><ul>{members}</ul></section>')
