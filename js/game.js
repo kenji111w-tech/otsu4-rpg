@@ -107,11 +107,13 @@ class Game {
     if (saved) items.push({ label: 'つづきから', value: 'cont', note: `${saved.name}・${this.world.maps[saved.map].name}` });
     items.push({ label: 'はじめから', value: 'new' });
     items.push({ label: '試験センター（模試）', value: 'exam', note: '本番と同じ35問・2時間' });
+    items.push({ label: '📖 攻略サイト', value: 'guide', note: '地図・ボスの倒し方・表と問題で勉強' });
     items.push({ label: 'バックアップ', value: 'backup' });
     items.push({ label: '音の設定', value: 'sound', note: `音楽${Sound.prefs.bgm ? 'オン' : 'オフ'}・効果音${Sound.prefs.se ? 'オン' : 'オフ'}` });
     const v = await choose(null, items, { cancel: false, cls: 'titlemenu' });
     t.remove(); document.body.classList.remove('on-title'); $('#app').setAttribute('data-kyuppo-play', '');
     if (v === 'backup') { await this.backupMenu(); return this.title(); }
+    if (v === 'guide') { location.href = 'guide/index.html'; return; }
     if (v === 'sound') { await this.soundSettings(); return this.title(); }
     if (v === 'exam') { await this.examCenter(saved); return this.title(); }
     if (v === 'new') {
