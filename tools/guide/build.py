@@ -1,4 +1,4 @@
-# 乙4RPG 攻略サイト（guide/）を、ゲームのデータから作る
+# RPG 攻略サイト（guide/）を、ゲームのデータから作る（ゲームごとの設定は tools/guide/game.py）
 # 使い方：python3 tools/guide/build.py   （絵は先に tools/guide/shots.py で作っておく）
 # 仕様は docs/GUIDE_SPEC.md。手で guide/*.html を直さない（このスクリプトを直す）
 import json, os, re, html, subprocess, collections, shutil
@@ -11,7 +11,9 @@ CH = json.load(open(os.path.join(ROOT, 'data', 'characters.json')))
 SYL = json.load(open(os.path.join(ROOT, 'data', 'syllabus.json')))
 OB = json.loads(subprocess.run(['node', os.path.join(ROOT, 'tools', 'guide', 'dump_oboe.mjs')], capture_output=True, text=True, check=True).stdout)
 TABLES = {t['id']: t for t in OB['tables']}
-GAME = '乙4RPG'
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from game import *
 import hashlib
 CSSV = ''
 e = lambda s: html.escape(str(s), quote=True)
@@ -32,14 +34,6 @@ def say(lines):
     return ''.join(out)
 
 # ---------- 地域（このサイトの分け方。ゲームの進む順） ----------
-REGIONS = [
-    ('start', 'はじまりの村', '旅のはじまり。戦い方を覚える。', ['village', 'field']),
-    ('law', '法令の国', '危険物の法令。指定数量・許可・保安・位置構造設備・貯蔵運搬。', ['town1', 'field2', 'town2', 'field3', 'town3', 'dungeon1', 'pass2', 'castle3']),
-    ('phys', '燃焼と化学の地方', '物理・化学。燃えるしくみ・消火・熱・化学。', ['town4', 'town5', 'dungeon4', 'tower5']),
-    ('d4', '危険物の国（第4類）', '第4類の品名ごとの性質と消火。', ['town6', 'town7', 'town8', 'town9', 'town10', 'town11', 'town12', 'field4']),
-    ('last', '試練の塔', '最後の塔。全分野からの総まとめ。', ['tower6']),
-    ('other', 'ほかの類の地方', '第1・2・3・5・6類の性質と消火（乙4では他の類の概要が出る）。', ['fire1', 'fire2', 'fire3', 'fire5', 'fire6']),
-]
 MAP_REGION = {m: r for r in REGIONS for m in r[3]}
 ORDER = [m for r in REGIONS for m in r[3]]
 assert set(ORDER) == set(W['maps']), set(W['maps']) ^ set(ORDER)
@@ -377,12 +371,12 @@ def map_counts(mid):
 
 def build_chart():
     out = ['<p class="lead">ゲームを進める順番です。上から順に進めば、行けない場所でまようことはありません。</p>',
-           box('memo', 'ここを覚える', ['現場には「入れる条件」があります。前の現場を解決すると、次に入れます。', '町の出口の中には、ボスを倒すまで通れないものがあります。', 'こまったら、町の消防署・案内役に話しかけると、次に行く所を教えてくれます。'])]
+           box('memo', 'ここを覚える', ['現場には「入れる条件」があります。前の現場を解決すると、次に入れます。', EXIT_NOTE, ASK])]
     out.append('<ol class="flow">')
     for rid, name, desc, mids in REGIONS:
         for mid in mids:
             st = [ev['id'] for ev in W['maps'][mid]['events'] if ev['type'] == 'stage']
-            if not st and mid not in ('village', 'field'): continue
+            if not st and mid not in CHART_SKIP: continue
             items = '、'.join(f'<a href="map/{mid}.html#{s}">{"👑" if W["stages"][s].get("boss") else ""}{e(W["stages"][s]["name"])}</a>' for s in st)
             out.append(f'<li><b><a href="map/{mid}.html">{e(W["maps"][mid]["name"])}</a></b>　<span class="tag">{e(name)}</span><br>{items or e(desc)}</li>')
     out.append('</ol>')
@@ -390,7 +384,7 @@ def build_chart():
 
 def enemy_card(eid, depth=0):
     E = W['enemies'][eid]
-    where = '、'.join(stage_link(s, depth) for s in ENEMY_STAGES.get(eid, [])) or ('チュートリアル・草原など' if E.get('area') == 'tutorial' else '戦いで出る')
+    where = '、'.join(stage_link(s, depth) for s in ENEMY_STAGES.get(eid, [])) or (WHERE_TUTORIAL if E.get('area') == 'tutorial' else '戦いで出る')
     tags = ('<span class="tag boss">ボス</span>' if E.get('boss') else '') + (f'<span class="tag">再生 {E["regen"]}</span>' if E.get('regen') else '')
     return fix_img(f'''<div class="encard" id="{eid}">{enemy_img(eid)}<div><h3>{e(E["name"])} {tags}</h3>
 <p class="stats">HP {E["hp"]}・攻撃 {E["atk"]}・守り {E["def"]}・経験値 {E["exp"]}・お金 {E["gold"]}</p>
@@ -401,7 +395,7 @@ def build_enemies():
     for eid, E in W['enemies'].items():
         groups.setdefault(E.get('area', 'その他'), []).append(eid)
     out = ['<p class="lead">ゲームに出る魔物 ' + str(len(W['enemies'])) + ' 体。「弱点の知識」を勉強しておくと、問題に答えやすくなります。</p>',
-           box('memo', 'ここを覚える', ['魔物のこうげきのときに出る問題に正しく答えると、ダメージが4分の1になります（くわしくは「戦いのしくみ」）。', '「再生」のある魔物は、正体を見抜く（とくぎ「物質識別」など）と再生しなくなり、とどめをさせるようになります。'])]
+           box('memo', 'ここを覚える', ['魔物のこうげきのときに出る問題に正しく答えると、ダメージが4分の1になります（くわしくは「戦いのしくみ」）。', f'「再生」のある魔物は、正体を見抜く（とくぎ「{IDENTIFY}」など）と再生しなくなり、とどめをさせるようになります。'])]
     for area, ids in groups.items():
         out.append(f'<h2>{e(area_name(area))}</h2><div class="grid2">' + ''.join(enemy_card(i) for i in ids) + '</div>')
     page('enemies.html', '魔物図鑑', ''.join(out), [('', '魔物図鑑')])
@@ -409,7 +403,7 @@ def build_enemies():
 def area_name(a):
     for sid, mid in STAGE_MAP.items():
         if sid.split('-')[0] == a: return W['maps'][mid]['name']
-    return {'tutorial': 'はじまり（チュートリアル）'}.get(a, a)
+    return {'tutorial': TUTORIAL}.get(a, a)
 
 def build_bosses():
     out = ['<p class="lead">ボスの倒し方です。ボスは強い大技を使ってきます。予告を見たら、あわてずに「たいさく」を選びましょう。</p>',
@@ -426,7 +420,7 @@ def build_bosses():
         out.append(fix_img(f'''<section class="stage bossst" id="{en}"><h3>👑 {e(E["name"])}</h3><div class="stinfo">{enemy_img(en)}<dl>
 <dt>場所</dt><dd>{stage_link(sid, 0)}（{e(W["maps"][STAGE_MAP[sid]]["name"])}）</dd><dt>HP</dt><dd>{E["hp"]}（再生 {E.get("regen", 0)}）</dd><dt>攻撃・守り</dt><dd>{E["atk"]}・{E["def"]}</dd></dl></div>
 <dl class="kv"><dt>入れる条件</dt><dd>{stage_link(s["need"], 0) + " を解決したあと" if s.get("need") else "はじめから"}</dd><dt>弱点の知識</dt><dd>{e(E.get("weak", ""))}</dd>{"<dt>呼ぶ仲間</dt><dd>" + calls + "</dd>" if calls else ""}</dl>
-<ol class="flow"><li>戦う前に「<a href="study/{s_topic_page(sid)}#{sid}">このボスの問題</a>」と、下の「まちがえやすい」を読む。</li>{'<li>はじめに正体を見抜いて、再生を止める（再生 ' + str(E.get('regen', 0)) + '／ターン）。</li>' if E.get('regen') else ''}<li>予告が出たら、危険察知があれば使い、次のターンのたいさくに正しく答えて、ボスをくずす。</li><li>くずれたら、すぐに攻撃（ダメージ2倍。とどめはこの時だけ）。</li>{'<li>4ターン目と7ターン目に仲間を呼ぶ予告がある。</li>' if E.get('calls') else ''}<li>HPが減ったら、やくそうで回復。</li></ol>
+<ol class="flow"><li>戦う前に「<a href="study/{s_topic_page(sid)}#{sid}">このボスの問題</a>」と、下の「まちがえやすい」を読む。</li>{'<li>はじめに正体を見抜いて、再生を止める（再生 ' + str(E.get('regen', 0)) + '／ターン）。</li>' if E.get('regen') else 'f'}<li>予告が出たら、{GUARD}があれば使い、次のターンのたいさくに正しく答えて、ボスをくずす。</li><li>くずれたら、すぐに攻撃（ダメージ2倍。とどめはこの時だけ）。</li>{'<li>4ターン目と7ターン目に仲間を呼ぶ予告がある。</li>' if E.get('calls') else ''}<li>HPが減ったら、やくそうで回復。</li></ol>
 {box("miss", "まちがえやすい", tps)}</section>''', 0))
     page('bosses.html', 'ボス攻略', ''.join(out), [('', 'ボス攻略')])
 
@@ -435,7 +429,7 @@ def build_skills():
     for sid, s in W['stages'].items():
         if s.get('skill'): learn.setdefault(s['skill'], sid)
     rows = ''.join(f'<tr id="{k}"><th scope="row">{e(v["name"])}</th><td>{e(W["memberNames"].get(v.get("user"), v.get("user", "")))}</td><td>{v.get("mp", "")}</td><td>{e(v.get("desc", ""))}</td><td>{stage_link(learn[k], 0) if k in learn else ""}</td></tr>' for k, v in W['skills'].items())
-    out = [box('memo', 'ここを覚える', ['とくぎはMPを使います。MPは宿屋・回復の泉・まほうのみずで回復。', '見抜いた敵には「物質識別」は使えません（「もう見抜いた」と出ます）。']),
+    out = [box('memo', 'ここを覚える', ['とくぎはMPを使います。MPは宿屋・回復の泉・まほうのみずで回復。', f'見抜いた敵には「{IDENTIFY}」は使えません（「もう見抜いた」と出ます）。']),
            f'<div class="tbl"><table><thead><tr><th>とくぎ</th><th>使う人</th><th>MP</th><th>効果</th><th>覚える現場</th></tr></thead><tbody>{rows}</tbody></table></div>']
     page('skills.html', 'とくぎ一覧', ''.join(out), [('', 'とくぎ')])
 
@@ -477,14 +471,13 @@ def build_battle():
             + '<h2>敵の行動</h2><ul class="flow">'
             + '<li><b>こうげき</b>：問題が出る。正解でダメージ4分の1、早く正解すればミス。「ぼうぎょ」中は、正解すればかならずミス。</li>'
             + '<li><b>再生</b>：見抜いていない敵は、毎ターンHPが回復する。</li>'
-            + '<li><b>予告 → 大技</b>：予告の問題に、次のターンで正しく答えれば不発（敵はくずれる）。まちがえると、味方全員に大ダメージ。予告中に「危険察知」を使っておくと、大技のダメージが半分。</li>'
+            + f'<li><b>予告 → 大技</b>：予告の問題に、次のターンで正しく答えれば不発（敵はくずれる）。まちがえると、味方全員に大ダメージ。予告中に「{GUARD}」を使っておくと、大技のダメージが半分。</li>'
             + '<li><b>仲間を呼ぶ</b>：呼ぶ魔物がいる敵は、4ターン目（ボスは7ターン目にも）に仲間呼びの予告をする。</li></ul>'
-            + box('miss', 'まちがえやすい', ['ボスは「にげる」ができない。準備してから入る。', '「危険察知」は、予告が出ていないときに使っても効果がない（MPは使わない）。', '見抜いた敵に「物質識別」は使えない（「もう見抜いた」と出る）。'])
+            + box('miss', 'まちがえやすい', ['ボスは「にげる」ができない。準備してから入る。', f'「{GUARD}」は、予告が出ていないときに使っても効果がない（MPは使わない）。', f'見抜いた敵に「{IDENTIFY}」は使えない（「もう見抜いた」と出る）。'])
             + box('hint', '負けてしまったら', ['最後に泊まった宿屋にもどります。失うものはありません。', '前の現場で経験値をためてレベルを上げる。', 'その現場の「覚えること」「まちがえやすい」を読んでから、もう一度。']))
     page('battle.html', '戦いのしくみ', body, [('', '戦いのしくみ')])
 
-STUDY_GROUPS = [('法令', ['L1', 'L2', 'L3', 'Q1', 'Q2', 'D1', 'D2', 'D3']), ('物理・化学', ['P1', 'P2', 'P3', 'P4']),
-                ('性質・消火（第4類）', ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8']), ('他の類', ['R1', 'R2', 'R3', 'R5', 'R6']), ('総まとめ', ['F'])]
+
 
 def build_study():
     # 表
@@ -565,7 +558,7 @@ def build_index():
     n_q = sum(1 for q in Q if q['pool'] != 'mock')
     cards = ''.join(f'<a class="card" href="{h}"><b>{e(t)}</b></a>' for h, t in NAV[1:])
     body = (f'<p class="lead">{GAME}を、迷わずに最後まで進めるための攻略サイトです。地図・ボスの倒し方に加えて、表・要点・問題（{n_q}問）で、ここだけでも勉強できます。</p>'
-            + box('memo', 'はじめての人へ', ['ゲームの目的：町の事件を解決しながら、危険物取扱者（乙種第4類）の知識を身につける。', '進め方：町の現場に入る → 授業を聞く → 魔物と戦う（問題に答える）→ 手がかりを集める → ボスを倒す。', '迷ったら「攻略チャート」の順に進む。'])
+            + box('memo', 'はじめての人へ', [GOAL, FLOW, '迷ったら「攻略チャート」の順に進む。'])
             + f'<div class="cards">{cards}</div>'
             + '<h2>地方から探す</h2><div class="cards">' + ''.join(f'<a class="card" href="world.html#{r[0]}"><b>{e(r[1])}</b><small>{e(r[2])}</small></a>' for r in REGIONS) + '</div>')
     page('index.html', f'{GAME} 攻略トップ', body)
