@@ -515,12 +515,24 @@ def build_battle():
         head = ''.join(f'<th scope="col">{e(c)}</th>' for c in x['cols'])
         rows = ''.join('<tr>' + ''.join((f'<th scope="row">{e(c)}</th>' if i == 0 else f'<td data-l="{e(x["cols"][i])}">{e(c)}</td>') for i, c in enumerate(r)) + '</tr>' for r in x['rows'])
         return f'<div class="tbl stack"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+    # ゲーム画面の見方（ボス戦の写真に番号）
+    first = next((W['stages'][x]['enemy'] for mid in ORDER for ev in W['maps'][mid]['events'] if ev['type'] == 'stage' for x in [ev['id']] if W['stages'][x].get('boss')), None)
+    view = ''
+    if first and os.path.exists(os.path.join(G, 'img', 'battle', first + '.jpg')):
+        pins = [(1, 94, 6, '敵の名前と、いまの状態'), (2, 86, 12, '敵のHP（赤いバー）'), (3, 80, 30, '敵の絵。札の言葉や数字は、覚える手がかり'), (4, 47, 74, '味方のHPとMP'), (5, 92, 89, 'メッセージ（タップで次へ）')]
+        marks = ''.join(f'<span class="pin k-stage" style="left:{x}%;top:{y}%">{n}</span>' for n, x, y, _ in pins)
+        rows = ''.join(f'<li><span class="n k-stage">{n}</span><div>{e(t)}</div></li>' for n, _, _, t in pins)
+        state = {'cols': ['名前のあとの印', '意味'], 'rows': [['（再生中）', '毎ターンHPが回復する。正体を見抜くまで、とどめをさせない'], ['（見抜いた）', '正体がわかった。再生が止まり、ダメージ1.5倍'], ['（予告中！）', '大技の前ぶれ。次のターンの問題に正しく答えると不発'], ['（仲間呼び！）', '仲間を呼ぶ前ぶれ。正しく答えると仲間は帰る'], ['（くずれた）', 'こうげきのダメージ2倍。ボスは、このときだけとどめをさせる']]}
+        hd = ''.join(f'<th scope="col">{e(c)}</th>' for c in state['cols'])
+        rw = ''.join(f'<tr><th scope="row">{e(r[0])}</th><td>{e(r[1])}</td></tr>' for r in state['rows'])
+        view = (f'<h2 id="view">ゲーム画面の見方</h2><figure class="map"><div class="mapwrap" style="max-width:390px"><img src="img/battle/{first}.jpg" alt="戦いの画面の例" width="390" height="470">{marks}</div></figure>'
+                f'<ul class="evlist">{rows}</ul><div class="tbl"><table><thead><tr>{hd}</tr></thead><tbody>{rw}</tbody></table></div>')
     body = (box('memo', 'ここだけは覚える', ['魔物のこうげきのとき、問題が出ます。正解するとダメージが4分の1。すばやく正解すると、かわしてミスにできます。',
                                           '「すばやく」＝ヒントや「迷ったけど決定」を使わず、8秒以内（長い問題は12秒以内）に正解すること。',
                                           '「再生」する魔物は、正体を見抜かないと、とどめをさせません。',
                                           'ボスは、「くずれた」ときしか、とどめをさせません。',
                                           '大技の予告が出たら、次のターンの問題（たいさく）に正しく答えると、大技は不発になり、敵がくずれます。'])
-            + '<h2>コマンド</h2>' + t(cmd)
+            + view + '<h2>コマンド</h2>' + t(cmd)
             + '<h2>ダメージが大きくなる状態</h2>' + t(mul)
             + '<h2>敵の行動</h2><ul class="flow">'
             + '<li><b>こうげき</b>：問題が出る。正解でダメージ4分の1、早く正解すればミス。「ぼうぎょ」中は、正解すればかならずミス。</li>'
@@ -612,6 +624,7 @@ def build_study():
 def build_index():
     n_q = sum(1 for q in Q if q['pool'] != 'mock')
     cards = ''.join(f'<a class="card" href="{h}"><b>{e(t)}</b></a>' for h, t in NAV[1:])
+    cards += '<a class="card" href="battle.html#view"><b>🎮 ゲーム画面の見方</b><small>戦いの画面の印の意味（再生中・予告中・くずれた など）</small></a>'
     body = (f'<p class="lead">{GAME}を、迷わずに最後まで進めるための攻略サイトです。地図・ボスの倒し方に加えて、表・要点・問題（{n_q}問）で、ここだけでも勉強できます。</p>'
             + box('memo', 'はじめての人へ', [GOAL, FLOW, '迷ったら「攻略チャート」の順に進む。'])
             + f'<div class="cards">{cards}</div>'
