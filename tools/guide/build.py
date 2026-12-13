@@ -63,7 +63,25 @@ NAV = [('index.html', '🏠 トップ'), ('chart.html', '🧭 攻略チャート
        ('enemies.html', '👾 魔物図鑑'), ('skills.html', '✨ とくぎ'), ('items.html', '🧪 道具'), ('mysteries.html', '🔎 事件'), ('battle.html', '⚔ 戦いのしくみ'),
        ('study/index.html', '📚 勉強（表・要点・問題）')]
 
+def stackify(body):
+    # スマホでは表を1行ずつカードにする：見出しの名前を各セルに data-l でつける
+    def one(m):
+        t = m.group(0)
+        hm = re.search(r'<thead><tr>(.*?)</tr></thead>', t)
+        if not hm: return t
+        heads = [re.sub(r'<[^>]+>', '', h) for h in re.findall(r'<th[^>]*>(.*?)</th>', hm.group(1))]
+        def row(rm):
+            cells = re.findall(r'(<t[hd][^>]*>.*?</t[hd]>)', rm.group(1)); out = []
+            for i, c in enumerate(cells):
+                if c.startswith('<td') and 'data-l=' not in c and i < len(heads): c = c.replace('<td', f'<td data-l="{e(heads[i])}"', 1)
+                out.append(c)
+            return '<tr' + rm.group(0)[3:rm.group(0).index('>') + 1][:-1] + '>' + ''.join(out) + '</tr>'
+        t = re.sub(r'<tr[^>]*>(.*?)</tr>', lambda rm: row(rm) if '<td' in rm.group(1) else rm.group(0), t)
+        return t.replace('<div class="tbl">', '<div class="tbl stack">', 1)
+    return re.sub(r'<div class="tbl">.*?</table></div>', one, body, flags=re.S)
+
 def page(path, title, body, crumbs=()):
+    body = stackify(body)
     depth = path.count('/')
     up = '../' * depth
     nav = ''.join(f'<li><a href="{up}{h}">{e(t)}</a></li>' for h, t in NAV)
@@ -279,7 +297,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .flow{counter-reset:f;list-style:none;padding:0}.flow>li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 52px;margin:10px 0}
 .flow>li::before{counter-increment:f;content:counter(f);position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;text-align:center;line-height:30px;font-weight:700}
 .spoiler summary{color:var(--missL)}
-@media(max-width:640px){.stack{border:0;background:none;overflow:visible}.stack table{min-width:0}.stack thead{display:none}.stack tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.stack tbody th{display:block;white-space:normal;background:var(--brand2);color:#fff;font-size:18px}.stack td{display:grid;grid-template-columns:6.5em 1fr;gap:8px;border-bottom:1px solid #eee}.stack td::before{content:attr(data-l);font-weight:700;color:var(--sub)}.stack tbody tr:nth-child(even) td{background:#fff}}
+@media(max-width:640px){.stack{border:0;background:none;overflow:visible}.stack table{min-width:0}.stack thead{display:none}.stack tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.stack tbody th{display:block;white-space:normal;background:var(--brand2);color:#fff;font-size:18px}.stack tbody th a{color:#fff}.stack td{display:grid;grid-template-columns:6.5em 1fr;gap:8px;border-bottom:1px solid #eee}.stack td::before{content:attr(data-l);font-weight:700;color:var(--sub)}.stack tbody tr:nth-child(even) td{background:#fff}}
 footer{max-width:960px;margin:0 auto;padding:16px 14px 40px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
 '''
 
