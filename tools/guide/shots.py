@@ -8,6 +8,13 @@ W = json.load(open(os.path.join(ROOT, 'data', 'world.json')))
 PORT = 8791
 srv = subprocess.Popen(['python3', '-m', 'http.server', str(PORT)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 time.sleep(1)
+def fit(path, size):
+    # まわりの空白を切り、はみ出さないように正方形に入れなおす
+    from PIL import Image
+    im = Image.open(path).convert('RGBA'); bb = im.getchannel('A').getbbox()
+    if bb: im = im.crop(bb)
+    w, h = im.size; k = (size * .9) / max(w, h); im = im.resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS)
+    out = Image.new('RGBA', (size, size), (0, 0, 0, 0)); out.paste(im, ((size - im.width) // 2, (size - im.height) // 2), im); out.save(path)
 def save(path, url):
     open(path, 'wb').write(base64.b64decode(url.split(',', 1)[1]))
 try:
@@ -18,7 +25,8 @@ try:
         for mid, m in W['maps'].items():
             save(f'{OUT}/map/{mid}.png', pg.evaluate('([t,s]) => drawMap(t, s)', [m['tiles'], 32]))
         for eid in W['enemies']:
-            save(f'{OUT}/enemy/{eid}.png', pg.evaluate('([i,s]) => drawEnemyPng(i, s)', [eid, 160]))
+            save(f'{OUT}/enemy/{eid}.png', pg.evaluate('([i,s]) => drawEnemyPng(i, s)', [eid, 480]))
+            fit(f'{OUT}/enemy/{eid}.png', 160)
         looks = pg.evaluate("Object.keys((window.__looks)||{})") or []
         for look in ['hero', 'roshi', 'hoan', 'kemi', 'sekiyu', 'villager', 'villager2', 'child', 'captain']:
             save(f'{OUT}/person/{look}.png', pg.evaluate('([l,s]) => drawPersonPng(l, s)', [look, 96]))

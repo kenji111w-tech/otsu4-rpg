@@ -11,7 +11,7 @@ window.drawMap = (tiles, ts, outside) => {
 };
 window.drawEnemyPng = (id, size) => {
   c.width = size; c.height = size; ctx.clearRect(0, 0, size, size);
-  drawEnemy(ctx, id, size / 2, size / 2, size * 0.38, 0);
+  drawEnemy(ctx, id, size / 2, size / 2, size * 0.22, 0);
   return c.toDataURL('image/png');
 };
 window.drawPersonPng = (look, size) => {

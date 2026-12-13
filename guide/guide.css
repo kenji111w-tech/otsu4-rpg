@@ -34,6 +34,7 @@ tbody tr:nth-child(even) td{background:#fcfaf7}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;min-height:44px}
 .card b{display:block;font-size:18px;color:var(--brand2)}.card small{color:var(--sub);font-size:15px}
 a.card:hover{border-color:var(--brand)}
+.world{margin:10px auto;max-width:520px}.world svg{display:block}.world a:focus rect{stroke:#f0a020}
 .map{margin:10px 0}.mapwrap{position:relative;max-width:640px}
 .mapwrap img{display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated;border:1px solid var(--line)}
 .pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;line-height:28px;text-align:center;text-decoration:none;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}

@@ -239,6 +239,7 @@ tbody tr:nth-child(even) td{background:#fcfaf7}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;min-height:44px}
 .card b{display:block;font-size:18px;color:var(--brand2)}.card small{color:var(--sub);font-size:15px}
 a.card:hover{border-color:var(--brand)}
+.world{margin:10px auto;max-width:520px}.world svg{display:block}.world a:focus rect{stroke:#f0a020}
 .map{margin:10px 0}.mapwrap{position:relative;max-width:640px}
 .mapwrap img{display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated;border:1px solid var(--line)}
 .pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;line-height:28px;text-align:center;text-decoration:none;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
@@ -312,7 +313,8 @@ def build_maps():
         page(f'map/{mid}.html', m['name'], body, [('world.html', '世界のマップ'), ('', m['name'])])
 
 def build_world():
-    out = ['<p class="lead">世界は6つの地方に分かれています。地図をタップすると、くわしいページへ。</p>']
+    out = ['<p class="lead">世界は6つの地方に分かれています。上から下へ、ゲームの進む順に並んでいます。場所をタップすると、くわしいページへ。</p>', world_svg(),
+           box('memo', 'ここを覚える', ['実線は、出口でつながっている道。点線は、別の行き方（ワープなど）でつながる所。', '👑 はボスがいる場所。ボスを倒すと、次の地方への道が開きます。'])]
     for rid, name, desc, mids in REGIONS:
         cards = ''.join(f'<a class="card" href="map/{m}.html"><img src="img/map/{m}.png" alt="" style="width:100%;height:auto;border-radius:8px;image-rendering:pixelated"><b>{e(W["maps"][m]["name"])}</b><small>{map_counts(m)}</small></a>' for m in mids)
         out.append(f'<h2 id="{rid}">{e(name)}</h2><p>{e(desc)}</p><div class="cards">{cards}</div>')
@@ -325,6 +327,39 @@ def build_world():
         links.append(f'<tr><th scope="row"><a href="map/{mid}.html">{e(W["maps"][mid]["name"])}</a></th><td>' + '、'.join(f'<a href="map/{t}.html">{e(W["maps"][t]["name"])}</a>' for t in tos) + '</td></tr>')
     out.append('<h2>どこからどこへ行けるか</h2><div class="tbl"><table><thead><tr><th>場所</th><th>出口の行き先</th></tr></thead><tbody>' + ''.join(links) + '</tbody></table></div>')
     page('world.html', '世界のマップ', ''.join(out), [('', '世界のマップ')])
+
+def world_svg():
+    # 1列ずつ、左右に交互に置いた場所を線でつなぐ（スマホで縦に読める）
+    Wd = 360; rowh = 92; y = 10; nodes = {}; parts = []; heads = []
+    for rid, name, desc, mids in REGIONS:
+        heads.append((y, name)); y += 34
+        for i, mid in enumerate(mids):
+            x = 6 if i % 2 == 0 else 154
+            nodes[mid] = (x, y); y += rowh
+        y += 8
+    H = y + 10
+    conn = set()
+    for mid in ORDER:
+        for ev in W['maps'][mid]['events']:
+            if ev['type'] == 'exit': conn.add(tuple(sorted((mid, ev['to']))))
+    for i in range(len(ORDER) - 1):
+        a, b = ORDER[i], ORDER[i + 1]
+        (x1, y1), (x2, y2) = nodes[a], nodes[b]
+        dash = '' if tuple(sorted((a, b))) in conn else ' stroke-dasharray="6 6"'
+        parts.append(f'<path d="M{x1 + 98} {y1 + 40} C {x1 + 98} {y1 + 80}, {x2 + 98} {y2}, {x2 + 98} {y2 + 40}" fill="none" stroke="#b3401f" stroke-width="4"{dash}/>')
+    for y0, name in heads:
+        parts.append(f'<rect x="0" y="{y0}" width="{Wd}" height="28" rx="8" fill="#7a2a12"/><text x="12" y="{y0 + 20}" fill="#fff" font-size="16" font-weight="700">{e(name)}</text>')
+    for mid, (x, y0) in nodes.items():
+        m = W['maps'][mid]; boss = any(ev['type'] == 'stage' and W['stages'][ev['id']].get('boss') for ev in m['events'])
+        nm = m['name'].split(' '); main = nm[-1]; sub = nm[0] if len(nm) > 1 else ''
+        c = collections.Counter(ev['type'] for ev in m['events'])
+        info = '・'.join(x for x in [f'現場{c["stage"]}' if c['stage'] else '', f'箱{c["chest"]}' if c['chest'] else '', f'泉{c["spring"]}' if c['spring'] else ''] if x) or '町・道'
+        parts.append(f'<a href="map/{mid}.html"><rect x="{x}" y="{y0}" width="196" height="80" rx="10" fill="#fff" stroke="#ddd6cb" stroke-width="2"/>'
+                     f'<image href="img/map/{mid}.png" x="{x + 6}" y="{y0 + 6}" width="84" height="68" preserveAspectRatio="xMidYMid slice"/>'
+                     + (f'<text x="{x + 96}" y="{y0 + 20}" font-size="11" fill="#4a4f57">{e(sub)}</text>' if sub else '')
+                     + f'<text x="{x + 96}" y="{y0 + 42}" font-size="{15 if len(main) <= 6 else 12 if len(main) <= 8 else 10.5}" font-weight="700" fill="#1f2328">{e(main)}</text>'
+                     + f'<text x="{x + 96}" y="{y0 + 66}" font-size="11" fill="#4a4f57">{"👑" if boss else ""}{e(info)}</text></a>')
+    return f'<figure class="world"><svg viewBox="0 0 {Wd} {H}" width="100%" role="img" aria-label="世界のつながり図">{"".join(parts)}</svg></figure>'
 
 def map_counts(mid):
     c = collections.Counter(ev['type'] for ev in W['maps'][mid]['events'])
@@ -488,7 +523,7 @@ def build_study():
     for gname, towns in STUDY_GROUPS:
         cards = ''.join(f'<a class="card" href="q-{t}.html"><b>{e(area_name(t))}</b><small>{sum(len(qs_for_stage(s)) for s in W["stages"] if s.split("-")[0] == t)}問・要点</small></a>' for t in towns)
         gl += f'<h2>{e(gname)}</h2><div class="cards">{cards}</div>'
-    members = ''.join(f'<li><b>{e(v["name"])}</b>（{e(v["subject"])}）：' + '／'.join(e(x) for x in v.get('tips', [])) + '</li>' for v in CH['members'].values())
+    members = ''.join(f'<li><b>{e(v["name"])}</b>' + (f'（{e(v["subject"])}）' if v.get('subject') else '') + '<ul>' + ''.join(f'<li>{rich(x)}</li>' for x in v.get('tips', [])) + '</ul></li>' for v in CH['members'].values())
     body = ('<p class="lead">ゲームをしなくても、ここだけで勉強できます。表 → 要点 → 問題 の順がおすすめです。</p>'
             + '<div class="cards"><a class="card" href="tables.html"><b>📊 まとめ表</b><small>6つの類・第4類の品名・保安距離・消火設備など ' + str(len(OB['tables'])) + ' 枚</small></a>'
             + '<a class="card" href="miss.html"><b>⚠️ まちがえやすい一覧</b><small>分野ごとの「ここで迷う」1行</small></a>'
