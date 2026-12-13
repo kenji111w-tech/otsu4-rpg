@@ -108,11 +108,12 @@ async function sort(f, def) {
   if (def.bins.length > 4) btns.forEach(e => { e.style.minWidth = '46%'; e.style.fontSize = '13px'; });
   f.msg(def.hint || 'カードが入る箱をえらぼう。');
   return new Promise(res => {
-    const show = () => { f.stat(`${k + 1}/${deck.length}　まちがい ${misses}`); big.textContent = deck[k].t; btns.forEach(e => { e.disabled = false; e.classList.remove('ok'); }); };
+    // 次のカードでは、前のカードの説明を消して案内にもどす（前の説明が残ると、今のカードの説明に見えるため）
+    const show = () => { f.stat(`${k + 1}/${deck.length}　まちがい ${misses}`); big.textContent = deck[k].t; btns.forEach(e => { e.disabled = false; e.classList.remove('ok'); }); if (k) f.msg(def.hint || 'カードが入る箱をえらぼう。'); };
     let lock = false;
     btns.forEach((e, bi) => e.onclick = async () => {
       if (lock) return; lock = true; const c = deck[k], ok = def.bins[bi] === c.bin;
-      if (ok) { f.se('ok'); e.classList.add('ok'); f.msg(c.why ? `○ ${c.why}` : '○ 正解'); await wait(650); }
+      if (ok) { f.se('ok'); e.classList.add('ok'); f.msg(c.why ? `○ ${c.why}` : '○ 正解'); await wait(c.why ? 1400 : 650); } // 説明は次のカードで消えるので、読めるだけ待つ
       else { misses++; f.se('ng'); f.miss(c.kid); btns.forEach(b => { b.disabled = b.textContent !== c.bin; }); btns.find(b => b.textContent === c.bin).classList.add('ok'); f.msg(`× 正しくは《${c.bin}》。${c.why || ''}`); await wait(1800); }
       k++; lock = false; if (k >= deck.length) { f.stat(`${deck.length}/${deck.length}　まちがい ${misses}`); return res(result(f, misses, def.ranks || [0, 1, 3, 5])); } show();
     });
