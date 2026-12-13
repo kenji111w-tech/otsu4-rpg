@@ -73,6 +73,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .tag.boss{background:#5a0f8a;color:#fff}
 .flow{counter-reset:f;list-style:none;padding:0}.flow>li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 52px;margin:10px 0}
 .flow>li::before{counter-increment:f;content:counter(f);position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;text-align:center;line-height:30px;font-weight:700}
+.sts{margin:4px 0 0;padding-left:1.4em}.sts li{margin:2px 0}
 .spoiler summary{color:var(--missL)}
 @media(max-width:640px){.stack{border:0;background:none;overflow:visible}.stack table{min-width:0}.stack thead{display:none}.stack tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.stack tbody th{display:block;white-space:normal;background:var(--brand2);color:#fff;font-size:18px}.stack tbody th a{color:#fff}.stack td{display:grid;grid-template-columns:6.5em 1fr;gap:8px;border-bottom:1px solid #eee}.stack td::before{content:attr(data-l);font-weight:700;color:var(--sub)}.stack tbody tr:nth-child(even) td{background:#fff}}
 footer{max-width:960px;margin:0 auto;padding:16px 14px 40px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}

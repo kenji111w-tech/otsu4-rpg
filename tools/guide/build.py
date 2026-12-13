@@ -160,7 +160,8 @@ def map_figure(mid, depth):
         marks.append(f'<a class="pin k-{t}{boss}" style="left:{left:.2f}%;top:{top:.2f}%" href="{href}" aria-label="{num} {lab}">{num}</a>')
         rows.append((num, t, ev))
     img = f'<img src="{"../" * depth}img/map/{mid}.png" alt="{e(m["name"])}の地図" width="{Wd * 32}" height="{Hd * 32}">'
-    leg = ''.join(f'<span class="lg k-{k}"><i></i>{v[0]}</span>' for k, v in MARK.items())
+    have = {t for _, t, _ in rows}
+    leg = ''.join(f'<span class="lg k-{k}"><i></i>{v[0]}</span>' for k, v in MARK.items() if k in have)
     note = '<small class="mapnote">屋内の地図は、見やすくした見取り図です（ゲームの画面は3Dです）。</small>' if m.get('indoor') else ''
     return f'<figure class="map"><div class="mapwrap">{img}{"".join(marks)}</div><figcaption>{leg}{note}</figcaption></figure>', rows
 
@@ -296,6 +297,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .tag.boss{background:#5a0f8a;color:#fff}
 .flow{counter-reset:f;list-style:none;padding:0}.flow>li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 52px;margin:10px 0}
 .flow>li::before{counter-increment:f;content:counter(f);position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;text-align:center;line-height:30px;font-weight:700}
+.sts{margin:4px 0 0;padding-left:1.4em}.sts li{margin:2px 0}
 .spoiler summary{color:var(--missL)}
 @media(max-width:640px){.stack{border:0;background:none;overflow:visible}.stack table{min-width:0}.stack thead{display:none}.stack tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.stack tbody th{display:block;white-space:normal;background:var(--brand2);color:#fff;font-size:18px}.stack tbody th a{color:#fff}.stack td{display:grid;grid-template-columns:6.5em 1fr;gap:8px;border-bottom:1px solid #eee}.stack td::before{content:attr(data-l);font-weight:700;color:var(--sub)}.stack tbody tr:nth-child(even) td{background:#fff}}
 footer{max-width:960px;margin:0 auto;padding:16px 14px 40px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
@@ -400,8 +402,8 @@ def build_chart():
         for mid in mids:
             st = [ev['id'] for ev in W['maps'][mid]['events'] if ev['type'] == 'stage']
             if not st and mid not in CHART_SKIP: continue
-            items = '、'.join(f'<a href="map/{mid}.html#{s}">{"👑" if W["stages"][s].get("boss") else ""}{e(W["stages"][s]["name"])}</a>' for s in st)
-            out.append(f'<li><b><a href="map/{mid}.html">{e(W["maps"][mid]["name"])}</a></b>　<span class="tag">{e(name)}</span><br>{items or e(desc)}</li>')
+            items = ''.join(f'<li><a href="map/{mid}.html#{s}">{"👑 " if W["stages"][s].get("boss") else ""}{e(W["stages"][s]["name"])}</a></li>' for s in st)
+            out.append(f'<li><b><a href="map/{mid}.html">{e(W["maps"][mid]["name"])}</a></b>　<span class="tag">{e(name)}</span>' + (f'<ol class="sts">{items}</ol>' if items else f'<br>{e(desc)}') + '</li>')
     out.append('</ol>')
     page('chart.html', '攻略チャート（進む順番）', ''.join(out), [('', '攻略チャート')])
 
@@ -559,8 +561,8 @@ def build_study():
     for it in SYL['items']:
         towns = sorted({q['town'] for q in Q if q['pool'] != 'mock' and any(q['knowledge_id'].startswith(p) for p in it['kid_prefixes'])})
         links = '、'.join(f'<a href="q-{t}.html">{e(area_name(t))}</a>' for t in towns if t in {x for _, ts in STUDY_GROUPS for x in ts})
-        rows.append(f'<tr><th scope="row">{e(it["subject"])}</th><td>{e(it["area"])}</td><td>{e(it["item"])}</td><td>{links}</td></tr>')
-    page('study/range.html', '出題範囲のチェックリスト', '<p class="lead">試験に出る項目と、どこで勉強できるかの一覧です（このゲーム独自の分け方。公式の項目表ではありません）。</p><div class="tbl"><table><thead><tr><th>科目</th><th>分野</th><th>項目</th><th>勉強できる所</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>', [('study/index.html', '勉強'), ('', '出題範囲')])
+        rows.append(f'<tr><th scope="row">{e(it["item"])}</th><td>{e(it["subject"])}</td><td>{e(it["area"])}</td><td>{links}</td></tr>')
+    page('study/range.html', '出題範囲のチェックリスト', '<p class="lead">試験に出る項目と、どこで勉強できるかの一覧です（このゲーム独自の分け方。公式の項目表ではありません）。</p><div class="tbl"><table><thead><tr><th>項目</th><th>科目</th><th>分野</th><th>勉強できる所</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>', [('study/index.html', '勉強'), ('', '出題範囲')])
     # 勉強トップ
     gl = ''
     for gname, towns in STUDY_GROUPS:
