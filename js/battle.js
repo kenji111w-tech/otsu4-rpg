@@ -23,6 +23,7 @@ export class Battle {
       await this.msg(prefix);
       if (E.look && !opt.revived && !((this.g.state.zukan[this.e.id] || {}).defeated)) await say(E.look);
       if (opt.revived && opt.reviveQ) await this.revivalTrial(opt.reviveQ);
+      if (!opt.tutorial) await this.teach('answer', '問題に答えるときのコツです。自信がないときは「迷ったけど決定」を選ぶと、あとで「にがて」でもう一度練習できます。「ヒント」（相談）は、主人公のMPを1使います。すばやく、ヒントなしで正解すると、会心の一撃や、こうげきをかわすことができます。');
       if (E.boss && !opt.tutorial) await this.teach('boss', 'ボス戦です。ボスは「くずれた」ときしか、とどめをさせません。くずすには、ボスが「力を溜めている」ときの予告の問題に、次のターンで正しく答えること。くずれたら、こうげきのダメージは2倍です。ボス戦は、にげられません。');
       if (this.e.regen > 0 && !opt.tutorial && !((this.g.state.zukan || {})[this.e.id] || {}).identified) { const nm = this.idSkill(); await say([[this.g.guide(), `${E.name}は「再生」する魔物です。正体を見抜かないと、何回こうげきしても倒せません！` + (nm ? `まず「とくぎ」→「${nm}」で、正体を見抜きましょう。` : '正体を見抜くとくぎを覚えてから、来ましょう。')]]); }
       this.weak = (E.boss || E.midboss) ? this.weakQs() : [];

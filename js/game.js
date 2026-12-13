@@ -790,6 +790,14 @@ class Game {
     if (id === 'Q2-4' && !s.flags.q2reward) { s.flags.q2reward = true; s.gold += 400; s.items.mizu = Math.min(9, (s.items.mizu || 0) + 3); await say(['（クラさんから、お礼が届いた）', `${this.world.items.mizu.name}3個と400ゴールドを手に入れた！`]); }
     if (id === 'Q1-4' && !s.flags.q1reward) { s.flags.q1reward = true; s.items.yakusou = Math.min(9, (s.items.yakusou || 0) + 5); s.items.mizu = Math.min(9, (s.items.mizu || 0) + 3); s.gold += 300; const I = this.world.items; await say(['（ゲンさんから、お礼が届いた）', `${I.yakusou.name}5個、${I.mizu.name}3個、300ゴールドを手に入れた！`]); }
   }
+  // はじめて戦いに勝ったとき、記録（セーブ）のしかたを1回だけ教える
+  async teachSave() {
+    const s = this.state; if (!s || !s.flags || s.flags.tut_save) return; s.flags.tut_save = true;
+    let lab = null; for (const m of Object.values(this.world.maps)) { const ev = (m.events || []).find(e => e.type === 'building' && e.id === 'office' && e.label); if (ev) { lab = ev.label; break; } }
+    const where = this.story ? `「${lab || '事務所'}」の窓口` : '消防署の予防課の窓口';
+    const how = this.story ? '「記録をつける（セーブ）」' : '「届出（旅の記録をつける）」';
+    await say([[this.guide(), `大事なことです。旅の進み具合は、${where}で${how}を選ばないと残りません。アプリを閉じる前に、記録をつけておきましょう。（記録をつけたほうがよい時は、窓口の上に💬が出ます）`]]);
+  }
   async retreat() {
     this.healAll(); const L = this.state.lastInn; this.field.load(L.map, L.x, L.y);
     await say(['目の前が真っ暗になった……。', '気がつくと、宿屋で寝かされていた。（失ったものはない）', [this.guide(), '予告が出たら「たいさく」です。正体を見抜けば、再生も止まります。']]);
@@ -797,7 +805,7 @@ class Game {
   async battle(enemyId, opt) {
     { const S = opt && opt.stageId && this.world.stages[opt.stageId]; Sound.bgm(/^enjou/.test(enemyId) ? 'final' : S && S.boss ? 'boss' : 'battle'); }
     $('#pad').classList.add('hide'); const ar = this.world.enemies[enemyId].area || ''; Learn.subject = ar === 'tutorial' ? '導入' : ar[0] === 'P' ? '物理・化学' : ar[0] === 'H' ? '性質・消火' : ar[0] === 'F' ? '総合' : ar[0] === 'R' ? '火の国（他類）' : '法令';
-    const r = await new Battle(this).run(enemyId, opt); $('#pad').classList.remove('hide'); if (r === 'win') this.dirty = true;
+    const r = await new Battle(this).run(enemyId, opt); $('#pad').classList.remove('hide'); if (r === 'win') { this.dirty = true; await this.teachSave(); }
     if (r === 'win') Sound.jingle('victory', this.mapBgm()); else Sound.bgm(this.mapBgm()); try { this.updateMeter(); } catch (e) {}
     if (r === 'lose' && !opt.tutorial && !opt.stage) await this.retreat();
     return r;
