@@ -85,13 +85,15 @@ def page(path, title, body, crumbs=()):
     depth = path.count('/')
     up = '../' * depth
     nav = ''.join(f'<li><a href="{up}{h}">{e(t)}</a></li>' for h, t in NAV)
+    ups = [h for h, t in crumbs if h]
+    backh = (up + ups[-1]) if ups else (up + 'index.html' if path != 'index.html' else up + '../index.html')
     cr = ' › '.join([f'<a href="{up}index.html">トップ</a>'] + [f'<a href="{up}{h}">{e(t)}</a>' if h else e(t) for h, t in crumbs])
     doc = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}｜{GAME} 攻略</title>
 <link rel="stylesheet" href="{up}guide.css?v={CSSV}">
 </head><body>
-<header class="top"><a class="logo" href="{up}index.html">📖 {GAME} 攻略</a>
+<header class="top"><a class="back" href="{backh}" data-back aria-label="もどる">‹ もどる</a><a class="logo" href="{up}index.html">📖 {GAME} 攻略</a>
 <details class="menu"><summary aria-label="メニュー">≡ メニュー</summary><ul>{nav}<li><a href="{up}../index.html">▶ ゲームにもどる</a></li></ul></details></header>
 <nav class="crumbs">{cr}</nav>
 <main><h1>{e(title)}</h1>
@@ -99,6 +101,15 @@ def page(path, title, body, crumbs=()):
 </main>
 <footer><p>この攻略サイトは、ゲームのデータから作っています。{GAME} は個人の学習用アプリで、試験を行う団体とは関係ありません。法令などは改正されることがあるので、受験の前に最新の公式資料で確かめてください。</p>
 <p><a href="{up}index.html">トップへ</a>　<a href="{up}../index.html">ゲームにもどる</a></p></footer>
+<script>
+// メニューの外をタップしたら閉じる・リンクを選んだら閉じる・Escで閉じる
+(function(){{var m=document.querySelector('details.menu');if(!m)return;
+document.addEventListener('click',function(ev){{if(m.open&&!m.contains(ev.target))m.open=false;}});
+m.addEventListener('click',function(ev){{if(ev.target.closest('a'))m.open=false;}});
+document.addEventListener('keydown',function(ev){{if(ev.key==='Escape')m.open=false;}});
+// もどる：この攻略サイトの中から来たときは1つ前へ。外から来たときはリンク先（1つ上の階層）へ
+var bk=document.querySelector('[data-back]');if(bk)bk.addEventListener('click',function(ev){{try{{var r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&history.length>1){{ev.preventDefault();history.back();}}}}catch(e){{}}}});}})();
+</script>
 </body></html>'''
     full = os.path.join(G, path); os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w').write(doc)
@@ -238,7 +249,8 @@ CSS = r'''
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
 a{color:var(--link)}a:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--brand2);color:#fff;padding:8px 12px}
-.logo{color:#fff;font-weight:700;text-decoration:none;font-size:18px}
+.logo{color:#fff;font-weight:700;text-decoration:none;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:6px 10px;min-height:44px;display:flex;align-items:center;flex:none}
 .menu summary{list-style:none;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:6px 12px;min-height:44px;display:flex;align-items:center}
 .menu summary::-webkit-details-marker{display:none}
 .menu ul{position:absolute;right:8px;top:56px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);width:min(320px,94vw)}

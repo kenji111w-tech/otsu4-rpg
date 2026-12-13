@@ -4,7 +4,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
 a{color:var(--link)}a:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--brand2);color:#fff;padding:8px 12px}
-.logo{color:#fff;font-weight:700;text-decoration:none;font-size:18px}
+.logo{color:#fff;font-weight:700;text-decoration:none;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:6px 10px;min-height:44px;display:flex;align-items:center;flex:none}
 .menu summary{list-style:none;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:6px 12px;min-height:44px;display:flex;align-items:center}
 .menu summary::-webkit-details-marker{display:none}
 .menu ul{position:absolute;right:8px;top:56px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);width:min(320px,94vw)}

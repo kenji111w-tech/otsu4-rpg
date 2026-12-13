@@ -1,9 +1,9 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>危険物の国 低地の油田｜乙4RPG 攻略</title>
-<link rel="stylesheet" href="../guide.css?v=973ae366">
+<link rel="stylesheet" href="../guide.css?v=8c0b16f3">
 </head><body>
-<header class="top"><a class="logo" href="../index.html">📖 乙4RPG 攻略</a>
+<header class="top"><a class="back" href="../world.html" data-back aria-label="もどる">‹ もどる</a><a class="logo" href="../index.html">📖 乙4RPG 攻略</a>
 <details class="menu"><summary aria-label="メニュー">≡ メニュー</summary><ul><li><a href="../index.html">🏠 トップ</a></li><li><a href="../chart.html">🧭 攻略チャート</a></li><li><a href="../world.html">🗺 世界のマップ</a></li><li><a href="../bosses.html">👑 ボス攻略</a></li><li><a href="../enemies.html">👾 魔物図鑑</a></li><li><a href="../skills.html">✨ とくぎ</a></li><li><a href="../items.html">🧪 道具</a></li><li><a href="../mysteries.html">🔎 事件</a></li><li><a href="../battle.html">⚔ 戦いのしくみ</a></li><li><a href="../study/index.html">📚 勉強（表・要点・問題）</a></li><li><a href="../../index.html">▶ ゲームにもどる</a></li></ul></details></header>
 <nav class="crumbs"><a href="../index.html">トップ</a> › <a href="../world.html">世界のマップ</a> › 危険物の国 低地の油田</nav>
 <main><h1>危険物の国 低地の油田</h1>
@@ -11,4 +11,13 @@
 </main>
 <footer><p>この攻略サイトは、ゲームのデータから作っています。乙4RPG は個人の学習用アプリで、試験を行う団体とは関係ありません。法令などは改正されることがあるので、受験の前に最新の公式資料で確かめてください。</p>
 <p><a href="../index.html">トップへ</a>　<a href="../../index.html">ゲームにもどる</a></p></footer>
+<script>
+// メニューの外をタップしたら閉じる・リンクを選んだら閉じる・Escで閉じる
+(function(){var m=document.querySelector('details.menu');if(!m)return;
+document.addEventListener('click',function(ev){if(m.open&&!m.contains(ev.target))m.open=false;});
+m.addEventListener('click',function(ev){if(ev.target.closest('a'))m.open=false;});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')m.open=false;});
+// もどる：この攻略サイトの中から来たときは1つ前へ。外から来たときはリンク先（1つ上の階層）へ
+var bk=document.querySelector('[data-back]');if(bk)bk.addEventListener('click',function(ev){try{var r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&history.length>1){ev.preventDefault();history.back();}}catch(e){}});})();
+</script>
 </body></html>
