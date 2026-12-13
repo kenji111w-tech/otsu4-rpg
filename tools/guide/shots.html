@@ -2,11 +2,29 @@
 <canvas id="c"></canvas>
 <script type="module">
 // 攻略サイト用の絵を、ゲームの描画コード（js/sprites.js）でかく。tools/guide/shots.py が使う
-import { drawTile, drawPerson, drawEnemy, drawStageMark } from '../../js/sprites.js';
+import { drawTile, drawPerson, drawEnemy, drawStageMark, LOOKS } from '../../js/sprites.js';
+window.LOOKS_ = LOOKS;
 const c = document.getElementById('c'), ctx = c.getContext('2d');
-window.drawMap = (tiles, ts, outside) => {
+// 屋内（衛生の職場）は、ゲームの3Dの色に近い「見取り図」でかく
+const IN = { office: { floor: '#efe9dd', floor2: '#e6dfd0', wall: '#c9c3b8', room: '#b8bcc4' }, canteen: { floor: '#f2e8d4', floor2: '#e8dcc4', wall: '#c9c3b8', room: '#b8bcc4' },
+  factory: { floor: '#b9bec4', floor2: '#aeb4ba', wall: '#6a747e', room: '#7d8790' }, roof: { floor: '#cfcfcf', floor2: '#c4c4c4', wall: '#8a8a8a', room: '#9aa0a6' } };
+function drawIndoor(ch, x, y, s, P, i, j, kind) {
+  const f = (col, a = 0, b = 0, w = s, h = s) => { ctx.fillStyle = col; ctx.fillRect(x + a, y + b, w, h); };
+  f((i + j) % 2 ? P.floor : P.floor2);
+  if (ch === '#') { f(P.wall); f('rgba(0,0,0,.12)', 0, s * .8, s, s * .2); }
+  else if (ch === 'R') { f(P.room); f('rgba(255,255,255,.18)', 0, 0, s, s * .15); }
+  else if (ch === 'D') { f('#5a3a1e', s * .15, s * .1, s * .7, s * .8); f('#f0c419', s * .62, s * .5, s * .08, s * .08); }
+  else if (ch === 'W') { f('#8a6a44', s * .08, s * .2, s * .84, s * .6); f('#a8865a', s * .14, s * .26, s * .72, s * .2); }
+  else if ((ch === 'P' || ch === 'T') && kind === 'factory') { f('#6a5030', s * .1, s * .15, s * .8, s * .7); f('#c89a58', s * .16, s * .22, s * .3, s * .22); f('#c89a58', s * .54, s * .22, s * .3, s * .22); f('#c89a58', s * .16, s * .52, s * .68, s * .22); }
+  else if (ch === 'P' || ch === 'T') { ctx.fillStyle = '#5a9a4a'; ctx.beginPath(); ctx.arc(x + s / 2, y + s * .45, s * .3, 0, 7); ctx.fill(); f('#8a6a44', s * .38, s * .68, s * .24, s * .22); }
+  else if (ch === 'X') { f('#3a3530'); }
+  else if (ch === '~' || ch === 'B') { f('#3b7dd8'); }
+  else if (ch === '=') { f('rgba(120,100,60,.12)'); }
+}
+window.drawMap = (tiles, ts, indoor) => {
   const H = tiles.length, W = tiles[0].length; c.width = W * ts; c.height = H * ts;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) drawTile(ctx, tiles[y][x] || '#', x * ts, y * ts, ts + 1, 0, {});
+  const P = indoor && IN[indoor];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const ch = tiles[y][x] || '#'; if (P) drawIndoor(ch, x * ts, y * ts, ts, P, x, y, indoor); else drawTile(ctx, ch, x * ts, y * ts, ts + 1, 0, {}); }
   return c.toDataURL('image/png');
 };
 window.drawEnemyPng = (id, size) => {

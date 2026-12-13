@@ -23,7 +23,7 @@ try:
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(f'http://127.0.0.1:{PORT}/tools/guide/shots.html'); pg.wait_for_function('window.ready === true')
         for mid, m in W['maps'].items():
-            save(f'{OUT}/map/{mid}.png', pg.evaluate('([t,s]) => drawMap(t, s)', [m['tiles'], 32]))
+            save(f'{OUT}/map/{mid}.png', pg.evaluate('([t,s,i]) => drawMap(t, s, i)', [m['tiles'], 32, m.get('indoor')]))
         for eid in W['enemies']:
             save(f'{OUT}/enemy/{eid}.png', pg.evaluate('([i,s]) => drawEnemyPng(i, s)', [eid, 480]))
             fit(f'{OUT}/enemy/{eid}.png', 160)

@@ -117,7 +117,7 @@ def q_html(q, i):
     ch = ''.join(f'<li>{rich(c)}</li>' for c in q['choices'])
     ce = q.get('choice_explanations') or []
     tp = tip_for(q['topic'])
-    tipline = f'<p class="qtip">⚠️ まちがえやすい：{rich(tp["text"])}（<a href="tables.html#{tp["table"]}">表を見る</a>）</p>' if tp else ''
+    tipline = (f'<p class="qtip">⚠️ まちがえやすい：{rich(tp["text"])}' + (f'（<a href="tables.html#{tp["table"]}">表を見る</a>）' if tp.get('table') in TABLES else '') + '</p>') if tp else ''
     why = ''.join(f'<li class="{"ok" if k == q["answer"] else "ng"}"><b>{"○" if k == q["answer"] else "×"}</b> {rich(q["choices"][k])}<br><small>{rich(ce[k]) if k < len(ce) else ""}</small></li>' for k in range(len(q['choices'])))
     return f'''<article class="q" id="{e(q['id'])}"><p class="qn">問{i}</p><p class="qt">{rich(q['question'])}</p><ol class="ch">{ch}</ol>
 <details><summary>答えと解説を見る</summary><p class="ans">答え：<b>{q['answer'] + 1}. {rich(q['choices'][q['answer']])}</b></p><p>{rich(q.get('explanation', ''))}</p><ul class="why">{why}</ul>{tipline}</details></article>'''
@@ -143,7 +143,8 @@ def map_figure(mid, depth):
         rows.append((num, t, ev))
     img = f'<img src="{"../" * depth}img/map/{mid}.png" alt="{e(m["name"])}の地図" width="{Wd * 32}" height="{Hd * 32}">'
     leg = ''.join(f'<span class="lg k-{k}"><i></i>{v[0]}</span>' for k, v in MARK.items())
-    return f'<figure class="map"><div class="mapwrap">{img}{"".join(marks)}</div><figcaption>{leg}</figcaption></figure>', rows
+    note = '<small class="mapnote">屋内の地図は、見やすくした見取り図です（ゲームの画面は3Dです）。</small>' if m.get('indoor') else ''
+    return f'<figure class="map"><div class="mapwrap">{img}{"".join(marks)}</div><figcaption>{leg}{note}</figcaption></figure>', rows
 
 def ev_text(t, ev, depth):
     if t == 'stage':
@@ -176,7 +177,7 @@ def stage_section(sid, depth):
     tabs = []
     for tp, _ in topics.most_common():
         t = tip_for(tp)
-        if t and t['table'] not in tabs: tabs.append(t['table'])
+        if t and t.get('table') in TABLES and t['table'] not in tabs: tabs.append(t['table'])
     core = s.get('core') or ([] if s.get('boss') else (s.get('lesson') or []))
     out = [f'<section class="stage{" bossst" if s.get("boss") else ""}" id="{e(sid)}"><h3>{"👑 ボス：" if s.get("boss") else "現場："}{e(s["name"])}</h3>',
            '<div class="stinfo">']
@@ -243,6 +244,7 @@ a.card:hover{border-color:var(--brand)}
 .mapwrap img{display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated;border:1px solid var(--line)}
 .pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;line-height:28px;text-align:center;text-decoration:none;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .pin.k-stage{background:#d93a2b}.pin.boss{background:#5a0f8a;width:32px;height:32px;line-height:32px}.pin.k-exit{background:#1f5fbf}.pin.k-chest{background:#8a5d00}.pin.k-spring{background:#0f7a6c}.pin.k-building{background:#6a3fb5}.pin.k-sign{background:#555}
+figcaption .mapnote{flex-basis:100%;color:var(--sub)}
 figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px}
 .lg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:4px;vertical-align:-2px}
 .lg.k-stage i{background:#d93a2b}.lg.k-exit i{background:#1f5fbf}.lg.k-chest i{background:#8a5d00}.lg.k-spring i{background:#0f7a6c}.lg.k-building i{background:#6a3fb5}.lg.k-sign i{background:#555}
@@ -303,7 +305,7 @@ def build_maps():
         cnt = collections.Counter(t for _, t, _ in rows)
         summary = '・'.join(f'{MARK[k][0]} {v}' for k, v in cnt.items())
         memo = []
-        if m.get('encounter'): memo.append('歩いていると魔物が出る場所です（草むら・道で出やすさがちがう）。')
+        if m.get('encounter'): memo.append('歩いていると魔物が出る場所です。')
         if stages: memo.append(f'現場は{len(stages)}つ。番号の順に入ると、条件（先に解決する現場）でつまずきません。')
         if any(t == 'spring' for _, t, _ in rows): memo.append('回復の泉で、HPとMPが回復できます。ボスの前に寄りましょう。')
         body = (f'<p class="lead">{e(r[1])}のエリア。{summary}。</p>' + box('hint', 'このエリアのポイント', memo) + fig
@@ -522,7 +524,7 @@ def build_study():
             t = tip_for(tp)
             if not t: continue
             if t['text'] not in miss: miss.append(t['text'])
-            if t['table'] not in tabs: tabs.append(t['table'])
+            if t.get('table') in TABLES and t['table'] not in tabs: tabs.append(t['table'])
         memo = [n for t in tabs for n in (TABLES[t].get('notes') or []) if not n.startswith('まちがえやすい')]
         miss += [n.replace('まちがえやすい：', '') for t in tabs for n in (TABLES[t].get('notes') or []) if n.startswith('まちがえやすい')]
         if memo or miss:

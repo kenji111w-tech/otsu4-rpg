@@ -39,6 +39,7 @@ a.card:hover{border-color:var(--brand)}
 .mapwrap img{display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated;border:1px solid var(--line)}
 .pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;line-height:28px;text-align:center;text-decoration:none;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .pin.k-stage{background:#d93a2b}.pin.boss{background:#5a0f8a;width:32px;height:32px;line-height:32px}.pin.k-exit{background:#1f5fbf}.pin.k-chest{background:#8a5d00}.pin.k-spring{background:#0f7a6c}.pin.k-building{background:#6a3fb5}.pin.k-sign{background:#555}
+figcaption .mapnote{flex-basis:100%;color:var(--sub)}
 figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px}
 .lg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:4px;vertical-align:-2px}
 .lg.k-stage i{background:#d93a2b}.lg.k-exit i{background:#1f5fbf}.lg.k-chest i{background:#8a5d00}.lg.k-spring i{background:#0f7a6c}.lg.k-building i{background:#6a3fb5}.lg.k-sign i{background:#555}
