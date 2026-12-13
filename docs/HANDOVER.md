@@ -95,3 +95,4 @@
   - どれも、コマンドのたびに `python3 -m http.server 8765` を立ち上げ直してから実行する。
   - Playwright の evaluate は Promise を待つので、`() => { g.x(); }` の形で包む。
 - ビルド用フォルダ（/home/claude/build）：仕様書 v1.9（content.js → build.js）、レビュー用の資料、ストア掲載文の下書き、衛生管理者RPGの企画案。
+- 2026-12-13 16:18 ユーザーの依頼で index.html の head に キュッポ工房のタグ（meta kyuppo-game＝otsu4-rpg と https://kenji111w-tech.github.io/kit/kyuppo-brand.js）を入れた。作業場所からは github.io に届かないので、バーの表示は確かめられていない（アプリ自体はエラーなく動く）。
