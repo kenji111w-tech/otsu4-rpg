@@ -705,7 +705,12 @@ class Game {
       if (v === 't') await this.train(tw); if (v === 'h') await this.meterHelp();
       return;
     }
-    if (S.need && !s.cleared[S.need]) { await say([[G, `ここはあとにしましょう。先に「${this.world.stages[S.need].name}」の事件を。`]]); return; }
+    if (S.need && !s.cleared[S.need]) {
+      // 順番待ちの案内：すぐ前の事件もまだ開いていないときは、さかのぼって「いま行ける事件」を案内する
+      let nid = S.need; for (let k = 0; k < 20; k++) { const p = this.world.stages[nid]; if (p && p.need && !s.cleared[p.need]) nid = p.need; else break; }
+      const near = this.world.stages[S.need].name, go = this.world.stages[nid].name;
+      await say([[G, nid === S.need ? `ここはあとにしましょう。先に「${go}」の事件を。` : `ここはあとにしましょう。この前に「${near}」の事件があって、そのためには、まず「${go}」の事件からです。`]]); return;
+    }
     if (S.boss && gated) { // ボスは、この場所の問題の80%以上に出会ってから
       const m = this.meter(tw);
       if (m.pct < 80) {

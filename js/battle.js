@@ -128,7 +128,7 @@ export class Battle {
       items.push({ label: 'どうぐ', value: 'item' }); items.push({ label: 'にげる', value: 'flee' });
       const v = await choose(`${m.name}のこうどう`, items, { cancel: false, cls: 'cmd' });
       if (v === 'skill') {
-        const s = await choose('とくぎ', sk.map(id => { const S = this.g.world.skills[id]; const u = this.g.state.members[S.user]; return { label: S.name + (this.rustyFor(id) ? '（さび）' : ''), note: `${u.name} MP${S.mp}`, value: id, disabled: u.mp < S.mp }; }));
+        const s = await choose('とくぎ', sk.map(id => { const S = this.g.world.skills[id]; const u = this.g.state.members[S.user]; const seen = (id === 'miyaburu' || (S.effect && S.effect.type === 'identify')) && this.e.identified; return { label: S.name + (this.rustyFor(id) ? '（さび）' : ''), note: seen ? 'もう見抜いた' : `${u.name} MP${S.mp}`, value: id, disabled: u.mp < S.mp || seen }; }));
         if (s) return { type: 'skill', id: s }; continue;
       }
       if (v === 'item') {
