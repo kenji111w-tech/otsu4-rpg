@@ -64,6 +64,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .why{list-style:none;padding:0}.why li{padding:6px 8px;border-radius:8px;margin:4px 0}
 .why .ok{background:var(--memo)}.why .ng{background:#f7f3ee}
 .qtip{background:var(--miss);border:1px solid var(--missL);border-radius:8px;padding:6px 10px;margin:8px 0}
+.qsrc{font-size:14px;color:var(--sub);margin:6px 0}
 .why small{color:var(--sub);font-size:15px}
 .grid2{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
 .encard{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;scroll-margin-top:70px}

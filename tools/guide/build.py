@@ -132,13 +132,23 @@ def stage_link(sid, depth):
 
 # ---------- 問題（タップで答え） ----------
 def q_html(q, i):
-    ch = ''.join(f'<li>{rich(c)}</li>' for c in q['choices'])
-    ce = q.get('choice_explanations') or []
+    # ゲームと同じく、shuffle が 'all' の問題は選択肢を並べかえる（データでは答えが1番目に置いてあるため）。毎回同じ並びになるよう、問題IDで決める
+    import random
+    n = len(q['choices']); order = list(range(n))
+    if q.get('shuffle', 'all') == 'all': random.Random(q['id']).shuffle(order)
+    chs = [q['choices'][k] for k in order]; ce0 = q.get('choice_explanations') or []
+    ces = [ce0[k] if k < len(ce0) else '' for k in order]; ans = order.index(q['answer'])
+    ch = ''.join(f'<li>{rich(c)}</li>' for c in chs)
     tp = tip_for(q['topic'])
     tipline = (f'<p class="qtip">⚠️ まちがえやすい：{rich(tp["text"])}' + (f'（<a href="tables.html#{tp["table"]}">表を見る</a>）' if tp.get('table') in TABLES else '') + '</p>') if tp else ''
-    why = ''.join(f'<li class="{"ok" if k == q["answer"] else "ng"}"><b>{"○" if k == q["answer"] else "×"}</b> {rich(q["choices"][k])}<br><small>{rich(ce[k]) if k < len(ce) else ""}</small></li>' for k in range(len(q['choices'])))
+    why = ''.join(f'<li class="{"ok" if k == ans else "ng"}"><b>{"○" if k == ans else "×"}</b> {rich(chs[k])}<br><small>{rich(ces[k])}</small></li>' for k in range(n))
+    src = ''
+    if q.get('legal_reference') or q.get('source_title'):
+        label = e(q.get('legal_reference') or q.get('source_title'))
+        url = q.get('source_url') or ''
+        src = f'<p class="qsrc">出典：' + (f'<a href="{e(url)}" rel="noopener" target="_blank">{label}</a>' if url.startswith('https://') else label) + '</p>'
     return f'''<article class="q" id="{e(q['id'])}"><p class="qn">問{i}</p><p class="qt">{rich(q['question'])}</p><ol class="ch">{ch}</ol>
-<details><summary>答えと解説を見る</summary><p class="ans">答え：<b>{q['answer'] + 1}. {rich(q['choices'][q['answer']])}</b></p><p>{rich(q.get('explanation', ''))}</p><ul class="why">{why}</ul>{tipline}</details></article>'''
+<details><summary>答えと解説を見る</summary><p class="ans">答え：<b>{ans + 1}. {rich(chs[ans])}</b></p><p>{rich(q.get('explanation', ''))}</p><ul class="why">{why}</ul>{tipline}{src}</details></article>'''
 
 # ---------- 地図 ----------
 MARK = {'stage': ('現場', '#d93a2b'), 'exit': ('出口', '#1f5fbf'), 'chest': ('宝箱', '#b07800'), 'spring': ('回復の泉', '#0f8a7a'), 'building': ('建物', '#6a3fb5'), 'sign': ('看板', '#555')}
@@ -288,6 +298,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .why{list-style:none;padding:0}.why li{padding:6px 8px;border-radius:8px;margin:4px 0}
 .why .ok{background:var(--memo)}.why .ng{background:#f7f3ee}
 .qtip{background:var(--miss);border:1px solid var(--missL);border-radius:8px;padding:6px 10px;margin:8px 0}
+.qsrc{font-size:14px;color:var(--sub);margin:6px 0}
 .why small{color:var(--sub);font-size:15px}
 .grid2{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
 .encard{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;scroll-margin-top:70px}
