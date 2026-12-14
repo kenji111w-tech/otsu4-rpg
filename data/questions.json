@@ -39340,7 +39340,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "蒸気比重は空気と比べた値。1より大きいと空気より重く低所にたまる。第4類の多くは1より大きい。",
+   "explanation": "蒸気比重（蒸気密度）は、気体や蒸気の密度を空気の密度（1とする）と比べた値。1より大きい重い蒸気は、低い所にたまりやすい（米国テネシー州の用語集・東京消防庁）。",
    "choice_explanations": [
     "正しい。",
     "液比重。",
@@ -39348,10 +39348,10 @@
     "誤り。",
     "大きい。"
    ],
-   "source_title": "危険物取扱者 物理・化学 授業資料（熊本県立小川工業高校）",
-   "source_url": "https://sh.higo.ed.jp/ogawa-th/wysiwyg/file/download/16/4522",
+   "source_title": "SDS用語集 vapor density（米国テネシー州政府・英語）",
+   "source_url": "https://archibus.tn.gov/archibus_help/user/Subsystems/webc/Content/gloss/msds/gloss_vapor_density.htm",
    "legal_reference": "",
-   "checked_date": "2026-11-18",
+   "checked_date": "2026-12-14",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
