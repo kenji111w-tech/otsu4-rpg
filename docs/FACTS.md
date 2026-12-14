@@ -26,3 +26,12 @@
 | 自動車ガソリンはオレンジ色 | 品確法の強制規格（色：オレンジ色）、灯油の引火点40℃以上 | 関東経済産業局 https://www.kanto.meti.go.jp/seisaku/sekiyu_jigyo/data/standpanf_201705.pdf | 合う |
 | ベンゼン | 引火点−11℃、融点5.5℃、沸点80℃、比重0.88、水に溶けにくい | https://anzeninfo.mhlw.go.jp/anzen/gmsds/71-43-2.html | 合う |
 | トルエン | 引火点4.4℃、沸点111℃、比重0.87、水に溶けにくい | https://anzeninfo.mhlw.go.jp/anzen/gmsds/108-88-3.html | 合う |
+| メタノール | 引火点12℃、沸点65℃、発火点464℃、視覚器・中枢神経の障害 | https://anzeninfo.mhlw.go.jp/anzen/gmsds/67-56-1.html | 引火点「約11℃」→「約12℃」に直した |
+| エタノール | 引火点13℃、沸点78.5℃ | https://anzeninfo.mhlw.go.jp/anzen/gmsds/64-17-5.html | 合う |
+| 灯油 | 引火点37〜65℃（品確法の強制規格は40℃以上）、比重0.8、水に溶けない | https://anzeninfo.mhlw.go.jp/anzen/gmsds/8008-20-6.html | 合う |
+| 軽油 | 引火点：モデルSDSは「≧71℃」「21〜55℃」、大阪府・福島県は「約40℃」と資料で値が分かれる | https://anzeninfo.mhlw.go.jp/anzen/gmsds/0716.html 、https://www.pref.osaka.lg.jp/hoantaisaku/kikenbutu/index.html | 「45℃以上」は公的な資料で確かめられない → 「常温より高い（第2石油類：21℃以上70℃未満）」に直した。魔物の名前「ヨンジュウゴ・ケイユ」→「ディーゼル・ケイユ」 |
+| 酢酸 | 融点16.7℃、引火点39℃、沸点118℃、強い腐食性 | https://anzeninfo.mhlw.go.jp/anzen/gmsds/64-19-7.html | 合う（融点約17℃） |
+| キシレン | o・m・p の異性体（CAS が3つ）、第2石油類非水溶性 | https://anzeninfo.mhlw.go.jp/anzen/gmsds/1330-20-7.html | 合う |
+| 1-ブタノール | 引火点29〜35℃、沸点117〜118℃ | https://anzeninfo.mhlw.go.jp/anzen/gmsds/71-36-3.html | 合う |
+| アニリン | 引火点70〜76℃、比重1.02（水より重い） | https://anzeninfo.mhlw.go.jp/anzen/gmsds/62-53-3.html | 合う |
+| 灯油にガソリンが混ざると引火点が下がり危険 | 資源エネルギー庁：灯油の引火点の不適合（揮発油の混入）の事例 | https://www.enecho.meti.go.jp/category/resources_and_fuel/distribution/hinnkakuhou/231013.html | 合う |
