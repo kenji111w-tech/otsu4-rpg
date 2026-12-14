@@ -2296,7 +2296,7 @@ export const ENEMY_V2 = {
   shosankayaku(ctx, cx, cy, R, t) {
     cuteBody(ctx, cx, cy + R * .1, R * .55, '#f4f4f8'); cuteFace(ctx, cx, cy + R * .08, R * .55, 'smile');
     [['硫黄', '#f2d03a'], ['木炭', '#3a3a3a']].forEach(([n, c], i) => { const x = cx + (i ? .7 : -.7) * R; cuteBody(ctx, x, cy + R * .2, R * .2, c); tag(ctx, x, cy + R * .48, n, R, { fs: .09 }); });
-    tag(ctx, cx, cy - R * .85, '黒色火薬', R, { fs: .09 }); tag(ctx, cx, cy + R * .8, '黒紫', R, { fs: .1, color: '#536' });   },
+    tag(ctx, cx, cy - R * .85, '黒色火薬', R, { fs: .09 }); tag(ctx, cx, cy + R * .8, '暗紫', R, { fs: .1, color: '#536' });   },
   sankanoou(ctx, cx, cy, R, t) {
     gem(ctx, cx, cy + R * .15, R * .62, '#f0f4ff'); eyes(ctx, cx, cy + R * .15, R * .17, R * .08); crown(ctx, cx, cy - R * .55, R * .4, R);
     for (let i = 0; i < 2; i++) bubbleO2(ctx, cx + R * (i ? .75 : -.75), cy, R * .1, t, i);
