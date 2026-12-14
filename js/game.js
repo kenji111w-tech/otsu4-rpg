@@ -1,7 +1,7 @@
 // 本体：データ読込、タイトル、物語、施設、メニュー、セーブ（届出）
 import { $, el, store, studyDay, isStandalone, isNative, restoreNativeStore, fmtMin, pick, APP_VERSION } from './util.js';
 import { setupNative, hideSplash, shareBackupFile } from './native.js';
-import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound, showTable } from './ui.js';
+import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound, showTable, showPictures } from './ui.js';
 import { initOboe, tablesFor, tableById } from './oboe.js';
 import { Learn } from './learn.js';
 import { Sound } from './sound.js';
@@ -31,6 +31,7 @@ class Game {
     this.buildKidEnemy();
     try { this._syl = (await (await fetch('data/syllabus.json')).json()).items; } catch (e) { this._syl = []; }
     try { this.chars = await (await fetch('data/characters.json')).json(); } catch (e) { this.chars = { members: {}, subjectMember: {}, boss: {} }; }
+    try { this.pics = await (await fetch('data/shisetsu.json')).json(); } catch (e) { this.pics = []; } // 絵で見る（施設の絵とたとえ）
     try { const ak = await (await fetch('data/aikotoba.json')).json(); this.aiko = ak.tips; this.freq = new Set(ak.freq); } catch (e) { this.aiko = []; this.freq = new Set(); }
     await loadAssets();
     let use3d = true; try { const c = document.createElement('canvas'); use3d = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { use3d = false; }
@@ -746,17 +747,23 @@ class Game {
     const lines = L => L.map(l => Array.isArray(l) ? [l[0], hl(l[1])] : hl(l)); // 授業：数字や大事な言葉を光らせる
     const stb = S.boss ? null : tablesFor(this.questions, id.split('-')[0], id.split('-')[1])[0]; // 授業の終わりに見られる表
     const tbItem = stb ? [{ label: '表で覚える（まとめ表）', value: 'tbl', note: tableById(stb).title }] : [];
+    const pics = (S.pics || []).map(k => (this.pics || []).find(f => f.id === k)).filter(Boolean); // 絵で見る
+    const picItem = pics.length ? [{ label: '絵で見る（イメージ）', value: 'pic', note: pics.map(f => f.name).slice(0, 3).join('・') + (pics.length > 3 ? ` ほか${pics.length - 3}` : '') }] : [];
     if (S.core) { // 短い授業（3行まで）。くわしい話は「もっと聞く」で
       await say(lines(S.core));
       while (true) {
-        const more = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }].concat(tbItem), { cancel: false });
+        const more = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }].concat(picItem, tbItem), { cancel: false });
         if (more === 'more') await say(lines(S.lesson));
+        else if (more === 'pic') await showPictures(pics);
         else if (more === 'tbl') await showTable(stb);
         else break;
       }
     } else {
       await say(lines(S.lesson));
-      if (stb && (await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }].concat(tbItem), { cancel: false })) === 'tbl') await showTable(stb);
+      while (stb || pics.length) {
+        const v = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }].concat(picItem, tbItem), { cancel: false });
+        if (v === 'tbl') await showTable(stb); else if (v === 'pic') await showPictures(pics); else break;
+      }
     }
     if (S.skill && !s.skills.includes(S.skill)) {
       s.skills.push(S.skill); const K = this.world.skills[S.skill];

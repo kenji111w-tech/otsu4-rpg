@@ -195,6 +195,8 @@ textarea.inp { height: 160px; }
 .otbl td { padding: 5px; border: 1px solid #345; background: #141e30; vertical-align: top; }
 .otbl td:first-child { font-weight: bold; color: #ffe9a8; width: 38%; }
 .tblnote { background: #15253a; border-radius: 6px; padding: 6px 8px; margin: 6px 0; font-size: 14px; line-height: 1.6; }
+.picfig { margin: 6px 0; border-radius: 8px; overflow: hidden; }
+.picfig svg { display: block; width: 100%; height: auto; }
 .tblnav { display: flex; gap: 6px; margin-top: 8px; } .tblnav .item { flex: 1; }
 .ocard { background: #141e30; border: 1px solid #345; border-radius: 6px; padding: 6px 8px; margin: 6px 0; font-size: 14px; line-height: 1.5; }
 .ochead { font-weight: bold; color: #ffe9a8; font-size: 15px; margin-bottom: 2px; }
