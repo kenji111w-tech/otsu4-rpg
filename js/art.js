@@ -2339,7 +2339,7 @@ export const ENEMY_V2 = {
   kirin(ctx, cx, cy, R, t) {
     ctx.fillStyle = 'rgba(90,170,230,.35)'; rr(ctx, cx - R * .7, cy - R * .4, R * 1.4, R * 1.05, R * .1); ctx.fill(); ctx.strokeStyle = 'rgba(40,110,180,.7)'; ctx.lineWidth = R * .03; ctx.stroke();
     ghost(ctx, cx, cy + R * .05, R * .55, '#f4f0c8', t); cuteFace(ctx, cx, cy - R * .02, R * .4, 'smile');
-    tag(ctx, cx, cy - R * .78, '50℃', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, '水中', R, { fs: .1, color: '#246' });   },
+    tag(ctx, cx, cy - R * .78, '30℃', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, '水中', R, { fs: .1, color: '#246' });   },
   carbide(ctx, cx, cy, R, t) {
     ctx.fillStyle = lin(ctx, 0, cy - R * .4, 0, cy + R * .5, ['#8a8a92', '#4a4a52']); rr(ctx, cx - R * .45, cy - R * .35, R * .9, R * .85, R * .2); ctx.fill(); ctx.strokeStyle = '#2a2a32'; ctx.lineWidth = R * .035; ctx.stroke();
     cuteFace(ctx, cx, cy + R * .08, R * .5, 'smug');

@@ -89,3 +89,23 @@
 | 鉄粉：灰色の粉末。消火は粉末・砂、棒状の水は使わない | メーカーSDS（富士フイルム和光純薬） https://labchem-wako.fujifilm.com/sds/W01W0109-0478JGHEEN.pdf |
 
 確かめられず直したもの：赤りん「黄りんの同素体・マッチ側薬」、硫黄「二硫化炭素に溶ける・電気を通しにくい」、マグネシウム「銀白色・白い強い光」、鉄粉「油がしみると自然発火」、引火性固体「ゴムのり・ラッカーパテ・常温で蒸気・泡/CO2/粉末で消す・密封冷暗所」、第2類「水より重い」。五硫化りん「消火に水は使わない」は公的基準（大規模火災は多量の水）と合わないので直した。
+
+## 第3類（2026-12-14）
+| 内容 | 出典 |
+|---|---|
+| 第3類は自然発火性物質及び禁水性物質（固体又は液体） | 消防法 別表第一 備考（消防庁） https://www.fdma.go.jp/relocation/kasai_yobo/about_shiken_unpan/houbeppyou.html |
+| 指定数量：K・Na・アルキルAl・アルキルLi・第一種10kg、黄りん20kg、第二種50kg、第三種300kg | 政令別表第三（消防庁 検討会資料） https://www.fdma.go.jp/singi_kento/kento/items/kento168_36_sankou2-4-3.pdf |
+| 表示：自然発火性物品＝空気接触厳禁・火気厳禁、禁水性物品＝禁水 | 規則第44条（e-Gov） |
+| ナトリウム：銀白色の軟らかい固体。水と激しく反応しNaOHと水素、反応熱で水素が発火。漏えい時は灯油又は流動パラフィンの容器へ。消火剤：乾燥砂・乾燥ソーダ灰・金属火災用粉末 | 毒劇物応急措置基準 https://www.pref.hiroshima.lg.jp/uploaded/attachment/72943.pdf |
+| カリウム：同上（消火剤も同じ） | https://www.pref.hiroshima.lg.jp/uploaded/attachment/72726.pdf |
+| カリウム：比重0.856、水と激しく反応し水素、発火に至る | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/1156.html |
+| リチウム：柔らかい銀白色、比重0.53、水と激しく反応し引火性の高い水素 | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/1382.html |
+| 黄りん：白色又は淡黄色のロウ状固体（毒物）。空気で発火。水にごくわずか溶ける。容器に水を満たして貯蔵。消火剤：水・土砂（大規模は霧状の水、棒状は飛散） | 毒劇物応急措置基準 https://www.pref.hiroshima.lg.jp/uploaded/attachment/72720.pdf |
+| 黄りん：自然発火温度30℃（固形60℃）、急性毒性（経口）区分1 | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/0571.html |
+| トリエチルアルミニウム：無色の液体、空気で自然発火、水で可燃性ガス、不活性ガス下で扱う | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/97-93-8.html |
+| 炭化カルシウム：灰色の結晶又は黒色の塊状。水や湿気でアセチレン。水・泡は不可 | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/1385.html |
+| りん化カルシウム：赤茶色〜灰色の固体。水でホスフィン（自然発火のおそれ、呼吸器・中枢神経）。水・泡は不可 | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/1305-99-3.html |
+| 水素化ナトリウム：水で水素、発火のおそれ | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/7646-69-7.html |
+| トリクロロシラン：無色の液体、水で塩化水素、引火点−28℃ | 毒劇物応急措置基準 https://www.pref.hiroshima.lg.jp/uploaded/attachment/72940.pdf |
+
+確かめられず直したもの：炎色反応（Na黄・K紫・Li赤）、リチウムが最も軽い金属・反応が穏やか、ナトリウムが水より軽い、黄りん発火点約50℃（→モデルSDSの30℃）、黄りんと赤りんが同素体、炭化アルミニウム→メタン、膨張ひる石・膨張真珠岩がすべてに使える、黄りん消火に泡、アルキルAlにハロゲン化物不可。
