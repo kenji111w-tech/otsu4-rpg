@@ -2360,7 +2360,7 @@ export const ENEMY_V2 = {
     ctx.fillStyle = '#6a6e7a'; rr(ctx, cx - R * .15, cy - R * .48, R * .3, R * .18, R * .04); ctx.fill(); ctx.fillStyle = '#fff'; [-.06, 0, .06].forEach(x => { ctx.beginPath(); ctx.arc(cx + R * x, cy - R * .39, R * .02, 0, 7); ctx.fill(); });
     ctx.strokeStyle = 'rgba(160,160,180,.7)'; ctx.lineWidth = R * .02; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(cx + R * (-.06 + i * .06), cy - R * .5); ctx.lineTo(cx + R * (-.08 + i * .08), cy - R * .65); ctx.stroke(); }
     cuteFace(ctx, cx, cy + R * .12, R * .5, 'o');
-    tag(ctx, cx, cy - R * .85, '通気栓', R, { fs: .1 }); tag(ctx, cx, cy + R * .8, '乾燥×', R, { fs: .1, color: '#246' });   },
+    tag(ctx, cx, cy - R * .85, '冷所', R, { fs: .1 }); tag(ctx, cx, cy + R * .8, '乾燥×', R, { fs: .1, color: '#246' });   },
   nitrowata(ctx, cx, cy, R, t) {
     for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28; ctx.fillStyle = '#f8f8fc'; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * R * .35, cy + Math.sin(a) * R * .3, R * .28, 0, 7); ctx.fill(); }
     cuteBody(ctx, cx, cy, R * .45, '#f4f4fa'); cuteFace(ctx, cx, cy - R * .02, R * .45, 'smile');
@@ -2370,7 +2370,7 @@ export const ENEMY_V2 = {
     cuteBody(ctx, cx, cy + R * .1, R * .55, '#f2d83a'); cuteFace(ctx, cx, cy + R * .08, R * .55, 'o');
     ctx.fillStyle = '#5a6a3a'; ctx.beginPath(); ctx.ellipse(cx, cy - R * .35, R * .42, R * .2, 0, Math.PI, 0); ctx.fill(); ctx.fillRect(cx - R * .5, cy - R * .38, R * 1.0, R * .06);
     ctx.fillStyle = '#c89a5a'; ctx.beginPath(); ctx.arc(cx + R * .7, cy + R * .1, R * .17, 0, 7); ctx.fill(); txt(ctx, cx + R * .7, cy + R * .1, 'TNT', R * .07, '#fff');
-    tag(ctx, cx - R * .1, cy - R * .85, '黄・苦い', R, { fs: .1 });   },
+    tag(ctx, cx - R * .1, cy - R * .85, '黄色', R, { fs: .1 });   },
   kobocho(ctx, cx, cy, R, t) {
     cuteBody(ctx, cx, cy + R * .05, R * .68, '#d86a8a'); cuteFace(ctx, cx, cy + R * .02, R * .68, 'smug'); crown(ctx, cx, cy - R * .52, R * .38, R);
     ctx.fillStyle = '#6a4a2a'; ctx.fillRect(cx - R * .45, cy + R * .35, R * .9, R * .12);
