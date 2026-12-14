@@ -35,3 +35,9 @@
 | 1-ブタノール | 引火点29〜35℃、沸点117〜118℃ | https://anzeninfo.mhlw.go.jp/anzen/gmsds/71-36-3.html | 合う |
 | アニリン | 引火点70〜76℃、比重1.02（水より重い） | https://anzeninfo.mhlw.go.jp/anzen/gmsds/62-53-3.html | 合う |
 | 灯油にガソリンが混ざると引火点が下がり危険 | 資源エネルギー庁：灯油の引火点の不適合（揮発油の混入）の事例 | https://www.enecho.meti.go.jp/category/resources_and_fuel/distribution/hinnkakuhou/231013.html | 合う |
+| クロロベンゼン | 比重1.106（水より重い）、引火点27〜29℃、水に502mg/L（溶けにくい）、第2石油類非水溶性 | https://anzeninfo.mhlw.go.jp/anzen/gmsds/0117.html | 合う |
+| ニトロベンゼン | 比重1.20（水より重い）、引火点88℃、第3石油類非水溶性 | https://anzeninfo.mhlw.go.jp/anzen/gmsds/98-95-3.html | 合う |
+| クレオソート油 | 比重1.07〜1.08（水より重い）、水に不溶 | https://anzeninfo.mhlw.go.jp/anzen/gmsds/0706.html | 合う |
+| エチレングリコール | 水と混和、用途に不凍液、第3石油類水溶性 | https://anzeninfo.mhlw.go.jp/anzen/gmsds/107-21-1.html | 合う |
+| 重油・第4石油類など高引火点の油は、燃え出すと消火が難しい（重油の引火点60℃以上） | 埼玉県危険物事故防止連絡会 | https://www.pref.saitama.lg.jp/documents/80304/10956_1.pdf | 合う |
+| 第4類の多くは水より軽く水に溶けにくい、蒸気は空気より重い | 同 | https://www.pref.saitama.lg.jp/documents/80304/450303_1.pdf | 合う |

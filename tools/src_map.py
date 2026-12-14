@@ -18,6 +18,11 @@ SUB = {  # 物質名 → (出典名, URL)
     '1-ブタノール': ('職場のあんぜんサイト モデルSDS「1-ブタノール」（厚生労働省）', SDS + '71-36-3.html'),
     'アニリン': ('職場のあんぜんサイト モデルSDS「アニリン」（厚生労働省）', SDS + '62-53-3.html'),
     'ニトロベンゼン': ('職場のあんぜんサイト モデルSDS「ニトロベンゼン」（厚生労働省）', SDS + '98-95-3.html'),
+    'クレオソート油': ('職場のあんぜんサイト モデルSDS「クレオソート油」（厚生労働省）', SDS + '0706.html'),
+    'エチレングリコール': ('職場のあんぜんサイト モデルSDS「エチレングリコール」（厚生労働省）', SDS + '107-21-1.html'),
+    'クロロベンゼン': ('職場のあんぜんサイト モデルSDS「クロロベンゼン」（厚生労働省）', SDS + '0117.html'),
 }
+SAITAMA_HIGH = ('高引火点危険物の火災危険性（埼玉県危険物事故防止連絡会・埼玉県）', 'https://www.pref.saitama.lg.jp/documents/80304/10956_1.pdf')
+SAITAMA_4 = ('第4類危険物の火災を防ぐ（埼玉県危険物事故防止連絡会・埼玉県）', 'https://www.pref.saitama.lg.jp/documents/80304/450303_1.pdf')
 LAW_BEPPYOU = ('消防法 別表第一（総務省消防庁 掲載）', 'https://www.fdma.go.jp/relocation/kasai_yobo/about_shiken_unpan/houbeppyou.html')
 LAW_QTY = ('危険物の規制に関する政令 別表第三（仙台市 掲載）', 'https://www.city.sendai.jp/kikenbutsu/documents/reibeppyou3.pdf')
