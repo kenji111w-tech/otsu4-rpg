@@ -7,9 +7,10 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'])
         pg = await b.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
+        pg.context.on('response', lambda r: print('RESP404', r.url, flush=True) if r.status == 404 else None)
         errs = []
         pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)[:300]))
-        pg.on('console', lambda m: errs.append('CONSOLE ' + m.text[:300]) if m.type == 'error' and 'favicon' not in m.text else None)
+        pg.on('response', lambda r: errs.append('404 ' + r.url) if r.status == 404 else None); pg.on('console', lambda m: errs.append('CONSOLE ' + m.text[:300]) if m.type == 'error' and 'favicon' not in m.text else None)
         pg.on('filechooser', lambda fc: asyncio.ensure_future(fc.set_files([])))  # ファイル選びは「やめた」ことにする
         await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(1000)
         t0 = time.time(); n = 0; stuck = 0; last = ''; hist = []
@@ -40,6 +41,8 @@ async def main():
             except Exception as e:
                 pass
             await pg.wait_for_timeout(rnd.randint(20, 120))
+            if '/guide/' in pg.url or not pg.url.startswith('http://localhost:8765/index'):
+                hist.append('LEFT ' + pg.url[-30:]); await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(1500); continue
             if n % 50 == 0:
                 cur = await pg.evaluate("document.getElementById('ui').innerText.slice(0,60) + '|' + (window.__game && window.__game.field ? window.__game.field.mapId + ',' + window.__game.field.x + ',' + window.__game.field.y : '')")
                 stuck = stuck + 1 if cur == last else 0; last = cur

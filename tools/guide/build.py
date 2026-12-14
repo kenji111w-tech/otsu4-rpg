@@ -110,6 +110,7 @@ def page(path, title, body, crumbs=()):
     doc = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}｜{GAME} 攻略</title>
+<link rel="icon" href="{up}../icons/icon-192.png?v=2">
 <link rel="stylesheet" href="{up}guide.css?v={CSSV}">
 </head><body>
 <header class="top"><a class="back" href="{backh}" data-back aria-label="もどる">‹ もどる</a><a class="logo" href="{up}index.html">📖 {GAME} 攻略</a>
