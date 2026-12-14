@@ -7,7 +7,7 @@ async def main():
         pg = await b.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(1200)
-        await pg.evaluate("() => { localStorage.setItem('otsu4rpg:game', JSON.stringify(Object.assign(window.__game.newState('テスト'), { flags: { cleared: true, tutorial: true, menu: true } }))); }")
+        await pg.evaluate("() => import('./js/util.js').then(u => localStorage.setItem(u.KEY + 'game', JSON.stringify(Object.assign(window.__game.newState('テスト'), { flags: { cleared: true, tutorial: true, menu: true } }))))")
         await pg.reload(); await pg.wait_for_timeout(1200)
         await pg.evaluate("[...document.querySelectorAll('#ui .menu .item')].find(b => b.textContent.startsWith('試験センター')).click()")
         click = lambda js: pg.evaluate(js)
@@ -18,7 +18,7 @@ async def main():
         await click("[...document.querySelectorAll('#ui .menu .item')].find(b => b.textContent.startsWith('本番模試')).click()"); await pg.wait_for_timeout(200)
         await click("[...document.querySelectorAll('#ui .menu .item')].find(b => b.textContent.startsWith('始める')).click()"); await pg.wait_for_timeout(300)
         n = 0
-        for i in range(40):
+        for i in range(100):
             ch = await pg.query_selector_all('#ui .exam .choice')
             if not ch: break
             await random.choice(ch).click(); n += 1; await pg.wait_for_timeout(40)
@@ -32,7 +32,7 @@ async def main():
             if await pg.evaluate("[...document.querySelectorAll('#ui .menu .item')].some(b => b.textContent.startsWith('はじめから'))"): break
             await click("document.querySelector('#ui .msg') && document.querySelector('#ui .msg').click()"); await pg.wait_for_timeout(120)
         print('answered', n, '| result:', res.replace('\n',' / '))
-        print('mocks', await pg.evaluate("JSON.stringify((window.__game && JSON.parse(localStorage.getItem('otsu4rpg:learn')||'{}').mocks||[]).slice(-1))"))
+        print('mocks', await pg.evaluate("JSON.stringify((window.__game && JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.endsWith(':learn'))||'x')||'{}').mocks||[]).slice(-1))"))
         print('errors', errs or 'none')
         await b.close()
 asyncio.run(main())
