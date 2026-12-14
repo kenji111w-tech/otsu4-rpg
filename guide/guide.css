@@ -56,6 +56,7 @@ section{scroll-margin-top:70px}
 .stinfo dl,.kv{margin:6px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
 dt{font-weight:700;color:var(--sub)}dd{margin:0}
 .rel{font-size:16px}
+figure.fig{margin:12px 0;background:#fff;border:1px solid #d9d2c5;border-radius:12px;padding:10px 10px 6px}figure.fig figcaption{font-weight:bold;color:#5a3a1a;margin-bottom:2px}.fig-note{font-size:.9em;color:#444;margin:4px 0}
 details.lesson{margin:8px 0;background:#faf7f2;border-radius:10px;padding:4px 12px}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--link)}
 .say{margin:6px 0}.who{display:inline-block;font-weight:700;color:var(--brand2);margin-right:8px}

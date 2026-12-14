@@ -23,3 +23,53 @@ STUDY_GROUPS = [('法令', ['L1', 'L2', 'L3', 'Q1', 'Q2', 'D1', 'D2', 'D3']), ('
 INN = '宿屋'
 SHOP = '道具屋'
 SPELL = '5択'   # じゅもんの問題の形
+
+# 攻略サイトの図（ステージIDごと）。数字は docs/FACTS.md の出典で確かめたもの
+def _flash_fig():
+    x0, w, lo, hi = 96, 236, -40, 260
+    X = lambda t: x0 + (t - lo) * w / (hi - lo)
+    rows = [('特殊引火物', lo, -20, '#f6c7c0', '引火点−20℃以下で沸点40℃以下｜または、発火点100℃以下'),
+            ('第1石油類', lo, 21, '#f9d9b5', '21℃未満'), ('第2石油類', 21, 70, '#fbe9a8', '21℃以上70℃未満'),
+            ('第3石油類', 70, 200, '#d8ecb8', '70℃以上200℃未満'), ('第4石油類', 200, 250, '#bfe3e8', '200℃以上250℃未満'),
+            ('動植物油類', lo, 250, '#e3dcf2', '250℃未満（動植物から取った油）')]
+    ys, yy = [], 34
+    for r in rows: ys.append(yy); yy += 44 + (14 if '｜' in r[4] else 0)
+    H = yy + 30
+    o = [f'<svg viewBox="0 0 340 {H}" role="img" aria-label="第4類の品名と引火点の範囲" style="width:100%;max-width:520px;display:block;margin:8px auto">',
+         '<style>.t{font:12px sans-serif;fill:#222}.s{font:11px sans-serif;fill:#333}.b{font:bold 12px sans-serif;fill:#222}</style>']
+    for t in (-20, 21, 70, 200, 250):
+        o.append(f'<line x1="{X(t):.1f}" y1="26" x2="{X(t):.1f}" y2="{H-26}" stroke="#999" stroke-dasharray="3 3"/>')
+        o.append(f'<text class="s" x="{X(t):.1f}" y="{H-10}" text-anchor="middle">{t}</text>')
+    o.append(f'<text class="s" x="{x0}" y="16">引火点（℃）→ 高いほど火がつきにくい</text>')
+    for i, (name, a, b, col, note) in enumerate(rows):
+        y = ys[i]
+        o.append(f'<text class="b" x="4" y="{y+15}">{name}</text>')
+        o.append(f'<rect x="{X(a):.1f}" y="{y+2}" width="{X(b)-X(a):.1f}" height="18" rx="4" fill="{col}" stroke="#666"/>')
+        for j, part in enumerate(note.split('｜')): o.append(f'<text class="s" x="{x0 - 60 if '｜' in note else x0}" y="{y+36+j*14}">{part}</text>')
+    o.append('</svg>')
+    return ''.join(o)
+
+def _qty_fig():
+    import math
+    rows = [('特殊引火物', 50, None), ('第1石油類', 200, 400), ('アルコール類', 400, None), ('第2石油類', 1000, 2000),
+            ('第3石油類', 2000, 4000), ('第4石油類', 6000, None), ('動植物油類', 10000, None)]
+    x0, w = 92, 150
+    L = lambda v: w * (math.log10(v) - 1) / 3   # 10L〜10,000L を対数で
+    H = 30 + len(rows) * 34 + 8
+    o = [f'<svg viewBox="0 0 340 {H}" role="img" aria-label="第4類の指定数量" style="width:100%;max-width:520px;display:block;margin:8px auto">',
+         '<style>.s{font:11px sans-serif;fill:#333}.b{font:bold 12px sans-serif;fill:#222}.n{font:bold 12px sans-serif;fill:#1d3d6b}</style>',
+         f'<text class="s" x="{x0}" y="14">単位L　青＝水に溶けない　点線＝水に溶ける</text>']
+    for i, (name, v, v2) in enumerate(rows):
+        y = 26 + i * 34
+        o.append(f'<text class="b" x="4" y="{y+14}">{name}</text>')
+        if v2: o.append(f'<rect x="{x0}" y="{y+2}" width="{L(v2):.1f}" height="16" rx="3" fill="#fff" stroke="#3b6aa8" stroke-dasharray="4 2"/>')
+        o.append(f'<rect x="{x0}" y="{y+2}" width="{L(v):.1f}" height="16" rx="3" fill="#a9c4e8" stroke="#3b6aa8"/>')
+        lab = f'{v:,}' + (f' / {v2:,}' if v2 else '')
+        o.append(f'<text class="n" x="{x0 + w + 6}" y="{y+15}">{lab}</text>')
+    o.append('</svg>')
+    return ''.join(o)
+
+FIGURES = {
+    'L1-2': [('図：第4類は引火点で分ける', _flash_fig(), 'アルコール類は引火点ではなく「炭素の数が1〜3個」で決まります。')],
+    'L1-3': [('図：第4類の指定数量', _qty_fig(), '棒の長さは目安です（10倍ごとに同じ長さ）。水に溶けるものは、第1〜第3石油類だけ2倍になります。')],
+}
