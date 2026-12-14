@@ -171,6 +171,42 @@ add('ippan', '取扱所', '一般取扱所', 'それ以外の取扱所',
     + label(120, 140, 'ほかのどれでもない取扱所', 12),
     '消防庁「消防庁の組織および所掌業務」（一般取扱所＝上記以外の施設）、福山市消防局 審査基準（印刷工場の溶剤回収装置は製造所ではなく一般取扱所）')
 
+# ---- 施設のまわりのきまり（group='きまり'） ----
+def house(x, y):
+    return f'<path d="M{x} {y+7} l7 -7 l7 7 v8 h-14z" fill="#f4e3c3" stroke="{LINE}" stroke-width="1"/>'
+def gas(x, y):
+    return f'<rect x="{x+3}" y="{y}" width="8" height="15" rx="4" fill="#9fc3e0" stroke="{LINE}" stroke-width="1"/>'
+def school(x, y):
+    return f'<rect x="{x}" y="{y+4}" width="16" height="11" fill="#f0f0f0" stroke="{LINE}" stroke-width="1"/><line x1="{x+8}" y1="{y+4}" x2="{x+8}" y2="{y-3}" stroke="{LINE}"/><rect x="{x+8}" y="{y-3}" width="5" height="3" fill="{FIRE}"/>'
+def temple(x, y):
+    return f'<path d="M{x-2} {y+6} l9 -6 l9 6z" fill="#7a5a3a" stroke="{LINE}" stroke-width="1"/><rect x="{x+1}" y="{y+6}" width="12" height="9" fill="#c86a4a" stroke="{LINE}" stroke-width="1"/>'
+def arrow(x1, x2, y):
+    return f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="#1d3d6b" stroke-width="1.6"/><path d="M{x2} {y} l-5 -3 v6z M{x1} {y} l5 -3 v6z" fill="#1d3d6b"/>'
+
+K = 3.3  # 1m を 3.3 にちぢめて描く（長さの比べ方は本物どおり）
+rows = [(10, '住居 10m', house), (20, '高圧ガス 20m', gas), (30, '学校・病院など 30m', school), (50, '重要文化財 50m', temple)]
+body = '<rect x="4" y="8" width="36" height="134" fill="#d7dbe2" stroke="#3a3a48" stroke-width="1.2"/>' + hlabel(14, 14) + label(22, 80, '製', 12) + label(22, 96, '造', 12) + label(22, 112, '所', 12)
+for i, (m, t, ic) in enumerate(rows):
+    y = 30 + i * 31; x2 = 40 + m * K
+    tx, ty = (x2 + 22, y + 4) if x2 + 22 + len(t) * 9 < W else (44, y - 5)  # 矢印が短いときは、絵の右に書く
+    body += arrow(40, x2, y) + label(tx, ty, t, 10, '#1d3d6b', 'start') + ic(min(x2 + 2, W - 18), y - 8)
+add('hoan', 'きまり', '保安距離', '外の大事な建物との距離',
+    '危ない施設を、まわりの家や学校から「はなして」建てるきまりです。人が多い所・大事な建物ほど、遠くはなします。',
+    '住居10m・高圧ガス20m・学校や病院など30m・重要文化財50m（以上）。',
+    body, '消防庁 検討会資料「保安距離の基準について」（危険物の規制に関する政令第9条第1項第1号）、さいたま市 審査基準 別記第3（高圧ガス施設 20m）')
+
+body = ('<rect x="40" y="18" width="160" height="104" fill="#d8ecd0" stroke="#4a8a3a" stroke-width="1.5" stroke-dasharray="5 3"/>'
+        '<rect x="88" y="48" width="64" height="44" fill="#d7dbe2" stroke="#3a3a48" stroke-width="1.2"/>' + hlabel(112, 54) + label(120, 86, '製造所', 10)
+        + '<line x1="152" y1="70" x2="200" y2="70" stroke="#1d3d6b" stroke-width="1.6"/><path d="M200 70 l-5 -3 v6z M152 70 l5 -3 v6z" fill="#1d3d6b"/>'
+        + label(176, 64, '3m か 5m', 9, '#1d3d6b') + label(120, 34, '何も置かない空き地', 11, '#2f5a22')
+        + label(120, 112, '（上から見た図）', 9, '#2f5a22', 'middle', False)
+        + '<rect x="4" y="40" width="26" height="22" fill="#e9dcc0" stroke="#3a3a48"/><rect x="210" y="86" width="26" height="22" fill="#e9dcc0" stroke="#3a3a48"/>'
+        + label(120, 140, 'まわりに、空き地をとる', 12))
+add('hoyu', 'きまり', '保有空地', '施設のまわりの空き地',
+    '施設のまわりにぐるりととる「何も置かない空き地」です。火事のとき火が燃え移らないようにし、消防が活動できる場所になります。',
+    '製造所は、指定数量の倍数が10以下なら3m以上、10をこえると5m以上。空地には物を置かない。',
+    body, '堺市消防局 審査基準（政令第9条第1項第2号：倍数10以下 3m以上・10をこえる 5m以上。保有空地は延焼防止と消防活動のための空地）、消防庁 検討会資料「保有空地の基準について」、さいたま市 審査基準 別記第4')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
