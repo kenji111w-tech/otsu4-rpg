@@ -2390,7 +2390,7 @@ export const ENEMY_V2 = {
     ctx.fillStyle = lin(ctx, cx - R * .4, 0, cx + R * .4, 0, ['#c8783a', '#8a4a1a', '#5a2a0a']); rr(ctx, cx - R * .42, cy - R * .3, R * .84, R * .9, R * .2); ctx.fill(); ctx.strokeStyle = '#3a1a08'; ctx.lineWidth = R * .04; ctx.stroke();
     ctx.fillStyle = '#5a2a0a'; rr(ctx, cx - R * .15, cy - R * .52, R * .3, R * .24, R * .05); ctx.fill(); ctx.fillStyle = '#d33'; ctx.beginPath(); ctx.moveTo(cx, cy - R * .52); ctx.quadraticCurveTo(cx + R * .3, cy - R * .8, cx + R * .15, cy - R * .48); ctx.fill();
     cuteFace(ctx, cx, cy + R * .12, R * .5, 'smug');
-    tag(ctx, cx, cy - R * .88, '褐色びん', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, 'Au・Pt', R, { fs: .1, color: '#642' });   },
+    tag(ctx, cx, cy - R * .88, '熱をさける', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, 'NOx', R, { fs: .1, color: '#642' });   },
   harokan(ctx, cx, cy, R, t) {
     ctx.fillStyle = 'rgba(200,230,180,.55)'; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28 + t / 30; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * R * .55, cy + Math.sin(a) * R * .4, R * .2, 0, 7); ctx.fill(); }
     cuteBody(ctx, cx, cy, R * .45, '#b8e0a0'); cuteFace(ctx, cx, cy - R * .02, R * .45, 'smug');
