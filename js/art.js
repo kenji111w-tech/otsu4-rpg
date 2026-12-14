@@ -2073,7 +2073,7 @@ export const ENEMY_V2 = {
     ctx.strokeStyle = 'rgba(255,150,40,.5)'; ctx.lineWidth = R * .04; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(cx - R * .95, cy + R * (-.1 + i * .15)); ctx.lineTo(cx - R * .7, cy + R * (-.1 + i * .15)); ctx.stroke(); }
     const [bx, by] = hfolk(ctx, cx, cy, R, t, 's1', '200', { mood: 'smile' });
     ctx.fillStyle = '#ff8a1a'; ctx.beginPath(); ctx.arc(bx, by - R * .3, R * .34, Math.PI * 1.05, Math.PI * 1.95); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(bx - R * .3, by - R * .48, R * .6, R * .05);
-    tag(ctx, cx, cy - R * .85, '−40℃', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, '1.4〜7.6%', R, { fs: .11, color: '#246' });   },
+    tag(ctx, cx, cy - R * .85, '−40℃', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, '1.3〜6.0%', R, { fs: .11, color: '#246' });   },
   // ベンゼン・カオリドク：甘い香りと毒。冬に固まる
   benzen(ctx, cx, cy, R, t) {
     ctx.strokeStyle = '#3a3a4a'; ctx.lineWidth = R * .035; ctx.beginPath(); for (let i = 0; i <= 6; i++) { const a = i / 6 * 6.28 + .52; ctx.lineTo(cx - R * .12 + Math.cos(a) * R * .5, cy + R * .02 + Math.sin(a) * R * .5); } ctx.stroke();
