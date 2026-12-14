@@ -636,7 +636,7 @@ export const ENEMY_HQ = {
       ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx + hx * R + sw, cy + hy * R - R * .26, R * .11, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = `bold ${R * .1}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lb, cx + hx * R + sw, cy + hy * R - R * .26); });
     ctx.fillStyle = '#8a2a1a'; [-1, 1].forEach(k => ctx.fillRect(cx + k * R * .28 - R * .08, cy + R * .7, R * .16, R * .2));
   },
-  // ヨツモエ・ランタン：4つの火口で、ちがう燃え方をするランタン
+  // ヨツモエ・ランタン：4つの火口＝燃焼の四要素（可燃物・火源・酸素・高温の維持）
   yotsumoe(ctx, cx, cy, R, t) {
     ctx.fillStyle = '#3a3a44'; ctx.fillRect(cx - R * .05, cy - R * 1.0, R * .1, R * .25); ctx.beginPath(); ctx.arc(cx, cy - R * 1.0, R * .1, 0, 7); ctx.strokeStyle = '#3a3a44'; ctx.lineWidth = R * .04; ctx.stroke();
     ctx.fillStyle = lin(ctx, cx - R * .5, 0, cx + R * .5, 0, ['#c8a050', '#8a6020']); rr(ctx, cx - R * .45, cy - R * .75, R * .9, R * 1.45, R * .1); ctx.fill();
@@ -1863,11 +1863,11 @@ export const ENEMY_V2 = {
     cuteFace(ctx, cx, cy + R * .02, R * .72, 'smile');
     [['可燃物', '#a07040'], ['酸素', '#5ab0e8'], ['点火源', '#ff7a2a']].forEach(([n, c], i) => { const x = cx + (i - 1) * R * .62, y = cy + R * .78; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, R * .2, 0, 7); ctx.fill(); ctx.strokeStyle = shade(c, -.5); ctx.lineWidth = R * .02; ctx.stroke(); txt(ctx, x, y, n, R * .1, '#fff'); });
     tag(ctx, cx, cy - R * .9, '3要素', R, { fs: .14 });   },
-  // ヨツモエ・ランタン：4つの窓に「蒸発・分解・表面・自己」
+  // ヨツモエ・ランタン：4つの窓に「燃焼の四要素」（可燃物・火源・酸素・高温の維持）
   yotsumoe(ctx, cx, cy, R, t) {
     ctx.fillStyle = '#5a4a3a'; ctx.fillRect(cx - R * .05, cy - R * .95, R * .1, R * .2); ctx.strokeStyle = '#5a4a3a'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.arc(cx, cy - R * .95, R * .12, Math.PI, 0); ctx.stroke();
     ctx.fillStyle = '#6a5a48'; rr(ctx, cx - R * .7, cy - R * .78, R * 1.4, R * .16, R * .05); ctx.fill(); rr(ctx, cx - R * .7, cy + R * .58, R * 1.4, R * .16, R * .05); ctx.fill();
-    ['蒸発', '分解', '表面', '自己'].forEach((n, i) => { const x = cx - R * .62 + (i % 2) * R * .64, y = cy - R * .6 + Math.floor(i / 2) * R * .6; ctx.fillStyle = 'rgba(255,230,150,.95)'; rr(ctx, x, y, R * .6, R * .56, R * .05); ctx.fill(); ctx.strokeStyle = '#6a5a48'; ctx.lineWidth = R * .03; ctx.stroke(); flame(ctx, x + R * .3, y + R * .3, R * .15, t + i * 9); txt(ctx, x + R * .3, y + R * .47, n, R * .11, '#7a3a10'); });
+    ['可燃物', '火源', '酸素', '高温'].forEach((n, i) => { const x = cx - R * .62 + (i % 2) * R * .64, y = cy - R * .6 + Math.floor(i / 2) * R * .6; ctx.fillStyle = 'rgba(255,230,150,.95)'; rr(ctx, x, y, R * .6, R * .56, R * .05); ctx.fill(); ctx.strokeStyle = '#6a5a48'; ctx.lineWidth = R * .03; ctx.stroke(); flame(ctx, x + R * .3, y + R * .3, R * .15, t + i * 9); txt(ctx, x + R * .3, y + R * .47, n, R * .11, '#7a3a10'); });
     cuteFace(ctx, cx, cy - R * .02, R * .55, 'smile');
   },
   // インカテン・ウィスプ：温度計に「引火点」と、もっと上に「発火点」
@@ -2354,7 +2354,7 @@ export const ENEMY_V2 = {
     cuteBody(ctx, cx, cy + R * .1, R * .55, '#e8a0b8'); cuteFace(ctx, cx, cy - R * .02, R * .55, 'smile');
     ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(cx, cy + R * .3, R * .12, 0, 7); ctx.fill(); txt(ctx, cx, cy + R * .3, 'O', R * .12, '#c33');
     flame(ctx, cx, cy - R * .55, R * .15, t);
-    tag(ctx, cx, cy - R * .85, '自己燃焼', R, { fs: .11 }); tag(ctx, cx, cy + R * .78, '大量の水', R, { fs: .11, color: '#246' });   },
+    tag(ctx, cx, cy - R * .85, '自己反応性', R, { fs: .11 }); tag(ctx, cx, cy + R * .78, '大量の水', R, { fs: .11, color: '#246' });   },
   peroxa(ctx, cx, cy, R, t) {
     ctx.fillStyle = lin(ctx, cx - R * .4, 0, cx + R * .4, 0, ['#f0f0f8', '#c8ccd8']); rr(ctx, cx - R * .38, cy - R * .3, R * .76, R * .85, R * .2); ctx.fill(); ctx.strokeStyle = '#4a4e5a'; ctx.lineWidth = R * .035; ctx.stroke();
     ctx.fillStyle = '#6a6e7a'; rr(ctx, cx - R * .15, cy - R * .48, R * .3, R * .18, R * .04); ctx.fill(); ctx.fillStyle = '#fff'; [-.06, 0, .06].forEach(x => { ctx.beginPath(); ctx.arc(cx + R * x, cy - R * .39, R * .02, 0, 7); ctx.fill(); });
