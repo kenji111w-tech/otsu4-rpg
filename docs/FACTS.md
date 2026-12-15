@@ -278,3 +278,6 @@
 
 ## 石油類の引火点の区分の絵（2026-12-15）
 | 21・70・200・250℃の境目（上の 備考十二〜十七 の行と同じ出典） | https://www.fdma.go.jp/relocation/kasai_yobo/about_shiken_unpan/houbeppyou.html |
+
+## ヨウ素価で分ける油の絵（2026-12-15）
+| 乾性130以上（アマニ油）、半乾性100〜130（ナタネ油・ゴマ油）、不乾性100以下（オリーブ油・落花生油）。上の ヨウ素価 の行と同じ出典 | https://www.tfd.metro.tokyo.lg.jp/hp-gijyutuka/shyohou2/47/47-15.pdf |
