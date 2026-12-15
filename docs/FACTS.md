@@ -253,3 +253,8 @@
 | 項目 | 出典 |
 |---|---|
 | ナトリウム＝水と激しく反応し水素が発火→灯油などの中／黄りん＝空気で発火→容器に水を満たして貯蔵 | 広島県 毒劇物応急措置基準 https://www.pref.hiroshima.lg.jp/uploaded/attachment/72943.pdf ・ https://www.pref.hiroshima.lg.jp/uploaded/attachment/72720.pdf |
+
+## 保安講習の周期の絵（2026-12-15）
+| 内容 | 出典 |
+|---|---|
+| 続けて従事＝受講日以後の最初の4月1日から3年以内。新しく従事＝従事した日から1年以内。従事前2年以内に免状交付か講習＝その日以後の最初の4月1日から3年以内 | 埼玉県 https://www.pref.saitama.lg.jp/documents/80304/shiryou36-0520.pdf 、東京消防庁 https://www.tfd.metro.tokyo.lg.jp/sk/kousyu12.html 、神奈川県 https://www.pref.kanagawa.jp/docs/kd8/cnt/f7033/ |
