@@ -284,3 +284,6 @@
 
 ## 免状の種類（甲・乙・丙）の絵（2026-12-16）
 | 甲種＝全種類、乙種＝取得した類、丙種＝第4類のうち指定された危険物（ガソリン・灯油・軽油・重油など）。立会いは甲種・乙種のみ | 千葉県 https://www.pref.chiba.lg.jp/shoubou/shikaku/kikenbutsu-shiken.html ／消防白書 https://www.fdma.go.jp/publication/hakusho/h29/chapter1/section2/para2/2738.html |
+
+## 事故のとき（応急措置と通報）の絵（2026-12-16）
+| 所有者等＝直ちに応急の措置（流出・拡散の防止、除去など）。発見者＝直ちに消防署・市町村長の指定した場所・警察署・海上警備救難機関へ通報。措置を講じないときは市町村長等が命令（消防法第16条の3） | 消防庁 https://www.fdma.go.jp/singi_kento/singi/items/singi046_02_200219_tousin_s2.pdf ／青森県 https://www.pref.aomori.lg.jp/kensei/jyourei/syobunkijyun/gyote_syobunkijyun_34.html |
