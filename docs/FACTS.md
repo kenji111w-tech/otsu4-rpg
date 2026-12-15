@@ -296,3 +296,6 @@
 
 ## 許可か届出かの絵（2026-12-16）
 | 位置・構造・設備を変えずに品名・数量・倍数を変える＝変更しようとする日の10日前までに届出（消防法第11条の4）。譲渡・引渡を受けた＝遅滞なく届出（第11条第6項）。位置・構造・設備の変更＝変更許可（許可書の受領後に工事） | 名古屋市 https://www.city.nagoya.jp/bousai/shoubou/1013208/1011202/1011203/1011237.html ／堺市 https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shinsei/kiken/kikenseihikiwatashi.html ／京都市 https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000273/273547/secchihenkoutetuduki.pdf |
+
+## 免状の書換えと再交付の絵（2026-12-16）
+| 書換え＝氏名・本籍の変更、写真撮影から10年（申請先：交付・居住地・勤務地の都道府県）。再交付＝亡失・滅失・汚損・破損（申請先：交付・書換えをした都道府県）。現住所の変更・同一都道府県内の転籍は書換え不要 | 広島県 https://www.pref.hiroshima.lg.jp/soshiki/5/kikenbututoriatukai-shoubousetubisi.html ／群馬県 https://www.pref.gunma.jp/site/shinsei/8035.html |
