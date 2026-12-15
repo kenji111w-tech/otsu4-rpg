@@ -310,6 +310,41 @@ add('seiden', '燃焼と消火', '静電気の対策', 'ためない・にがす
     'アース（接地）で地面ににがす、流す速さを遅くする、湿度を高くする、帯電防止の服やくつ、給油前に除去シートにさわる。',
     body, '埼玉県 危険物事故防止資料（アース・流速を遅く・湿度を高く・帯電防止の着衣・静電気除去パネル）、中学校学習指導要領解説 理科編（こすり合わせると静電気）')
 
+# ---- 運搬と移送、混載（group='運ぶきまり'） ----
+def truck(x, y, col='#7a8aa8'):
+    return (f'<rect x="{x}" y="{y}" width="70" height="26" fill="#e9edf2" stroke="{LINE}" stroke-width="1.2"/>'
+            f'<rect x="{x+70}" y="{y+6}" width="22" height="20" rx="3" fill="{col}" stroke="{LINE}" stroke-width="1.2"/>'
+            f'<circle cx="{x+14}" cy="{y+30}" r="6" fill="#333"/><circle cx="{x+80}" cy="{y+30}" r="6" fill="#333"/>')
+body = (ground(112) + truck(6, 74) + can(12, 82) + can(26, 82) + can(40, 82) + can(54, 82)
+        + label(52, 30, '運搬', 14, '#b0301a') + label(52, 48, '容器に入れて運ぶ', 9.5) + label(52, 62, '（トラックなど）', 8.5, '#333', 'middle', False)
+        + '<line x1="120" y1="20" x2="120" y2="110" stroke="#999" stroke-dasharray="4 3"/>'
+        + f'<rect x="130" y="76" width="70" height="24" rx="12" fill="#c9d2de" stroke="{LINE}" stroke-width="1.2"/>' + hlabel(157, 80)
+        + f'<rect x="200" y="80" width="22" height="20" rx="3" fill="#7a8aa8" stroke="{LINE}" stroke-width="1.2"/><circle cx="144" cy="104" r="6" fill="#333"/><circle cx="210" cy="104" r="6" fill="#333"/>'
+        + label(180, 30, '移送', 14, '#b0301a') + label(180, 48, 'タンクローリーで運ぶ', 9.5) + label(180, 62, '（移動タンク貯蔵所）', 8.5, '#333', 'middle', False)
+        + label(120, 132, '運搬のきまりは、指定数量未満でも守る', 10.5) + label(120, 146, '移送は、危険物取扱者が乗る', 10.5))
+add('unpan', '運ぶきまり', '運搬と移送', '容器で運ぶか、タンクで運ぶか',
+    '引っこしで荷物を「箱に入れてトラックで運ぶ」のが運搬、「タンクローリーで運ぶ」のが移送です。',
+    '運搬＝容器に入れて運ぶ（指定数量未満でもきまりがある）。移送＝移動タンク貯蔵所で運ぶ（その危険物を扱える取扱者が、免状を持って乗る）。',
+    body, '船橋市消防局 運搬及び移送の資料（運搬は指定数量未満の危険物にも規定の適用がある。移動タンク貯蔵所による輸送は運搬に当たらず移送）、宇都宮市消防局 審査基準 第4章（運搬＝危険物を容器に収納して移動すること、移送＝移動タンク貯蔵所により危険物を運ぶ行為）、移送の基準（移送する危険物を取り扱える危険物取扱者が免状を携帯して乗車：消防法第16条の2）')
+
+ok = {(1, 6), (2, 4), (2, 5), (3, 4), (4, 5)}
+c, x0, y0 = 15, 22, 16
+body = label(x0 + 3 * c, 11, '数字は類（○＝積める）', 9, '#1d3d6b')
+for i in range(1, 7):
+    body += label(x0 + (i - 0.5) * c, y0 + 11, str(i), 9, '#b0301a') + label(x0 - 8, y0 + i * c + 11, str(i), 9, '#b0301a')
+    for j in range(1, 7):
+        xx, yy = x0 + (j - 1) * c, y0 + i * c
+        if i == j: mark, col, bg = '', '#000', '#cfcfcf'
+        elif (min(i, j), max(i, j)) in ok: mark, col, bg = '○', '#1a7a2a', '#e3f4dc'
+        else: mark, col, bg = '×', '#b0301a', '#fff'
+        body += f'<rect x="{xx}" y="{yy}" width="{c}" height="{c}" fill="{bg}" stroke="#888" stroke-width=".6"/>' + (label(xx + c / 2, yy + 11.5, mark, 10, col) if mark else '')
+body += (label(178, 40, '覚え方', 11, '#1d3d6b') + label(178, 64, '1 と 6', 14, '#1a7a2a') + label(178, 88, '2・4・5', 14, '#1a7a2a') + label(178, 112, '3 と 4', 14, '#1a7a2a')
+         + label(120, 145, '指定数量の1/10以下なら、混載の禁止はなし', 10))
+add('konsai', '運ぶきまり', '混載できる類', '組み合わせの表',
+    '危険物を車に積むとき、ちがう類どうしは原則いっしょに積めません。積めるのは決まった組み合わせだけです。第4類（ガソリンなど）は、第2・3・5類となら積めます。',
+    '○は「1と6」「2・4・5（どの2つでも）」「3と4」。指定数量の10分の1以下なら、この禁止は当てはまらない。',
+    body, '宇都宮市消防局 審査基準 第4章（混載の表：第1類と第6類、第2類と第4類・第5類、第3類と第4類、第4類と第5類が○。指定数量の1/10以下には適用しない）、危険物の規制に関する規則 別表第4')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
