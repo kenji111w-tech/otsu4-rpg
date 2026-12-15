@@ -368,3 +368,13 @@
 | 動植物油類 | 大豆油 比重0.920（水より軽い例） | 富士フイルム和光純薬 https://labchem-wako.fujifilm.com/us/product/detail/W01W0119-0377.html | 合う |
 | 天ぷら油の火災 | 上の「天ぷら油の火事の絵」の行（堺市・横浜市・福岡市） | 同左 | 「水が一気に蒸発」「泡・粉末・二酸化炭素で」→「油が飛び散って炎が広がる」「消火器か、ふたで空気を断つ」（H7-1・H7-004） |
 | 油のしみた布 | 堆積で熱が蓄積して発火、余熱のまま洗濯かごに詰めて出火した事例 | 東京消防庁 https://www.tfd.metro.tokyo.lg.jp/hp-gijyutuka/shyohou2/47/47-15.pdf ・ https://www.tfd.metro.tokyo.lg.jp/content/kasaijirei/000059791.pdf | 「水に浸すなどして処分」は公的資料で確かめられない → 外した（H7-4・H7-010） |
+
+## 特殊引火物・アルコール類の授業文の見直し（2026-12-16）
+| 項目 | 確かめたこと | 出典 | 直したこと |
+|---|---|---|---|
+| ジエチルエーテル | 眠気又はめまいのおそれ（麻酔作用） | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/60-29-7.html | 「昔は手術の眠り薬」「アルコールによく溶ける」は公的資料で確かめられない → 外した（H2-2・H2-005・H2-S07） |
+| 二硫化炭素 | 無色（又は淡黄色）、蒸気は空気より重い（2.64）、高温の表面や空気に触れて自然発火し有毒なヒューム（二酸化イオウ）を生じることがある | 広島県 毒劇物応急措置基準 https://www.pref.hiroshima.lg.jp/uploaded/attachment/72954.pdf ・モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/75-15-0.html | 合う（二酸化硫黄の問題はそのまま） |
+| アセトアルデヒド | 水と自由に混和、酢酸・無水酢酸などの製造原料、刺激臭のある無色の液体 | 環境省 https://www.env.go.jp/chemi/report/h14-05/chap01/03/02.pdf ・厚労省 有害性評価書 https://www.mhlw.go.jp/shingi/2009/12/dl/s1215-6f_0012.pdf | 「酸化すると酢酸になる」→「酢酸などの原料」（H2-4・H2-009・C12-futago・MK3-30） |
+| アルコール類 | 消毒用アルコールは日中は炎が見えにくい、蒸気は空気より重い、60%（重量）以上がアルコール類、変性アルコールの扱い | 秋田市 https://www.city.akita.lg.jp/shobo/kasaiyobo/1024794.html ・東京消防庁 https://www.tfd.metro.tokyo.lg.jp/content/000003037.pdf ・消防庁 フローチャート https://www.fdma.go.jp/relocation/kasai_yobo/about_shiken_unpan/flow_alcohol.pdf | 「炎の色が淡い青」→「昼間は炎が見えにくい」（H4-4・H4-009・MK4-32・MK1-32） |
+| メタノール | 飲み込むと有害、視覚器・全身毒性・中枢神経系の障害、爆発範囲6.7〜36.5% | モデルラベル https://anzeninfo.mhlw.go.jp/anzen/gmsds_label/lab67-56-1.html ・広島県 https://www.pref.hiroshima.lg.jp/uploaded/attachment/73053.pdf | 「少しでも飲むと失明や死亡」→「飲みこむと有害で、目（視覚）や神経に障害」（H4-2・H4-005・H4-S05・C14-metano・MK1-32） |
+| エタノール | 麻酔作用（区分3）、燃焼範囲3.3〜19.0vol%、酒類のアルコール度数から危険物に該当する場合がある | 合同酒精 SDS https://www.city.gifu.lg.jp/_res/projects/default_project/_page_/001/004/393/r020430msdsgoudousyuseisimizu.pdf ・兼一薬品工業 SDS https://aimg.as-1.co.jp/c/8/6343/01/08634301msds.pdf ・東京消防庁（上） | 「酒類の主成分」→「お酒に含まれるアルコール」、「飲みすぎれば有害」は外した（H4-3・H4-007・H4-S09・ID-etano・MK3-32・H4-S18） |

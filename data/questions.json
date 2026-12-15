@@ -24643,9 +24643,9 @@
    ],
    "answer": 0,
    "shuffle": "all",
-   "hint": "昔は手術の眠り薬。",
+   "hint": "吸うと眠気やめまい。",
    "weakness_tag": null,
-   "explanation": "ジエチルエーテルは引火点が約−45℃と非常に低く、蒸気には麻酔性がある。水にはわずかしか溶けず、アルコールにはよく溶ける。燃焼範囲は広い。",
+   "explanation": "ジエチルエーテルは引火点が約−45℃と非常に低く、蒸気には麻酔性がある。水にはわずかしか溶けない。燃焼範囲は広い。",
    "choice_explanations": [
     "正しい。",
     "わずかに溶ける。",
@@ -24656,7 +24656,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「ジエチルエーテル」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/60-29-7.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -24817,18 +24817,18 @@
    "shuffle": "all",
    "hint": "夏の部屋で沸騰する。",
    "weakness_tag": null,
-   "explanation": "アセトアルデヒドは沸点が約20℃で第4類で最も低い。水やアルコールによく溶け、燃焼範囲は広い。酸化すると酢酸になる。",
+   "explanation": "アセトアルデヒドは沸点が約20℃で第4類で最も低い。水と自由に混ざり合い、燃焼範囲は広い。",
    "choice_explanations": [
     "正しい。",
     "よく溶ける。",
     "約20℃。",
     "広い。",
-    "酸化すると酢酸になる。"
+    "水にはならない。"
    ],
    "source_title": "職場のあんぜんサイト モデルSDS「アセトアルデヒド」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/75-07-0.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -25213,7 +25213,7 @@
    "difficulty": 1,
    "question": "ネムリマ「エーテルは水によく溶けるから、水で薄めれば燃えないよ……」",
    "choices": [
-    "水にはわずかしか溶けない（アルコールにはよく溶ける）",
+    "水にはわずかしか溶けない",
     "エーテルは水によく溶けるので、水で薄めれば燃えない",
     "エーテルは水と反応して、消えてしまう"
    ],
@@ -25230,7 +25230,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「ジエチルエーテル」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/60-29-7.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -26114,17 +26114,17 @@
    "town": "H2",
    "stage": 4,
    "difficulty": 1,
-   "question": "双子が仲間を呼んだ！ 仲間「アセトアルデヒドを酸化すると、アルコールになるよ」",
+   "question": "双子が仲間を呼んだ！ 仲間「アセトアルデヒドは水にまったく溶けないよ」",
    "choices": [
-    "酸化すると酢酸になる",
-    "アルコールになる",
-    "水になる"
+    "水と自由に混ざり合う",
+    "水にまったく溶けない",
+    "水と激しく反応して燃える"
    ],
    "answer": 0,
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "アセトアルデヒドは酸化されて酢酸になる。",
+   "explanation": "アセトアルデヒドは水と任意の割合で混ざる。",
    "choice_explanations": [
     "正しい。",
     "誤り。",
@@ -26133,7 +26133,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「アセトアルデヒド」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/75-07-0.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -28023,8 +28023,8 @@
    "difficulty": 1,
    "question": "メタノールの性質として、正しいものはどれか。",
    "choices": [
-    "毒性があり、飲むと失明や死亡のおそれがある",
-    "毒性はなく、お酒の主成分として飲まれている",
+    "毒性があり、飲みこむと目（視覚）や神経に障害が出る",
+    "毒性はなく、お酒に含まれていて飲まれている",
     "水に溶けず、水より軽いので水に浮く",
     "引火点は約−40℃で、ガソリンと同じくらい低い",
     "沸点は100℃より高く、蒸発しにくい"
@@ -28033,7 +28033,7 @@
    "shuffle": "all",
    "hint": "飲むと危ない。",
    "weakness_tag": null,
-   "explanation": "メタノールは毒性が強く、少量でも飲むと失明や死亡のおそれがある。引火点は約12℃、沸点は約65℃、水によく溶ける。",
+   "explanation": "メタノールは毒性が強く、飲みこむと有害で、視覚器や中枢神経に障害が出る。引火点は約12℃、沸点は約65℃、水によく溶ける。",
    "choice_explanations": [
     "正しい。",
     "エタノールのこと。",
@@ -28044,7 +28044,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「メタノール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/67-56-1.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -28109,9 +28109,9 @@
    "difficulty": 1,
    "question": "エタノールの性質として、正しいものはどれか。",
    "choices": [
-    "酒類の主成分で、麻酔性はあるが、メタノールのような強い毒性はない",
-    "飲むと失明するほど毒性が強いので、燃料や工業用にだけ使われる",
-    "酒類の主成分だが、水にはほとんど溶けず、水の上に浮く",
+    "お酒に含まれるアルコールで、メタノールのような目をいためる毒性とはちがう",
+    "飲むと目をいためるほど毒性が強いので、燃料や工業用にだけ使われる",
+    "お酒に含まれるが、水にはほとんど溶けず、水の上に浮く",
     "引火点は約−20℃で、アセトンと同じくらい低く、冬でも危ない",
     "炭素原子の数は4個で、ブタノールの仲間の第2石油類である"
    ],
@@ -28119,7 +28119,7 @@
    "shuffle": "all",
    "hint": "お酒の成分。",
    "weakness_tag": null,
-   "explanation": "エタノールは酒類の主成分。麻酔性はあるが、メタノールのような強い毒性はない（飲みすぎれば有害）。引火点は約13℃、水によく溶ける。炭素は2個。",
+   "explanation": "エタノールはお酒に含まれるアルコール。蒸気に麻酔作用があるが、メタノールのように視覚器をいためる毒性とはちがう。引火点は約13℃、水によく溶ける。炭素は2個。",
    "choice_explanations": [
     "正しい。",
     "メタノールのこと。",
@@ -28130,7 +28130,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「エタノール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/64-17-5.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -28195,7 +28195,7 @@
    "difficulty": 1,
    "question": "アルコール類が燃えるときの炎について、正しいものはどれか。",
    "choices": [
-    "炎の色が淡く、明るい所では燃えているのが見えにくい",
+    "昼間の明るい所では、炎が見えにくく燃えているのに気づきにくい",
     "炎が真っ黒なすすを大量に出すので、遠くからでもわかる",
     "炎を出さずにくすぶって燃えるので、煙だけが見える",
     "炎は必ず赤く大きいので、明るい所でもよく見える",
@@ -28205,7 +28205,7 @@
    "shuffle": "all",
    "hint": "見えない炎。",
    "weakness_tag": null,
-   "explanation": "メタノールやエタノールの炎は淡い青色で、昼間の明るい所では燃えていることに気づきにくい。",
+   "explanation": "アルコールの炎は、日中の明るい所では見えにくい。燃えていることに気づきにくいので注意する。",
    "choice_explanations": [
     "正しい。",
     "誤り。",
@@ -28216,7 +28216,7 @@
    "source_title": "危険物取扱者 品目ごとのポイント（TAC）",
    "source_url": "https://www.tac-school.co.jp/kouza_kikenbutsu/kouza_kikenbutsu_guide/kikenbutsu_contents006.html",
    "legal_reference": "",
-   "checked_date": "2026-11-18",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -28523,7 +28523,7 @@
    "difficulty": 1,
    "question": "シツメイ・メタノが毒の杖をふり上げた！「メタノールはお酒と同じ。飲んでも平気さ！」 ドクツエが力を溜めている！",
    "choices": [
-    "メタノールは毒性が強く、失明のおそれ",
+    "メタノールは毒性が強く、目（視覚）に障害が出る",
     "メタノールはお酒と同じで、飲んでも平気",
     "メタノールは少量なら、体によい"
    ],
@@ -28540,7 +28540,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「メタノール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/67-56-1.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -28679,9 +28679,9 @@
    "difficulty": 1,
    "question": "エタノ・ヨイドレがふらふら近づいてきた！「エタノールは毒の液体。お酒には入ってないぞ〜」 ヨイドレが力を溜めている！",
    "choices": [
-    "エタノールは酒類の主成分。麻酔性はあるが、メタノールのような強い毒性はない",
+    "エタノールはお酒に含まれるアルコール。メタノールのように目をいためる毒性とはちがう",
     "エタノールは毒性の強い液体で、お酒の成分ではなく燃料にだけ使われる",
-    "エタノールは毒性が強く、少し飲むだけで失明するおそれがある"
+    "エタノールは毒性が強く、少し飲むだけで目をいためる"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -28690,13 +28690,13 @@
    "explanation": "毒性が強いのはメタノール。",
    "choice_explanations": [
     "正しい。",
-    "誤り。エタノールは酒類の主成分。",
+    "誤り。エタノールはお酒に含まれる。",
     "メタノールのこと。"
    ],
    "source_title": "職場のあんぜんサイト モデルSDS「エタノール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/64-17-5.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -29028,11 +29028,11 @@
    "town": "H4",
    "stage": 2,
    "difficulty": 1,
-   "question": "大司教「メタノールこそ、聖なる酒の主成分！」",
+   "question": "大司教「メタノールこそ、聖なる酒のアルコール！」",
    "choices": [
-    "酒の主成分はエタノール。メタノールは毒性が強い",
-    "酒の主成分はメタノールで、正しい",
-    "酒の主成分はプロパノールで、メタノールにも毒性はない"
+    "お酒に含まれるのはエタノール。メタノールは毒性が強い",
+    "お酒に含まれるのはメタノールで、正しい",
+    "お酒に含まれるのはプロパノールで、メタノールにも毒性はない"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -29047,7 +29047,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「メタノール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/67-56-1.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -29226,7 +29226,7 @@
    "question": "毒の杖の魔物。メタノールの特徴は？",
    "choices": [
     "毒性が強い",
-    "お酒の主成分",
+    "お酒に含まれるアルコール",
     "水に溶けない"
    ],
    "answer": 0,
@@ -29242,7 +29242,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「メタノール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/67-56-1.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -29264,7 +29264,7 @@
    "difficulty": 1,
    "question": "よっぱらいの魔物。エタノールは？",
    "choices": [
-    "酒類の主成分",
+    "お酒に含まれるアルコール",
     "毒性が強い",
     "炭素4個"
    ],
@@ -29272,7 +29272,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "酒類の主成分。",
+   "explanation": "お酒に含まれるアルコール。",
    "choice_explanations": [
     "正しい。",
     "メタノール。",
@@ -29281,7 +29281,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「エタノール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/64-17-5.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -29422,7 +29422,7 @@
    "difficulty": 1,
    "question": "シツメイ・メタノが仲間を呼んだ！ 仲間「メタノールの毒は、なめたくらいじゃ平気さ」",
    "choices": [
-    "少量でも失明や死亡のおそれがある",
+    "飲みこむと有害で、目（視覚）や神経に障害が出る",
     "なめたくらいなら、メタノールは平気",
     "メタノールには、そもそも毒はない"
    ],
@@ -29439,7 +29439,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「メタノール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/67-56-1.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -37927,9 +37927,9 @@
    "difficulty": 1,
    "question": "メタノールについて、正しいものはどれか。",
    "choices": [
-    "毒性があり、飲むと失明や死亡のおそれがある",
+    "毒性があり、飲みこむと目（視覚）や神経に障害が出る",
     "水に溶けない",
-    "酒類の主成分である",
+    "お酒に含まれているアルコールである",
     "引火点は100℃以上である",
     "炎の色が明るく、昼間の明るい所でもよく見える"
    ],
@@ -37937,18 +37937,18 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "メタノールは毒性が強い。水によく溶け、引火点は約12℃。炎は淡く見えにくい。",
+   "explanation": "メタノールは毒性が強く、視覚器や中枢神経に障害が出る。水によく溶け、引火点は約12℃。昼間は炎が見えにくい。",
    "choice_explanations": [
     "正しい。",
     "よく溶ける。",
-    "エタノール。",
+    "お酒に含まれるのはエタノール。",
     "約12℃。",
     "見えにくい。"
    ],
    "source_title": "職場のあんぜんサイト モデルSDS「メタノール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/67-56-1.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -40853,7 +40853,7 @@
    "choices": [
     "水に溶けない",
     "沸点は第4類の中で最も低い",
-    "酸化すると酢酸になる",
+    "酢酸などをつくる原料に使われる",
     "燃焼範囲が広い",
     "貯蔵するときは不活性ガスを封入する"
    ],
@@ -40861,7 +40861,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "アセトアルデヒドは水やアルコールによく溶ける。",
+   "explanation": "アセトアルデヒドは水と自由に混ざり合う（水に溶ける）。",
    "choice_explanations": [
     "誤り（正解）。",
     "正しい（約20℃）。",
@@ -40872,7 +40872,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「アセトアルデヒド」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/75-07-0.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -40937,8 +40937,8 @@
    "difficulty": 1,
    "question": "エタノールについて、正しいものはどれか。",
    "choices": [
-    "酒類の主成分で、水によく溶ける",
-    "毒性が強く、飲むと失明する",
+    "お酒に含まれるアルコールで、水によく溶ける",
+    "毒性が強く、飲むと目をいためる",
     "引火点は−40℃以下である",
     "水より重い",
     "炭素原子を4個もつ"
@@ -40947,7 +40947,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "エタノールは酒類の主成分。水によく溶け、引火点約13℃。炭素は2個。",
+   "explanation": "エタノールはお酒に含まれるアルコール。水によく溶け、引火点約13℃。炭素は2個。",
    "choice_explanations": [
     "正しい。",
     "メタノール。",
@@ -40958,7 +40958,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「エタノール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/64-17-5.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -42442,7 +42442,7 @@
    "difficulty": 1,
    "question": "アルコール類の火災について、正しいものはどれか。",
    "choices": [
-    "炎の色が淡く、明るい場所では燃えていることに気づきにくい",
+    "昼間の明るい場所では、炎が見えにくく燃えていることに気づきにくい",
     "炎が赤く大きく、すすを大量に出すので、すぐに気づける",
     "水をかけると、水に浮いて燃え広がるので、水は使えない",
     "一般の泡消火剤が、泡が消えにくいので最も効果的である",
@@ -42452,7 +42452,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "アルコールの炎は淡く見えにくい。水溶性なので一般の泡は消され、水溶性液体用泡を使う。",
+   "explanation": "アルコールの炎は日中見えにくい。水溶性なので一般の泡は消され、水溶性液体用泡を使う。",
    "choice_explanations": [
     "正しい。",
     "アルコールの炎は淡く、すすも少ない。",
@@ -42463,7 +42463,7 @@
    "source_title": "危険物取扱者 品目ごとのポイント（TAC）",
    "source_url": "https://www.tac-school.co.jp/kouza_kikenbutsu/kouza_kikenbutsu_guide/kikenbutsu_contents006.html",
    "legal_reference": "",
-   "checked_date": "2026-11-18",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
