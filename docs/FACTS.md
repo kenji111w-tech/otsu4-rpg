@@ -293,3 +293,6 @@
 
 ## 設置から使用開始までの絵（2026-12-16）
 | 許可→工事→完成検査前検査（液体危険物タンク）→工事完了→完成検査→完成検査済証→使用開始。仮使用は変更工事中の関係ない部分 | 消防庁 https://www.fdma.go.jp/relocation/e-college/pdf/09-1-3.pdf ／京都市 https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000273/273545/7kanseikensamaekensasyousai.pdf ／川崎市 https://www.city.kawasaki.jp/840/cmsfiles/contents/0000128/128833/1zu-furo.pdf |
+
+## 許可か届出かの絵（2026-12-16）
+| 位置・構造・設備を変えずに品名・数量・倍数を変える＝変更しようとする日の10日前までに届出（消防法第11条の4）。譲渡・引渡を受けた＝遅滞なく届出（第11条第6項）。位置・構造・設備の変更＝変更許可（許可書の受領後に工事） | 名古屋市 https://www.city.nagoya.jp/bousai/shoubou/1013208/1011202/1011203/1011237.html ／堺市 https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shinsei/kiken/kikenseihikiwatashi.html ／京都市 https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000273/273547/secchihenkoutetuduki.pdf |
