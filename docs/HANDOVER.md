@@ -22,6 +22,7 @@
 - 公式サイト（e-Gov など）は、2026-11-21 に読む許可をもらった。
 
 ## 3. 今の状態
+- 2026-12-15 tools/test_pics.py を追加：「絵で見る」の全30枚で、文字が絵の外にはみ出していないか・文字どうしが重なっていないかをブラウザで調べる（わざと壊した絵で検出できることも確認）。今は0枚。絵を足したら必ず実行する。
 - 2026-12-15 1.0.41：「絵で見る」に水に浮く・沈む（ガソリン0.72〜0.76／二硫化炭素1.26）と水に溶ける・溶けない（耐アルコール泡）を追加。P3-2・H2-3・H1-4・P2-2・H4-4で見られる。絵は全部で30枚。二硫化炭素の水中貯蔵は政令第11条第1項第17号で確認済み（1.0.42で絵のポイントにも追加）。
 - 2026-12-15 1.0.40：「絵で見る」に燃焼範囲（ガソリン約1.3〜6.0vol%の帯）と引火点・発火点（マッチあり／熱い板だけ、温度計）を追加。P1-3・H3-2で見られる。絵は全部で28枚。
 - 2026-12-15 1.0.39：攻略サイトに「絵で覚える」ページ（guide/study/pics.html、26枚をグループごとに、イメージと覚えるポイントつき）。トップと勉強トップからリンク。tools/guide/build.py の build_study で data/shisetsu.json から作る。
@@ -141,7 +142,7 @@
   - 間違い以外の選択肢の作り直しは tools/choice_fix_*.py に書く（後のファイルが前のファイルを上書きする）。
   - 確認済みのIDは tools/verified_ids.txt に書く（今は ALL）。
 - そのほかの作り直し：tools/aikotoba.py、tools/characters.py、tools/apply_story.py
-- チェック：check_data.py、check_taught.py、check_terms.py、check_length.py、smoke.py、regress*.py、playthrough.py、monkey.py、test_*.py
+- チェック：test_pics.py（絵の文字）、check_data.py、check_taught.py、check_terms.py、check_length.py、smoke.py、regress*.py、playthrough.py、monkey.py、test_*.py
   - どれも、コマンドのたびに `python3 -m http.server 8765` を立ち上げ直してから実行する。
   - Playwright の evaluate は Promise を待つので、`() => { g.x(); }` の形で包む。
 - ビルド用フォルダ（/home/claude/build）：仕様書 v1.9（content.js → build.js）、レビュー用の資料、ストア掲載文の下書き、衛生管理者RPGの企画案。
