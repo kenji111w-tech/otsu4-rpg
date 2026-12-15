@@ -358,3 +358,13 @@
 | エチレングリコール | 無色無臭の粘性のある液体、不凍液 | 三井化学 GPS安全性要約書 https://jp.mitsuichemicals.com/en/ps/pdf/107-21-1j.pdf ・モデルラベル（第三石油類水溶性液体） https://anzeninfo.mhlw.go.jp/anzen/gmsds_label/lab107-21-1.html | 「甘み」は公的資料・メーカー資料で確かめられない → 外した（H6-009・MK3-34・H6-S09・ID-glycol） |
 | グリセリン | 無色澄明、粘稠な液体、ほとんど無臭、水に溶ける（1.0×10^6 mg/L） | 健栄製薬 SDS https://www.kenei-pharm.com/cms/wp-content/uploads/2023/11/ab4e146a8c2ca4ba63e122530e85583f.pdf ・環境省 https://www.env.go.jp/chemi/report/h21-01/pdf/chpt2/2-2-2-07.pdf | 「甘み」「吸湿性」は確かめられない → 外した（H6-010・H6-S11） |
 | 第4石油類 | 引火点200℃以上250℃未満（備考） | 上の備考の行 | 「水より軽いものが多い」「粘りけ」は確かめられない → 外した（H6-012・C16-yonseki） |
+
+## クレオソート油・動植物油類の授業文の見直し（2026-12-16）
+| 項目 | 確かめたこと | 出典 | 直したこと |
+|---|---|---|---|
+| クレオソート油 | 特徴的な臭気のある黒〜茶色の油状の液体、密度1.0〜1.17、水に非常に溶けにくい | 厚生労働省 クレオソート油リスク評価書 https://www.mhlw.go.jp/shingi/2007/06/dl/s0620-9h.pdf | 「黄色から暗緑色」→「黒〜茶色」（H6-2・H6-007） |
+| クレオソート油 | 木材防腐剤・木材防虫剤に使う、発がんのおそれ | 東京都 https://www.hokeniryo.metro.tokyo.lg.jp/anzen/iyaku/anzen/law_qa/ku_kisei ・大阪府 https://www.pref.osaka.lg.jp/o100090/kankyoeisei/kateiyouhin/kureosouto.html ・モデルラベル https://anzeninfo.mhlw.go.jp/anzen/gmsds_label/lab61789-28-4.html | 合う |
+| アニリン | 無色透明〜淡黄色、魚のような匂い（比重1.02は上の行） | 環境省 PRTRファクトシート https://www.prtr.env.go.jp/factsheet/factsheet/pdf/fc00018.pdf | 授業文は「水より重い」だけなので変更なし |
+| 動植物油類 | 大豆油 比重0.920（水より軽い例） | 富士フイルム和光純薬 https://labchem-wako.fujifilm.com/us/product/detail/W01W0119-0377.html | 合う |
+| 天ぷら油の火災 | 上の「天ぷら油の火事の絵」の行（堺市・横浜市・福岡市） | 同左 | 「水が一気に蒸発」「泡・粉末・二酸化炭素で」→「油が飛び散って炎が広がる」「消火器か、ふたで空気を断つ」（H7-1・H7-004） |
+| 油のしみた布 | 堆積で熱が蓄積して発火、余熱のまま洗濯かごに詰めて出火した事例 | 東京消防庁 https://www.tfd.metro.tokyo.lg.jp/hp-gijyutuka/shyohou2/47/47-15.pdf ・ https://www.tfd.metro.tokyo.lg.jp/content/kasaijirei/000059791.pdf | 「水に浸すなどして処分」は公的資料で確かめられない → 外した（H7-4・H7-010） |
