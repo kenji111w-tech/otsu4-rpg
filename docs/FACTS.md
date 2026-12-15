@@ -281,3 +281,6 @@
 
 ## ヨウ素価で分ける油の絵（2026-12-15）
 | 乾性130以上（アマニ油）、半乾性100〜130（ナタネ油・ゴマ油）、不乾性100以下（オリーブ油・落花生油）。上の ヨウ素価 の行と同じ出典 | https://www.tfd.metro.tokyo.lg.jp/hp-gijyutuka/shyohou2/47/47-15.pdf |
+
+## 免状の種類（甲・乙・丙）の絵（2026-12-16）
+| 甲種＝全種類、乙種＝取得した類、丙種＝第4類のうち指定された危険物（ガソリン・灯油・軽油・重油など）。立会いは甲種・乙種のみ | 千葉県 https://www.pref.chiba.lg.jp/shoubou/shikaku/kikenbutsu-shiken.html ／消防白書 https://www.fdma.go.jp/publication/hakusho/h29/chapter1/section2/para2/2738.html |
