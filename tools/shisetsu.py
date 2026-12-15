@@ -248,6 +248,42 @@ add('rui', 'きほん', '危険物の6つの類', '性質で6つに分ける',
     '固体は第1・2類、液体は第4・6類、固体と液体の両方があるのは第3・5類。',
     body, '消防法 別表第一（総務省消防庁の掲載ページ・e-Gov）：第1類 酸化性固体、第2類 可燃性固体、第3類 自然発火性物質及び禁水性物質（固体又は液体）、第4類 引火性液体、第5類 自己反応性物質（固体又は液体）、第6類 酸化性液体')
 
+# ---- 燃焼・消火・第4類の蒸気（group='燃焼と消火'） ----
+def node(x, y, t1, t2, col):
+    return f'<circle cx="{x}" cy="{y}" r="25" fill="{col}" stroke="{LINE}" stroke-width="1.2"/>' + label(x, y - 2, t1, 9 if len(t1) > 3 else 10) + label(x, y + 11, t2, 8, '#333', 'middle', False)
+body = ('<path d="M120 30 L56 100 L184 100 Z" fill="none" stroke="#c8a040" stroke-width="3"/>' + flame(120, 84, 1.6)
+        + node(120, 30, '可燃物', '燃える物', '#f6e2c4') + node(56, 100, '酸素供給源', '空気など', '#dbe8f6') + node(184, 100, '点火源', '火・火花', '#fde2d8')
+        + label(120, 142, '3つそろうと燃える。1つ欠ければ燃えない', 10.5))
+add('nensho', '燃焼と消火', '燃焼の三要素', '燃えるのに必要な3つ',
+    'たき火を思いうかべてください。まき（燃える物）、まわりの空気（酸素）、マッチの火（点火源）の3つがそろって、はじめて燃えます。',
+    '可燃物・酸素供給源・点火源。1つでも欠ければ燃えない。燃え続けるには、高い温度が保たれることも必要（四要素とよぶ）。',
+    body, '消防庁 検討会資料（燃焼＝熱と光を出す酸化反応、三要素＝可燃物・火源・空気（酸素）、燃焼の継続には高温の維持も必要）')
+
+def panel(x, y, title, sub, art):
+    return (f'<rect x="{x}" y="{y}" width="115" height="62" rx="6" fill="#fff" stroke="{LINE}" stroke-width="1"/>' + art
+            + label(x + 76, y + 26, title, 11, '#b0301a') + label(x + 76, y + 44, sub, 8.5, '#333', 'middle', False))
+cool = lambda x, y: flame(x + 18, y + 46) + '<path d="M%d %d q4 -10 8 0 q-4 6 -8 0z" fill="#4a90d9"/>' % (x + 22, y + 22) + '<path d="M%d %d q4 -10 8 0 q-4 6 -8 0z" fill="#4a90d9"/>' % (x + 10, y + 16)
+smother = lambda x, y: flame(x + 18, y + 48) + f'<path d="M{x+6} {y+32} q12 -16 24 0z" fill="#8a8a96" stroke="{LINE}"/>'
+remove = lambda x, y: flame(x + 12, y + 48) + f'<rect x="{x+26}" y="{y+34}" width="10" height="14" fill="#b07a40" stroke="{LINE}"/><path d="M{x+24} {y+28} l8 -6" stroke="#1d3d6b" stroke-width="2"/>'
+inhibit = lambda x, y: flame(x + 18, y + 48, 0.8) + f'<circle cx="{x+18}" cy="{y+38}" r="13" fill="none" stroke="#1d3d6b" stroke-width="2"/><line x1="{x+9}" y1="{y+29}" x2="{x+27}" y2="{y+47}" stroke="#1d3d6b" stroke-width="2"/>'
+body = (panel(4, 4, '冷却消火', '水で熱をうばう', cool(4, 4)) + panel(121, 4, '窒息消火', '覆って酸素を断つ', smother(121, 4))
+        + panel(4, 70, '除去消火', '燃える物をどける', remove(4, 70)) + panel(121, 70, '抑制消火', '反応をおさえる', inhibit(121, 70))
+        + label(120, 144, '三要素のどれかを断てば、火は消える', 10.5))
+add('shoka', '燃焼と消火', '消火のしかた', '三要素のどれかを断つ',
+    '燃えるのに必要な3つ（燃える物・酸素・熱）の、どれか1つをなくせば火は消えます。水をかける（熱をうばう）、ふたをする（酸素を断つ）、燃える物をどける、などです。',
+    '冷却＝熱をうばう、窒息＝酸素を断つ、除去＝燃える物をどける、抑制（負触媒）＝燃える反応をおさえる。二酸化炭素などで濃さを下げるのは希釈消火。',
+    body, '京都市消防局「初期消火」資料（冷却・窒息・除去・希釈・負触媒消火）、消防庁 検討会資料（燃焼の三要素）')
+
+body = (ground(112) + drum(14, 70, 1.6, '#d26a4a') + label(6, 64, 'ガソリンなど', 9, '#222', 'start')
+        + '<path d="M40 104 C70 100 90 110 120 106 S170 110 196 104" fill="none" stroke="#8a4ab8" stroke-width="7" stroke-linecap="round" opacity=".45"/>'
+        + label(110, 96, '蒸気が床をはう →', 10, '#6a2a98') + '<rect x="196" y="84" width="34" height="28" fill="#d7dbe2" stroke="#3a3a48"/>' + flame(213, 102, 1.1)
+        + label(213, 80, '遠くの火', 9) + label(120, 30, '蒸気は空気より重い', 13, '#6a2a98')
+        + label(120, 140, '低い所にたまり、遠くの火でも引火する', 10.5))
+add('joki', '燃焼と消火', '第4類の蒸気', '空気より重く、低い所にたまる',
+    '第4類（ガソリンなど）から出る蒸気は、空気より重いので、床やくぼみなど低い所にたまり、はうように広がります。はなれた所の火でも、そこまで届いて火がつくことがあります。',
+    '蒸気は空気より重い→低い所にたまり、床をはって遠くの火でも引火する。',
+    body, '東京消防庁 資料（可燃性蒸気は空気より重く低所に滞留）、埼玉県 資料（第4類の蒸気は空気より重い）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
