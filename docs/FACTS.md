@@ -341,3 +341,12 @@
 
 ## 酢酸の授業・問題の見直し（2026-12-16）
 | モデルSDS（64-19-7）：無色の液体・刺激臭、水と混和、皮膚腐食性 区分1、金属腐食性は「分類できない」、消火剤は泡・粉末・炭酸ガス・乾燥砂、棒状放水・水噴霧は使わない、国内規制の品名に「酢酸（氷酢酸）」 | https://anzeninfo.mhlw.go.jp/anzen/gmsds/64-19-7.html | 「金属をおかす」「お酢は酢酸の水溶液」「すっぱいにおい」は確かめられない → 外して「皮膚をおかす強い腐食性」「水とよく混ざり合う」「つんとくるにおい」に直した。ステージ名「お酢の醸造所」→「酢酸の倉」 |
+
+## ベンゼン・トルエン・キシレン・軽油の授業文の見直し（2026-12-16）
+| 物質 | 確かめたこと | 出典 | 直したこと |
+|---|---|---|---|
+| ベンゼン | 無色〜淡黄色、融点5.5℃、水に2.77g/L（溶けにくい）、発がんのおそれ・造血系の障害 | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/71-43-2.html ・モデルラベル https://anzeninfo.mhlw.go.jp/anzen/gmsds_label/lab0194.html ・三井化学 GPS安全性要約書（芳香臭） | 「アルコールによく溶ける」は資料なし → 外した |
+| トルエン | 無色液体、水に0.067%、エタノール等と混和、ベンゼンと同様の芳香、吸入すると有害・中枢神経系の障害 | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/0045.html ・環境省 https://www.env.go.jp/chemi/report/h14-05/chap01/03/24.pdf ・モデルラベル https://anzeninfo.mhlw.go.jp/anzen/gmsds_label/lab108-88-3.html | 「甘い」「毒性はベンゼンより弱い」は資料なし → 外し、「蒸気を吸うと有害」に（H3-008・H3-S12・MK4-31） |
+| キシレン | 無色、特徴的な臭気、o・m・pの3異性体、水への溶解度 約150mg/L | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/1330-20-7.html/1000 ・環境省 https://www.env.go.jp/content/000410234.pdf ・ https://www.env.go.jp/content/900410091.pdf | 「芳香」→「特有のにおい」（H5-008・H5-S11・MK4-33） |
+| 軽油 | 比重0.84、水に約5mg/L、引火点21〜55℃、自然発火温度177〜329℃ | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/0716.html ・ENEOS 軽油SDS（軽油エンジン用） | 「淡い黄色か淡い褐色」「発火点約220℃」は資料と合わない → 外した（H5-007） |
+| 灯油 | 無色〜淡黄色、特異臭、自然発火温度220℃、比重0.8、水に不溶 | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/8008-20-6.html | 合う |
