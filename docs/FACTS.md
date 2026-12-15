@@ -350,3 +350,11 @@
 | キシレン | 無色、特徴的な臭気、o・m・pの3異性体、水への溶解度 約150mg/L | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/1330-20-7.html/1000 ・環境省 https://www.env.go.jp/content/000410234.pdf ・ https://www.env.go.jp/content/900410091.pdf | 「芳香」→「特有のにおい」（H5-008・H5-S11・MK4-33） |
 | 軽油 | 比重0.84、水に約5mg/L、引火点21〜55℃、自然発火温度177〜329℃ | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/0716.html ・ENEOS 軽油SDS（軽油エンジン用） | 「淡い黄色か淡い褐色」「発火点約220℃」は資料と合わない → 外した（H5-007） |
 | 灯油 | 無色〜淡黄色、特異臭、自然発火温度220℃、比重0.8、水に不溶 | モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/8008-20-6.html | 合う |
+
+## 重油・エチレングリコール・グリセリン・第4石油類の授業文の見直し（2026-12-16）
+| 物質 | 確かめたこと | 出典 | 直したこと |
+|---|---|---|---|
+| 重油（C重油） | 黒褐色、液体または半固体、密度0.87〜1.00、水に不溶、船舶用C重油がある | 太洋石油 C重油SDS https://www.taiyooil.net/corporate/files/pdf/SDS-09_C%E9%87%8D%E6%B2%B9%EF%BC%8820241218%EF%BC%89.pdf ・出光 C重油ラベル https://www.idemitsu.com/jp/sds/oil/label_08001.pdf | 「褐色または暗褐色」→「黒褐色（C重油）」、「ボイラー」は外した（H6-005・MK1-35） |
+| エチレングリコール | 無色無臭の粘性のある液体、不凍液 | 三井化学 GPS安全性要約書 https://jp.mitsuichemicals.com/en/ps/pdf/107-21-1j.pdf ・モデルラベル（第三石油類水溶性液体） https://anzeninfo.mhlw.go.jp/anzen/gmsds_label/lab107-21-1.html | 「甘み」は公的資料・メーカー資料で確かめられない → 外した（H6-009・MK3-34・H6-S09・ID-glycol） |
+| グリセリン | 無色澄明、粘稠な液体、ほとんど無臭、水に溶ける（1.0×10^6 mg/L） | 健栄製薬 SDS https://www.kenei-pharm.com/cms/wp-content/uploads/2023/11/ab4e146a8c2ca4ba63e122530e85583f.pdf ・環境省 https://www.env.go.jp/chemi/report/h21-01/pdf/chpt2/2-2-2-07.pdf | 「甘み」「吸湿性」は確かめられない → 外した（H6-010・H6-S11） |
+| 第4石油類 | 引火点200℃以上250℃未満（備考） | 上の備考の行 | 「水より軽いものが多い」「粘りけ」は確かめられない → 外した（H6-012・C16-yonseki） |

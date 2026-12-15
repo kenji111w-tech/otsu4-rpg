@@ -31411,9 +31411,9 @@
    "difficulty": 1,
    "question": "重油の性質として、正しいものはどれか。",
    "choices": [
-    "褐色または暗褐色の粘りけのある液体で、水に溶けない",
+    "黒褐色（C重油）の粘りけのある液体で、水に溶けない",
     "無色透明でさらさらした液体で、水に溶けない",
-    "褐色または暗褐色の粘りけのある液体で、水によく溶ける",
+    "黒褐色（C重油）の粘りけのある液体で、水によく溶ける",
     "褐色の液体で、引火点は−40℃以下である",
     "褐色の液体で、燃えても硫黄の酸化物は出ない"
    ],
@@ -31421,10 +31421,10 @@
    "shuffle": "all",
    "hint": "船やボイラーの燃料。",
    "weakness_tag": null,
-   "explanation": "重油は褐色〜暗褐色の粘性のある液体。水に溶けず、比重は0.9〜1.0程度で水よりわずかに軽い。燃えると、含まれる硫黄から二酸化硫黄が出る。",
+   "explanation": "重油（C重油）は黒褐色の粘りけのある液体。水に溶けず、比重は0.9〜1.0程度で水よりわずかに軽い。燃えると、含まれる硫黄から二酸化硫黄が出る。",
    "choice_explanations": [
     "正しい。",
-    "褐色で粘りけがある。",
+    "C重油は黒褐色で粘りけがある。",
     "溶けない。",
     "それはガソリン。",
     "二酸化硫黄が出る。"
@@ -31432,7 +31432,7 @@
    "source_title": "危険物取扱者 品目ごとのポイント（TAC）",
    "source_url": "https://www.tac-school.co.jp/kouza_kikenbutsu/kouza_kikenbutsu_guide/kikenbutsu_contents006.html",
    "legal_reference": "",
-   "checked_date": "2026-11-18",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -31593,7 +31593,7 @@
    "shuffle": "all",
    "hint": "冬の車に入れる液。",
    "weakness_tag": null,
-   "explanation": "エチレングリコールは無色で甘みのある粘性の液体。水によく溶ける（水溶性の第3石油類、4,000L）。不凍液に使う。",
+   "explanation": "エチレングリコールは無色・無臭の粘りけのある液体。水によく溶ける（水溶性の第3石油類、4,000L）。不凍液に使う。",
    "choice_explanations": [
     "正しい。",
     "よく溶ける。",
@@ -31604,7 +31604,7 @@
    "source_title": "職場のあんぜんサイト モデルSDS「エチレングリコール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/107-21-1.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -31636,7 +31636,7 @@
    "shuffle": "all",
    "hint": "水溶性は2倍。",
    "weakness_tag": null,
-   "explanation": "グリセリンは水溶性の第3石油類なので4,000L。無色で甘みがあり、粘りけと吸湿性がある。",
+   "explanation": "グリセリンは水溶性の第3石油類なので4,000L。無色で粘りけがある。",
    "choice_explanations": [
     "正しい。",
     "非水溶性の場合。",
@@ -31647,7 +31647,7 @@
    "source_title": "消防法 別表第一（総務省消防庁）",
    "source_url": "https://www.fdma.go.jp/relocation/kasai_yobo/about_shiken_unpan/houbeppyou.html",
    "legal_reference": "",
-   "checked_date": "2026-11-18",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -31714,7 +31714,7 @@
    "choices": [
     "揮発しにくいが、燃え出すと液温が高くなり消火が難しい",
     "揮発しやすく、常温ですぐに蒸発して引火する",
-    "水より重いものばかりで、こぼれると水の底に沈んで燃え広がらない",
+    "引火点は21℃未満である",
     "常温では引火しにくく、燃えても液温は上がらない",
     "常温では引火しにくく、燃えても水で簡単に消える"
    ],
@@ -31722,18 +31722,18 @@
    "shuffle": "all",
    "hint": "守りが固い。",
    "weakness_tag": null,
-   "explanation": "第4石油類は揮発しにくい粘りけのある液体。常温では引火しにくいが、いったん燃えると消しにくい。多くは水より軽く、水に溶けない。",
+   "explanation": "第4石油類は引火点200℃以上250℃未満。常温では引火しにくいが、いったん燃えると消しにくい。",
    "choice_explanations": [
     "正しい。",
     "しにくい。",
-    "軽いものが多い。",
+    "200℃以上250℃未満。",
     "上がる。",
     "水は適さない。"
    ],
    "source_title": "高引火点危険物の火災危険性（埼玉県危険物事故防止連絡会・埼玉県）",
    "source_url": "https://www.pref.saitama.lg.jp/documents/80304/10956_1.pdf",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -32065,7 +32065,7 @@
    "town": "H6",
    "stage": 3,
    "difficulty": 1,
-   "question": "ヨンセン・グリコが甘いにおいをさせて転がってきた！「エチレングリコールは水にまったく溶けないよ！」 アマアマが力を溜めている！",
+   "question": "ヨンセン・グリコが転がってきた！「エチレングリコールは水にまったく溶けないよ！」 アマアマが力を溜めている！",
    "choices": [
     "エチレングリコールは水によく溶ける",
     "エチレングリコールは水に溶けない",
@@ -32145,7 +32145,7 @@
    "difficulty": 1,
    "question": "アマアマ「グリセリンはさらさらで、においも強いんだ！」",
    "choices": [
-    "無色で甘みと粘りけがあり、吸湿性がある",
+    "無色で粘りけがあり、ほとんどにおいがない",
     "グリセリンはさらさらで、強いにおいがある",
     "グリセリンは無色無臭で、水をはじく"
    ],
@@ -32153,7 +32153,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "粘りけと吸湿性が特徴。",
+   "explanation": "グリセリンは無色で粘りけがあり、ほとんど無臭。",
    "choice_explanations": [
     "正しい。",
     "誤り。",
@@ -32162,7 +32162,7 @@
    "source_title": "危険物取扱者 品目ごとのポイント（TAC）",
    "source_url": "https://www.tac-school.co.jp/kouza_kikenbutsu/kouza_kikenbutsu_guide/kikenbutsu_contents006.html",
    "legal_reference": "",
-   "checked_date": "2026-11-18",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -32650,7 +32650,7 @@
    "town": "H6",
    "stage": 0,
    "difficulty": 1,
-   "question": "甘いにおいの魔物。エチレングリコールは水に？",
+   "question": "青いしずくの紋章の魔物。エチレングリコールは水に？",
    "choices": [
     "よく溶ける",
     "溶けない",
@@ -32890,17 +32890,17 @@
    "town": "H6",
    "stage": 4,
    "difficulty": 1,
-   "question": "ロクセン・ハンマーが仲間を呼んだ！ 仲間「第4石油類は水によく溶けるぞ」",
+   "question": "ロクセン・ハンマーが仲間を呼んだ！ 仲間「第4石油類は常温でどんどん蒸発して火がつくぞ」",
    "choices": [
-    "水に溶けず、水より軽いものが多い",
-    "第4石油類は水によく溶け、水より重い",
-    "第4石油類はみな水より重い"
+    "引火点が高く、常温ではまず引火しない",
+    "第4石油類は常温でどんどん蒸発して火がつく",
+    "第4石油類は引火点が21℃未満である"
    ],
    "answer": 0,
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "潤滑油などの仲間。",
+   "explanation": "第4石油類は引火点200℃以上250℃未満。",
    "choice_explanations": [
     "正しい。",
     "誤り。",
@@ -32909,7 +32909,7 @@
    "source_title": "第4類危険物の火災を防ぐ（埼玉県危険物事故防止連絡会・埼玉県）",
    "source_url": "https://www.pref.saitama.lg.jp/documents/80304/450303_1.pdf",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -38057,7 +38057,7 @@
    "question": "重油について、誤っているものはどれか。",
    "choices": [
     "水より重く、水に沈む",
-    "褐色又は暗褐色の粘りけのある液体である",
+    "C重油は黒褐色の粘りけのある液体である",
     "燃えると液温が高くなり、消火が難しい",
     "水に溶けない",
     "燃えると二酸化硫黄が発生することがある"
@@ -38077,7 +38077,7 @@
    "source_title": "危険物取扱者 品目ごとのポイント（TAC）",
    "source_url": "https://www.tac-school.co.jp/kouza_kikenbutsu/kouza_kikenbutsu_guide/kikenbutsu_contents006.html",
    "legal_reference": "",
-   "checked_date": "2026-11-18",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -41033,18 +41033,18 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "エチレングリコールは水溶性の第3石油類（4,000L）。甘みのある粘りけのある液体で、不凍液に使う。",
+   "explanation": "エチレングリコールは水溶性の第3石油類（4,000L）。無色・無臭の粘りけのある液体で、不凍液に使う。",
    "choice_explanations": [
     "正しい。",
     "エチレングリコールは水によく溶ける。",
     "第3石油類（水溶性）で、指定数量は4,000L。",
     "水溶性なので4,000L。",
-    "粘り気があり、甘味がある。"
+    "粘りけがある。"
    ],
    "source_title": "職場のあんぜんサイト モデルSDS「エチレングリコール」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/107-21-1.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
