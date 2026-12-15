@@ -272,3 +272,6 @@
 
 ## 火災の種類（A・B・C）の絵（2026-12-15）
 | A火災＝普通火災（木材・紙・繊維など）白、B火災＝油火災（石油類その他の油類）黄、C火災＝電気火災（電気設備など）青 | さいたま市 https://www.city.saitama.lg.jp/001/011/014/004/002/p000097.html ／東京消防庁 https://www.tfd.metro.tokyo.lg.jp/learning/elib/qa/qa_56.html |
+
+## 自然発火（油のしみた布）の絵（2026-12-15）
+| 油脂が繊維にしみこむと表面積が大きくなり酸化発熱が進む。堆積すると内部に熱が蓄積し、発火点に達して出火 | 東京消防庁 https://www.tfd.metro.tokyo.lg.jp/hp-gijyutuka/shyohou2/47/47-15.pdf |
