@@ -302,3 +302,6 @@
 
 ## タンクローリーの荷卸しの絵（2026-12-16）
 | 荷卸し前：納品書の相互確認（油種・数量）、アース接続、消火器を風上に配置、積荷の相互確認、地下タンク在庫量と空間容量の相互確認。荷卸し時：注油口の確認・ホース結合、作業中の安全監視。コンタミ＝混油 | 資源エネルギー庁 https://www.enecho.meti.go.jp/category/resources_and_fuel/distribution/hinnkakuhou/data/190731/manual_summary.pdf |
+
+## 地下配管の腐食と漏えいの絵（2026-12-16）
+| 流出事故の発生原因は腐食等劣化が最多（約30％）。地下の漏えいは発見が遅れがち。使用量と在庫量が合わない／水や気泡の混入／漏えい検査管から油分＝腐食等による漏えいのおそれ。在庫管理・日常点検・定期点検で早期発見 | 埼玉県 https://www.pref.saitama.lg.jp/documents/80304/shiryou32.pdf ／消防庁 https://www.fdma.go.jp/laws/tutatsu/assets/220706_ki141.pdf |
