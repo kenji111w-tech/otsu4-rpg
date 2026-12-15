@@ -741,6 +741,26 @@ add('tokushu', 'きほん', '特殊引火物の条件', '発火点100℃以下�
     '特殊引火物＝発火点が100℃以下のもの、または引火点が－20℃以下で沸点が40℃以下のもの。指定数量50L。',
     body, '消防法 別表第一 備考十一（総務省消防庁の掲載ページ）・職場のあんぜんサイト モデルSDS')
 
+
+# ---- アルコール類（炭素の数） ----
+body = label(120, 13, 'アルコール類は 炭素1〜3個', 10.5, '#1d3d6b')
+alc = [('メタノール', 1, '#3b6aa8'), ('エタノール', 2, '#3b6aa8'), ('プロパノール', 3, '#3b6aa8'), ('1-ブタノール', 4, '#999')]
+for i, (n, c, col) in enumerate(alc):
+    y = 24 + i * 22
+    body += label(8, y + 12, n, 8.5, '#222', 'start', False)
+    for k in range(c):
+        body += f'<circle cx="{92 + k * 18}" cy="{y + 8}" r="7" fill="{col}"/>' + label(92 + k * 18, y + 11.5, 'C', 8, '#fff')
+    body += f'<circle cx="{92 + c * 18}" cy="{y + 8}" r="6" fill="#d9402a"/>' + label(92 + c * 18, y + 11, 'OH', 5.5, '#fff')
+body += ('<rect x="4" y="20" width="164" height="66" rx="4" fill="none" stroke="#3b6aa8" stroke-dasharray="3 2"/>'
+         + label(204, 50, 'アルコール類', 8.5, '#3b6aa8') + label(204, 62, '（400L）', 8, '#3b6aa8', 'middle', False)
+         + label(204, 103, '第2石油類', 8.5, '#555'))
+body += (label(120, 128, '炭素4個のブタノールはアルコール類ではない', 9, '#b0301a')
+         + label(120, 144, '炭素の数で、グループが分かれる', 8.5, '#555', 'middle', False))
+add('alcohol', 'きほん', 'アルコール類（炭素の数）', '炭素1〜3個まで。4個のブタノールは第2石油類',
+    '炭素の玉を「電車の車両」と考えると、1両・2両・3両編成までがアルコール類。4両編成のブタノールは別のグループ（第2石油類）です。',
+    'アルコール類＝炭素数1〜3の飽和1価アルコール（メタノール・エタノール・プロパノール）。指定数量400L。1-ブタノール（炭素4、引火点29〜35℃）は第2石油類。',
+    body, '消防法 別表第一 備考十三（総務省消防庁の掲載ページ）・政令 別表第三・職場のあんぜんサイト モデルSDS')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
