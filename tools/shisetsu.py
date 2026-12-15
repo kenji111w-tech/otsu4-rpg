@@ -799,6 +799,22 @@ add('fuunyu', 'きまり', '不活性ガスの封入', 'アセトアルデヒド
     'アセトアルデヒド等・酸化プロピレン等を貯蔵するタンクには不活性の気体を封入する。アセトアルデヒドは沸点20.1℃、酸化プロピレンは沸点34℃で、どちらも水に溶ける。',
     body, '危険物の規制に関する政令 第40条の3の3・第40条の12、職場のあんぜんサイト モデルSDS')
 
+
+# ---- メタノールとエタノール ----
+body = label(120, 13, 'よく似た2つ、ちがいは毒性', 10.5, '#1d3d6b')
+cols2 = [(64, 'メタノール', '炭素1個', '約12℃', '約65℃', '毒性に注意', '#b0301a'), (176, 'エタノール', '炭素2個', '約13℃', '約78℃', 'アルコール類', '#3b6aa8')]
+for x, n, c, fp, bp, tox, col in cols2:
+    body += (f'<rect x="{x - 52}" y="22" width="104" height="94" rx="5" fill="#fff" stroke="{col}" stroke-width="1.5"/>'
+             + label(x, 38, n, 10, col) + label(x, 52, c, 8, '#555', 'middle', False)
+             + label(x, 68, '引火点 ' + fp, 8.5, '#222', 'middle', False) + label(x, 82, '沸点 ' + bp, 8.5, '#222', 'middle', False)
+             + f'<rect x="{x - 44}" y="90" width="88" height="18" rx="3" fill="{col}"/>' + label(x, 103, tox, 9, '#fff'))
+body += (label(120, 132, 'どちらも部屋の温度くらいで火がつく', 9.5, '#b0301a')
+         + label(120, 147, 'メタノールは目や神経を害する', 8.5, '#555', 'middle', False))
+add('methanol', 'きほん', 'メタノールとエタノール', '燃えやすさはほぼ同じ、毒性が大きくちがう',
+    '見た目も燃えやすさもそっくりな「ふたご」。でもメタノールは口にすると目や神経を害する、こわいほうのふたごです。',
+    'メタノール：引火点12℃、沸点65℃、視覚器・中枢神経の障害。エタノール：引火点13℃、沸点78.5℃。どちらもアルコール類（指定数量400L）。',
+    body, '職場のあんぜんサイト モデルSDS（メタノール・エタノール）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
