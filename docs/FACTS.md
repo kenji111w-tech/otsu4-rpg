@@ -332,3 +332,6 @@
 
 ## 天ぷら油の火事の絵（2026-12-16）
 | 水をかけると爆発的に炎が拡大・油が飛び散る。消火器（離れた位置から）、鍋に蓋・濡れタオルで酸素を断つ、こんろの火を止める、油が冷めるまで蓋を取らない、身の危険は避難・119番 | 堺市 https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shimin/kasaiyobo/kikenbutsujiko/kikenbutu/31373920240509084512275.html ／横浜市 https://www.city.yokohama.lg.jp/bousai-kyukyu-bohan/shobo/kasaisonae/shoki/tenpura/tenpura3.html ／福岡市 https://www.city.fukuoka.lg.jp/syobo/yobo/topics/yobo_r01_03.html |
+
+## 酢酸の絵（2026-12-16）
+| 融点16.7℃、引火点39℃、沸点118℃、強い腐食性（上のモデルSDSの行）。引火点39℃は第2石油類の範囲（備考十四）。水溶性・指定数量2,000Lは公的資料で確かめていないので絵に入れない | 既存の行と同じ出典 |

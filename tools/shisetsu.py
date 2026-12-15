@@ -887,6 +887,26 @@ add('tenpura', '燃焼と消火', '天ぷら油の火事', '水はかけない�
     '天ぷら油火災に水をかけると爆発的に炎が拡大し油が飛び散って危険。消火器を使うか、鍋にふた・よく絞ったぬれタオルをかぶせて酸素を断ち、こんろの火を止める。油が冷めるまでふたを取らない（再び燃え出すおそれ）。身の危険を感じたら避難を最優先し119番通報。',
     body, '堺市消防局・横浜市消防局・福岡市消防局（天ぷら油火災）')
 
+
+# ---- 酢酸 ----
+body = label(120, 13, '酢酸の3つの数字', 10.5, '#1d3d6b')
+X2 = lambda t: 16 + t * 208 / 130
+body += '<rect x="16" y="40" width="208" height="12" rx="6" fill="#e8eef6"/>'
+body += f'<rect x="16" y="40" width="{X2(16.7) - 16:.1f}" height="12" rx="6" fill="#9ac0e8"/>'
+for t, n, col, up in [(16.7, '融点 約17℃', '#3b6aa8', True), (39, '引火点 約39℃', '#b0301a', False), (118, '沸点 約118℃', '#555', True)]:
+    x = X2(t)
+    body += f'<line x1="{x:.1f}" y1="34" x2="{x:.1f}" y2="58" stroke="{col}" stroke-width="2"/>'
+    body += label(min(max(x, 34), 206), 30 if up else 70, n, 8.5, col)
+body += (label(40, 88, 'これより寒いと', 8, '#3b6aa8', 'middle', False) + label(40, 100, '固まる', 9, '#3b6aa8'))
+body += ('<rect x="96" y="80" width="138" height="30" rx="5" fill="#fbe9e4" stroke="#b0301a"/>'
+         + label(165, 100, '強い腐食性がある', 8.5, '#b0301a'))
+body += (label(120, 128, '引火点39℃ → 第2石油類', 9.5, '#222')
+         + label(120, 144, '（第2石油類＝引火点21℃以上70℃未満）', 8, '#555', 'middle', False))
+add('sakusan', 'きほん', '酢酸', '約17℃より寒いと固まる、腐食性が強い',
+    'バターが冷蔵庫で固まるように、酢酸も冬の寒い部屋（約17℃より下）では固まってしまいます。',
+    '酢酸：融点16.7℃、引火点39℃、沸点118℃、強い腐食性。',
+    body, '職場のあんぜんサイト モデルSDS（酢酸）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
