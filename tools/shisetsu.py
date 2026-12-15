@@ -781,6 +781,24 @@ add('kongou', '燃焼と消火', '灯油にガソリンが混ざると', '引火
     '灯油の引火点は40℃以上（品確法の規格）。ガソリン（揮発油）が混入すると引火点が下がり、引火点の規格に合わなくなる（資源エネルギー庁の事例）。自動車ガソリンはオレンジ色。',
     body, '資源エネルギー庁（灯油の引火点の不適合事例）・関東経済産業局（品確法の規格）')
 
+
+# ---- 不活性ガスの封入 ----
+body = label(120, 13, 'タンクの上のすき間に 不活性の気体', 10, '#1d3d6b')
+body += ('<rect x="30" y="24" width="96" height="84" rx="6" fill="#f3f3f3" stroke="#555" stroke-width="1.5"/>'
+         + '<rect x="31" y="58" width="94" height="49" fill="#bcd6ee"/>'
+         + '<rect x="31" y="25" width="94" height="33" fill="#e9f5e4"/>'
+         + label(78, 46, '不活性の気体', 9, '#1d7a3a') + label(78, 86, '危険物', 9, '#1d3d6b'))
+body += ('<path d="M162 40 h-28" stroke="#b0301a" stroke-width="2"/><path d="M134 40 l6 -4 v8 z" fill="#b0301a"/><path d="M142 34 l12 12 M154 34 l-12 12" stroke="#b0301a" stroke-width="2.5"/>'
+         + label(196, 36, '空気', 9, '#b0301a') + label(196, 50, '入れない', 8.5, '#b0301a', 'middle', False))
+body += (label(186, 78, 'アセトアルデヒド', 8, '#222', 'middle', False) + label(186, 90, '（沸点 約20℃）', 7.5, '#555', 'middle', False)
+         + label(186, 104, '酸化プロピレン', 8, '#222', 'middle', False) + label(186, 116, '（沸点 約34℃）', 7.5, '#555', 'middle', False))
+body += (label(120, 134, '空気にふれさせないため 封入する', 10, '#b0301a')
+         + label(120, 148, 'どちらも水に溶ける特殊引火物', 8, '#555', 'middle', False))
+add('fuunyu', 'きまり', '不活性ガスの封入', 'アセトアルデヒド・酸化プロピレンは不活性の気体を入れる',
+    '危険物の上に、燃えない気体の「毛布」をかけておくイメージ。空気が入るすき間を、燃えない気体で先にうめてしまいます。',
+    'アセトアルデヒド等・酸化プロピレン等を貯蔵するタンクには不活性の気体を封入する。アセトアルデヒドは沸点20.1℃、酸化プロピレンは沸点34℃で、どちらも水に溶ける。',
+    body, '危険物の規制に関する政令 第40条の3の3・第40条の12、職場のあんぜんサイト モデルSDS')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
