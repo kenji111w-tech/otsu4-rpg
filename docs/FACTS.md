@@ -299,3 +299,6 @@
 
 ## 免状の書換えと再交付の絵（2026-12-16）
 | 書換え＝氏名・本籍の変更、写真撮影から10年（申請先：交付・居住地・勤務地の都道府県）。再交付＝亡失・滅失・汚損・破損（申請先：交付・書換えをした都道府県）。現住所の変更・同一都道府県内の転籍は書換え不要 | 広島県 https://www.pref.hiroshima.lg.jp/soshiki/5/kikenbututoriatukai-shoubousetubisi.html ／群馬県 https://www.pref.gunma.jp/site/shinsei/8035.html |
+
+## タンクローリーの荷卸しの絵（2026-12-16）
+| 荷卸し前：納品書の相互確認（油種・数量）、アース接続、消火器を風上に配置、積荷の相互確認、地下タンク在庫量と空間容量の相互確認。荷卸し時：注油口の確認・ホース結合、作業中の安全監視。コンタミ＝混油 | 資源エネルギー庁 https://www.enecho.meti.go.jp/category/resources_and_fuel/distribution/hinnkakuhou/data/190731/manual_summary.pdf |
