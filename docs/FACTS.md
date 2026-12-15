@@ -275,3 +275,6 @@
 
 ## 自然発火（油のしみた布）の絵（2026-12-15）
 | 油脂が繊維にしみこむと表面積が大きくなり酸化発熱が進む。堆積すると内部に熱が蓄積し、発火点に達して出火 | 東京消防庁 https://www.tfd.metro.tokyo.lg.jp/hp-gijyutuka/shyohou2/47/47-15.pdf |
+
+## 石油類の引火点の区分の絵（2026-12-15）
+| 21・70・200・250℃の境目（上の 備考十二〜十七 の行と同じ出典） | https://www.fdma.go.jp/relocation/kasai_yobo/about_shiken_unpan/houbeppyou.html |
