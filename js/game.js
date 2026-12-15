@@ -837,7 +837,7 @@ class Game {
       while (true) {
         const v = await choose('メニュー', [
           { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まとめ表', value: 'tbl', note: '類・品名・数字を表で覚える' }, { label: 'あそびば', value: 'mg', note: 'ミニゲームで数字や組み合わせを覚える' }, { label: 'せってい', value: 'set' }, { label: '📖 攻略サイト', value: 'guide', note: '別の画面で開く（ゲームはこのまま）' }]);
+          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まとめ表', value: 'tbl', note: '類・品名・数字を表で覚える' }, { label: '絵で覚える', value: 'pic', note: `施設・きまり・燃焼などを絵とたとえで（${(this.pics || []).length}枚）` }, { label: 'あそびば', value: 'mg', note: 'ミニゲームで数字や組み合わせを覚える' }, { label: 'せってい', value: 'set' }, { label: '📖 攻略サイト', value: 'guide', note: '別の画面で開く（ゲームはこのまま）' }]);
         if (!v) break;
         if (v === 'guide') { const w = window.open('guide/index.html', '_blank'); if (!w) await say(['攻略サイトを開けませんでした。タイトル画面の「📖 攻略サイト」からも開けます。']); continue; }
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
@@ -848,10 +848,23 @@ class Game {
         if (v === 'weak') await this.weakReport(false);
         if (v === 'zk') { const z = this.state.zukan; const ks = Object.keys(z).filter(k => z[k].defeated); await say(ks.length ? ks.map(k => `${this.world.enemies[k].name}（倒した数 ${z[k].defeated}）弱点：${z[k].weak || '？（物質識別で見抜くと記録される）'}`) : 'まだ魔物を倒していない。'); }
         if (v === 'tbl') await showTable();
+        if (v === 'pic') await this.picMenu();
         if (v === 'mg') await this.playground();
         if (v === 'set') { const r = await this.settings(); if (r) { this.field.busy = false; return this.title(); } }
       }
     } finally { this.field.busy = false; }
+  }
+  // 絵で覚える：グループを選んで、絵とたとえを1枚ずつ見る（授業の「絵で見る」と同じ絵）
+  async picMenu() {
+    const P = this.pics || []; if (!P.length) { await say(['絵を読みこめませんでした。']); return; }
+    const G = f => ['製造所', '貯蔵所', '取扱所'].includes(f.group) ? '製造所等（12種類）' : f.group; // 施設はひとまとめ
+    const order = ['製造所等（12種類）', 'きほん', 'きまり', '運ぶきまり', '燃焼と消火'];
+    const groups = [...new Set(P.map(G))].sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
+    while (true) {
+      const v = await choose('絵で覚える', groups.map(g => { const fs = P.filter(f => G(f) === g); return { label: g.includes('枚') || g.includes('種類') ? g : `${g}（${fs.length}枚）`, value: g, note: fs.map(f => f.name).slice(0, 3).join('・') + (fs.length > 3 ? ' ほか' : '') }; }));
+      if (!v) return;
+      await showPictures(P.filter(f => G(f) === v), '絵で覚える');
+    }
   }
   // あそびば：ボスを倒すと開くミニゲーム。開いたものはいつでも遊べる
   miniOpen(M) { return !M.unlock || !!(this.state && this.state.cleared[M.unlock]); }
