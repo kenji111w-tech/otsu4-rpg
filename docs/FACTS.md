@@ -290,3 +290,6 @@
 
 ## 移送の運転者2人の絵（2026-12-16）
 | 一の運転要員の連続運転時間（1回10分以上・合計30分以上の中断なし）が4時間超、または1日9時間超の移送は運転要員2人以上（危省令第47条の2） | 船橋市 https://www.city.funabashi.lg.jp/kurashi/shoubou/005/p114098_d/fil/unnpannoyobiisou.pdf |
+
+## 設置から使用開始までの絵（2026-12-16）
+| 許可→工事→完成検査前検査（液体危険物タンク）→工事完了→完成検査→完成検査済証→使用開始。仮使用は変更工事中の関係ない部分 | 消防庁 https://www.fdma.go.jp/relocation/e-college/pdf/09-1-3.pdf ／京都市 https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000273/273545/7kanseikensamaekensasyousai.pdf ／川崎市 https://www.city.kawasaki.jp/840/cmsfiles/contents/0000128/128833/1zu-furo.pdf |
