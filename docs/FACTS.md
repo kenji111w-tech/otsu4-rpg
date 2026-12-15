@@ -287,3 +287,6 @@
 
 ## 事故のとき（応急措置と通報）の絵（2026-12-16）
 | 所有者等＝直ちに応急の措置（流出・拡散の防止、除去など）。発見者＝直ちに消防署・市町村長の指定した場所・警察署・海上警備救難機関へ通報。措置を講じないときは市町村長等が命令（消防法第16条の3） | 消防庁 https://www.fdma.go.jp/singi_kento/singi/items/singi046_02_200219_tousin_s2.pdf ／青森県 https://www.pref.aomori.lg.jp/kensei/jyourei/syobunkijyun/gyote_syobunkijyun_34.html |
+
+## 移送の運転者2人の絵（2026-12-16）
+| 一の運転要員の連続運転時間（1回10分以上・合計30分以上の中断なし）が4時間超、または1日9時間超の移送は運転要員2人以上（危省令第47条の2） | 船橋市 https://www.city.funabashi.lg.jp/kurashi/shoubou/005/p114098_d/fil/unnpannoyobiisou.pdf |
