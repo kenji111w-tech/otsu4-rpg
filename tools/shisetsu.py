@@ -868,6 +868,25 @@ add('kouinka', '燃焼と消火', '引火点の高い油', '火はつきにく�
     '重油・第4石油類など引火点の高い油は、燃え出すと消火が難しい。重油の引火点は60℃以上。',
     body, '埼玉県危険物事故防止連絡会')
 
+
+# ---- 天ぷら油の火事 ----
+body = label(120, 13, '天ぷら油が燃えたら', 10.5, '#1d3d6b')
+body += ('<rect x="8" y="22" width="104" height="86" rx="6" fill="#fbe9e4" stroke="#b0301a"/>'
+         + label(60, 40, '水はかけない', 10, '#b0301a')
+         + '<path d="M40 66 h40 v14 q-20 10 -40 0 z" fill="#555"/><path d="M60 46 q-12 12 0 20 q12 -8 0 -20 z" fill="#e8582a"/>'
+         + '<path d="M28 50 l64 30 M92 50 l-64 30" stroke="#b0301a" stroke-width="3"/>'
+         + label(60, 100, '炎が一気に広がる', 8, '#222', 'middle', False))
+steps = ['① 消火器（離れた所から）', '② ふた・ぬれタオルで覆う', '③ こんろの火を止める', '④ 冷めるまでふたを取らない']
+body += ('<rect x="120" y="22" width="114" height="86" rx="6" fill="#e6eefa" stroke="#3b6aa8"/>' + label(177, 40, '空気を断つ', 10, '#1d3d6b'))
+for i, t in enumerate(steps):
+    body += label(124, 58 + i * 13, t, 7.5, '#222', 'start', False)
+body += (label(120, 128, '油の火事は「窒息消火」が基本', 10, '#b0301a')
+         + label(120, 144, '危ないと感じたら 避難と119番', 8.5, '#555', 'middle', False))
+add('tenpura', '燃焼と消火', '天ぷら油の火事', '水はかけない。ふたや消火器で空気を断つ',
+    'ろうそくにコップをかぶせると火が消えるのと同じ。油の火事は、水ではなく「ふたをして空気を断つ」のが基本です。',
+    '天ぷら油火災に水をかけると爆発的に炎が拡大し油が飛び散って危険。消火器を使うか、鍋にふた・よく絞ったぬれタオルをかぶせて酸素を断ち、こんろの火を止める。油が冷めるまでふたを取らない（再び燃え出すおそれ）。身の危険を感じたら避難を最優先し119番通報。',
+    body, '堺市消防局・横浜市消防局・福岡市消防局（天ぷら油火災）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
