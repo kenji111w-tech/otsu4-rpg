@@ -456,3 +456,18 @@ D1・D2・D3 の問題の正解を、この FACTS の出典と1問ずつ照ら�
 | 運搬容器の表示：品名・危険等級・化学名・水溶性（第4類の水溶性のもの）・数量・注意事項（第4類は火気厳禁）（D2-007〜009・D2-S07・S08） | 京都市消防局 危険物Q&A https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000215/215688/f-unpan-b-5.pdf 、尼崎市 https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/033/089/haisyutuzigyousya.pdf 、名古屋市 https://www.city.nagoya.jp/shobo/cmsfiles/contents/0000132/132459/abc.pdf |
 | 予防規程は市町村長等の認可を受ける。変更するときも同様（D3-006・D3-S05・S21） | 消防法第14条の2第1項。青森県 審査基準 https://www.pref.aomori.lg.jp/kensei/jyourei/shinsakijyun/gyote_shinsakijyun_1187.html |
 | 予防規程が必要な製造所等：製造所10以上、屋内貯蔵所150以上、屋外タンク貯蔵所200以上、屋外貯蔵所100以上、一般取扱所10以上、給油取扱所・移送取扱所はすべて（D3-007〜009・D3-S06・S07・S18・C6-kiteinashi） | 尼崎市 https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/010/104/yoboukiteisakusei.pdf 、熊本市 https://www.city.kumamoto.jp/hpkiji/pub/detail.aspx?c_id=5&id=17050 |
+
+## 危険物・施設区分・手続・取扱者（L系）の問題150問の照合（2026-12-16）
+L1・L2・L3 の問題の正解を、この FACTS の出典と1問ずつ照らし合わせた。食い違いなし（データ変更なし）。まだ出典を記録していなかったものを、ここで確かめた。
+
+| 事実（問題） | 出典 |
+|---|---|
+| 危険物施設の区分：製造所、貯蔵所7種（屋内・屋外タンク・屋内タンク・地下タンク・簡易タンク・移動タンク・屋外）、取扱所4種（給油・販売・移送・一般）（L2-001〜006・L2-S01〜S04・C2-kakuretank） | 消防庁 e-カレッジ「危険物施設の区分」 https://www.fdma.go.jp/relocation/e-college/pdf/08-2-1.pdf |
+| 設置・変更の許可権者：消防本部等所在市町村は市町村長、それ以外は都道府県知事、移送取扱所は区域により市町村長・都道府県知事・総務大臣（L2-007〜009・L2-S08・C2-mukyoka） | 消防法第11条第1項。青森県 審査基準 https://www.pref.aomori.lg.jp/kensei/jyourei/shinsakijyun/gyote_shinsakijyun_1183.html 、奈良県 https://www.pref.nara.lg.jp/documents/1921/20260707170202.pdf |
+| 指定数量未満の危険物の貯蔵・取扱いは市町村の火災予防条例（L1-020・L1-S14） | 奈良県 同上、堺市 危険物規制の概要 https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shokai/reiki/31516920240318101556756.files/kikennbutukiseinogaiyou.pdf |
+| 仮貯蔵・仮取扱いは所轄消防長又は消防署長の承認を受けて10日以内。指定数量以上は貯蔵所（移動タンク貯蔵所を含む）以外で貯蔵しない（L1-022・L1-023・L1-S15〜S17・ID-ogre） | 消防法第10条第1項。堺市 同上、宜野湾市 https://www.city.ginowan.lg.jp/material/files/group/39/2sinnsaunnyousisinn.pdf |
+| 免状は都道府県知事が交付し、全国で有効（L3-006・L3-007・L3-S08） | 京都市消防局 危険物Q&A https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000215/215688/q-gaiyou-b-11.pdf |
+| 危険物保安統括管理者・危険物施設保安員になるための資格は特に定められていない（L3-023・L3-S18） | 京都市消防局 同上 |
+| 丙種：ガソリン・灯油・軽油・第3石油類（重油・潤滑油・引火点130℃以上）・第4石油類・動植物油類。立会い不可、保安監督者不可、定期点検は可（L3-002・L3-004・L3-024・L3-S02・S03） | 東京消防庁 https://www.tfd.metro.tokyo.lg.jp/content/000019603.pdf |
+| 保安講習を受講しない受講義務者は免状の返納を命ぜられることがある（消防法第13条の2第5項）。受講義務がない免状所持者も希望すれば受講できる（L3-017・L3-018・L3-S11・S12） | 神奈川県 https://www.pref.kanagawa.jp/docs/kd8/cnt/f7033/ |
+| 第1類〜第6類の性質（酸化性固体・可燃性固体・自然発火性物質及び禁水性物質・引火性液体・自己反応性物質・酸化性液体）（L1-001〜006・L1-S01〜S04） | 消防法 別表第一（上の 備考 の行と同じ消防庁の掲載ページ）、神奈川県 講習会資料 https://www.pref.kanagawa.jp/documents/116189/250124_kousyukaishiryo_2.pdf |
