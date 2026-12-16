@@ -419,4 +419,10 @@
 | 移動タンク貯蔵所 | 完成検査済証・点検記録等の備付け、底弁の閉め忘れに注意、定期点検で底弁・消火器を点検 | 消防庁 https://www.fdma.go.jp/laws/tutatsu/assets/170120ki15.pdf ・消防庁 別記6 https://www.fdma.go.jp/laws/tutatsu/items/910529_bekki6.pdf | 合う（D2-4） |
 | 製造所の地階 | 危険物施設の建築物には地階を設けない（岡山市 審査基準の記載） | 岡山市 https://www.city.okayama.jp/shisei/cmsfiles/contents/0000077/77409/03seizousyo.pdf | 合う（D1-2） |
 
-まだ出典を記録していないもの（次の作業で確かめる）：保安監督者の解任命令、くず・かすの1日1回以上の処置、特殊引火物の遮光性の被覆、運搬容器の積み重ね3m以下、自衛消防組織。
+法令の授業文の出典確認その3（2026-12-16）。授業文・問題の変更なし。
+- 保安監督者の解任命令（D3-1、D3-004・D3-S04・MK6-08）：消防法第13条の24第1項。市町村長等は、保安統括管理者・保安監督者が法令に違反したときなどに、所有者等へ解任を命ずることができる。出典：青森県「不利益処分に関する処分基準(消防法)」 https://www.pref.aomori.lg.jp/kensei/jyourei/syobunkijyun/gyote_syobunkijyun_31.html
+- くず・かすは1日1回以上（D3-3、D3-013・D3-S09・ID-chirakashi・MK1-12・MK6-12）：危険物の規制に関する政令第24条第5号「危険物のくず、かす等は、一日に一回以上…安全な場所で廃棄その他適当な処置」。出典：e-Gov法令検索 https://laws.e-gov.go.jp/law/334CO0000000306 、消防庁 検討会資料「危険物の規制に関する関係法令（抜粋）」 https://www.fdma.go.jp/singi_kento/kento/items/post-42/01/sankou1-1.pdf
+- 特殊引火物の遮光性の被覆（D2-3、D2-016・D2-S12）：危規則第45条。第1類、自然発火性物質、第4類の特殊引火物、第5類、第6類は日光の直射を避けるため遮光性の被覆で覆う。出典：宇都宮市「運搬」 https://www.city.utsunomiya.lg.jp/_res/projects/default_project/_page_/001/034/164/4unpan.pdf
+- 運搬容器の積み重ね3m以下（D2-1、D2-005・D2-S04・C5-tsumesugi）：危規則第46条の2。3mは車両の荷台の高さを含まない。出典：同上 宇都宮市「運搬」
+- 自衛消防組織（D3-2、D3-020・D3-S22・MK6-09）：消防法第14条の4（同一事業所で政令で定める製造所等を持ち、政令で定める数量以上を扱う者が置く）。政令第38条の2で一定規模以上の危険物施設を有する事業所に設ける。第4類の取扱量が指定数量の3,000倍以上の区分あり。予防規程には「化学消防自動車の設置その他自衛の消防組織に関すること」を定める（危規則第60条の2）。出典：消防庁「予防規程作成上の留意事項」 https://www.fdma.go.jp/singi_kento/kento/items/post-44/01/sankou1-3.pdf 、消防庁 検討会資料（危険物保安技術協会 自衛防災組織等の防災活動の手引き案） https://www.fdma.go.jp/singi_kento/kento/items/kento131_39_shiryo3.pdf 、尼崎市「予防規程に定めなければならない事項」 https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/002/445/yoboukiteijikou.pdf
+これで法令（D系）の授業文は、記録した出典で一通り確かめ終えた。
