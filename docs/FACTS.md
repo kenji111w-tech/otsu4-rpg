@@ -445,3 +445,14 @@
 Q系の問題（Q1-001〜ID-tsumekae の66問）の正解の数字を、上の出典と1問ずつ照らし合わせた（2026-12-16）。食い違いなし。
 - 追加確認：給油空地には上屋の柱・アイランド等、給油取扱所の構造上必要なものに限り設けられる（Q1-4、Q1-S16「洗車機を置けない」の根拠）。出典：新潟市 給油取扱所 https://www.city.niigata.lg.jp/kurashi/bohan/shobo/oshirase/jigyosha/kikenshinsakijyun.files/11kyuutori.pdf
 - Q2-S02 の解説「ガソリンは40倍の8,000Lまで」は、大津市の表（第1石油類非水溶性8,000L・40倍）と合う。
+
+## 法令（D系）の問題157問の照合（2026-12-16）
+D1・D2・D3 の問題の正解を、この FACTS の出典と1問ずつ照らし合わせた。食い違いなし（データ変更なし）。まだ出典を記録していなかったものを、ここで確かめた。
+
+| 事実（問題） | 出典 |
+|---|---|
+| 製造所等の共通基準：許可・届出に係る品名以外や数量・倍数を超える危険物を貯蔵・取扱いしない（第1号）、みだりに火気を使用しない（第2号）、係員以外をみだりに出入させない（第3号）、貯留設備・油分離装置の危険物は随時くみ上げる（第4号の2）、可燃性蒸気が滞留するおそれのある場所で火花を発する機械器具・工具・履物等を使用しない（第13号）（D3-011〜015、D3-S10〜S12・S19） | 危険物の規制に関する政令第24条。消防庁 検討会資料「危険物の規制に関する関係法令（抜粋）」 https://www.fdma.go.jp/singi_kento/kento/items/post-42/01/sankou1-1.pdf |
+| 運搬容器は収納口を上方に向けて積載する（D2-004・D2-S03） | 京都市消防局 危険物Q&A 運搬 https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000215/215688/a-unpan-a-1.pdf 、うるま市 https://www.city.uruma.lg.jp/documents/10250/kikennbutuannzenn.pdf |
+| 運搬容器の表示：品名・危険等級・化学名・水溶性（第4類の水溶性のもの）・数量・注意事項（第4類は火気厳禁）（D2-007〜009・D2-S07・S08） | 京都市消防局 危険物Q&A https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000215/215688/f-unpan-b-5.pdf 、尼崎市 https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/033/089/haisyutuzigyousya.pdf 、名古屋市 https://www.city.nagoya.jp/shobo/cmsfiles/contents/0000132/132459/abc.pdf |
+| 予防規程は市町村長等の認可を受ける。変更するときも同様（D3-006・D3-S05・S21） | 消防法第14条の2第1項。青森県 審査基準 https://www.pref.aomori.lg.jp/kensei/jyourei/shinsakijyun/gyote_shinsakijyun_1187.html |
+| 予防規程が必要な製造所等：製造所10以上、屋内貯蔵所150以上、屋外タンク貯蔵所200以上、屋外貯蔵所100以上、一般取扱所10以上、給油取扱所・移送取扱所はすべて（D3-007〜009・D3-S06・S07・S18・C6-kiteinashi） | 尼崎市 https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/010/104/yoboukiteisakusei.pdf 、熊本市 https://www.city.kumamoto.jp/hpkiji/pub/detail.aspx?c_id=5&id=17050 |
