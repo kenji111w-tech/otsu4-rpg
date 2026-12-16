@@ -41068,7 +41068,7 @@
    "choices": [
     "アマニ油は乾性油で、ヨウ素価が130以上である",
     "オリーブ油は乾性油で、ヨウ素価が130以上である",
-    "ヤシ油は乾性油で、自然発火しやすい",
+    "ゴマ油は乾性油で、ヨウ素価が130以上である",
     "乾性油はヨウ素価が100以下で、自然発火しにくい",
     "ナタネ油は不乾性油で、ヨウ素価が100以下である"
    ],
@@ -41080,14 +41080,14 @@
    "choice_explanations": [
     "正しい。",
     "オリーブ油は不乾性油。",
-    "ヤシ油は不乾性油。",
+    "ゴマ油は半乾性油。",
     "乾性油はヨウ素価130以上で、自然発火しやすい。",
     "ナタネ油は半乾性油。"
    ],
    "source_title": "不飽和脂肪酸の酸化発熱に伴う出火危険性の解明（第1報）（東京消防庁 消防技術安全所報47号）",
    "source_url": "https://www.tfd.metro.tokyo.lg.jp/hp-gijyutuka/shyohou2/47/47-15.pdf",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -46098,10 +46098,10 @@
    "question": "第1類の危険物の一般的な性状として、誤っているものはどれか。",
    "choices": [
     "多くは可燃性で、それ自体が空気中でよく燃える",
-    "多くは無色の結晶か白色の粉末である",
+    "塩素酸カリウムなどは、可燃物が混ざると加熱・摩擦・衝撃で爆発することがある",
     "加熱・衝撃・摩擦などで分解しやすい",
     "分解すると酸素を出し、可燃物の燃焼を激しくする",
-    "比重は1より大きいものが多い"
+    "アルカリ金属の過酸化物は、水に接触すると激しく発熱し、酸素を出す"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -46118,7 +46118,7 @@
    "source_title": "消防法 別表第一（総務省消防庁 掲載）",
    "source_url": "https://www.fdma.go.jp/relocation/kasai_yobo/about_shiken_unpan/houbeppyou.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -46538,7 +46538,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "吸湿・水との反応を避ける。",
+   "explanation": "水に接触すると激しく発熱し、酸素を出すので、水分を避けて密栓する。",
    "choice_explanations": [
     "正しい。",
     "誤り。",
@@ -46547,7 +46547,7 @@
    "source_title": "同「過酸化ナトリウム」（広島県掲載）",
    "source_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/72725.pdf",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -46801,7 +46801,7 @@
    "town": "R1",
    "stage": 3,
    "difficulty": 1,
-   "question": "大王「わが家来の過酸化カリウムが燃えている！ 水をかけて冷やせ！」",
+   "question": "大王「わが家来の過酸化ナトリウムが燃えている！ 水をかけて冷やせ！」",
    "choices": [
     "アルカリ金属の過酸化物には水をかけず、乾燥砂などで消す",
     "第1類なので、ほかと同じく大量の水で冷やすのが正しい",
@@ -46811,7 +46811,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "水と反応して酸素を出す。",
+   "explanation": "過酸化ナトリウムは水に接触すると激しく発熱し、酸素を出す。注水は厳禁で、乾燥砂などで消す。",
    "choice_explanations": [
     "正しい。",
     "この物品は例外。",
@@ -46820,7 +46820,7 @@
    "source_title": "消火設備（西尾市：危険物の規制に関する政令 別表第五の適応表）",
    "source_url": "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/009/468/24.pdf",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -47498,20 +47498,20 @@
    ],
    "answer": 0,
    "shuffle": "all",
-   "hint": "マッチ箱の横。",
+   "hint": "赤茶色〜暗赤色の粉末。",
    "weakness_tag": null,
-   "explanation": "赤りんは赤茶色〜暗赤色の粉末。毒性はほとんどない。摩擦・熱・火花・火炎で発火するおそれがあり、発火点は約200℃（202℃）。水には溶けない。塩素酸カリウムとまざると低温でも発火する。",
+   "explanation": "赤りんは赤茶色〜暗赤色の粉末。毒性はほとんどない。摩擦・熱・火花・火炎で発火するおそれがあり、発火点は約200℃（202℃）。塩素酸カリウムとまざると低温でも発火する。",
    "choice_explanations": [
     "正しい。",
     "黄りん（第3類）の性質。",
     "硫黄の性質。",
     "マグネシウム粉などの性質。",
-    "水には溶けない。"
+    "誤り。"
    ],
    "source_title": "職場のあんぜんサイト モデルSDS「赤りん」（厚生労働省）",
    "source_url": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/7723-14-0.html",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -52715,14 +52715,14 @@
    "choice_explanations": [
     "正しい。",
     "誤り。",
-    "発火はしない（発熱する）。",
-    "耐酸性。",
-    "耐酸性。"
+    "誤り。",
+    "誤り。",
+    "誤り。"
    ],
    "source_title": "毒物及び劇物の事故時における応急措置に関する基準「硝酸」（広島県掲載）",
    "source_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/72891.pdf",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
