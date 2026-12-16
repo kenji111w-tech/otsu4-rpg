@@ -385,3 +385,12 @@
 | ガソリン | 電気の不良導体で、流動の際に静電気が発生・蓄積しやすい。蒸気は空気の約3〜4倍重い | 総務省消防庁 https://www.fdma.go.jp/publication/movie_other/item/movie_other002_13_gasoline_atten.pdf ・東京消防庁 https://www.tfd.metro.tokyo.lg.jp/lfe/office_adv/event_oil.html | 合う（H3-2 そのまま） |
 | アセトン | 無色透明、特有の刺激臭、水に極めて溶けやすい、極めて高い揮発性 | 三井化学 GPS安全性要約書 https://jp.mitsuichemicals.com:443/en/ps/pdf/67-64-1j.pdf ・環境省（水溶性1.00×10^6 mg/L） https://www.env.go.jp/chemi/report/h19-03/pdf/chpt2/2-2-2-03.pdf | 合う（H3-4 そのまま） |
 | 二硫化炭素 | 発火点90℃、高温の表面や空気に触れて自然発火することがある | 上の行（モデルSDS・NITE） | 「お湯くらいの温度の物が触れただけで燃えるおそれ」はそのまま |
+
+## 燃焼・消火・物理の授業文の確認（2026-12-16）
+| 項目 | 確かめたこと | 出典 | 結果 |
+|---|---|---|---|
+| 消火の方法 | 除去消火、希釈消火（CO2で酸素濃度を下げる）、負触媒消火（ハロゲン化物）。強化液は霧状放射以外は感電の危険、泡は感電に注意 | 京都市消防局 https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000151/151279/syokisyouka.pdf | 合う（P2-1・P2-2） |
+| 二酸化炭素 | 酸素濃度を下げて消火、高濃度の二酸化炭素は麻酔性があり生命の危険 | 消防白書 https://www.fdma.go.jp/publication/hakusho/r3/chapter1/section1/para3/63772.html ・厚労省 https://www.mhlw.go.jp/content/000770501.pdf | 合う（閉めきった所では注意） |
+| 静電気 | ボンディング（導線で電気的に接続） | 消防庁 消防の動き https://www.fdma.go.jp/publication/ugoki/items/2804_19.pdf | 合う。「乾いた時期ほど事故が多い」は確かめられない → 「乾いていると静電気がにげにくい、湿度を上げるのも対策」（上の埼玉県の行）に直した（P2-4） |
+| 電気防食 | 流電陽極方式：マグネシウム・亜鉛など低電位の金属をつなぎ、犠牲陽極として身代わりに消耗 | 江別市 https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/74140.pdf ・岡山市 https://www.city.okayama.jp/kurashi/cmsfiles/contents/0000077/77428/15denkitekihusyokunoarubasyo.pdf | 合う（P4-3） |
+| 熱の伝わり方 | 伝導・対流・放射があることに触れる。金属は熱せられた部分から順に温まり、水や空気は熱せられた部分が移動して全体が温まる | 文科省 中学校学習指導要領解説 理科 https://www.mext.go.jp/kaigisiryo/content/000235671.pdf ・小学校学習指導要領（第4学年） | 合う（P3-4、絵「熱の伝わり方」を追加） |

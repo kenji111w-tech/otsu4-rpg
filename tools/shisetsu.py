@@ -907,6 +907,32 @@ add('sakusan', 'きほん', '酢酸', '約17℃より寒いと固まる、腐食
     '酢酸：融点16.7℃、引火点39℃、沸点118℃、強い腐食性。第2石油類の水溶性液体で指定数量2,000L。',
     body, '職場のあんぜんサイト モデルSDS（酢酸）・横浜市消防局／さいたま市（主な危険物の指定数量）')
 
+
+# ---- 熱の伝わり方 ----
+body = label(120, 13, '熱の伝わり方は3つ', 10.5, '#1d3d6b')
+for x, t in ((6, '伝導'), (84, '対流'), (162, '放射')):
+    body += f'<rect x="{x}" y="22" width="72" height="88" rx="5" fill="#fff" stroke="#999"/>' + label(x + 36, 38, t, 10, '#b0301a')
+# 伝導：熱い所から棒を伝わる
+body += ('<rect x="14" y="64" width="56" height="8" rx="3" fill="#b0b6bc"/><rect x="14" y="64" width="14" height="8" rx="3" fill="#d9402a"/>'
+         + '<path d="M20 86 q-4 -6 0 -12 q4 6 0 12 z" fill="#e8582a"/>'
+         + '<path d="M32 58 h24" stroke="#b0301a" stroke-width="1.5"/><path d="M60 58 l-5 -3 v6 z" fill="#b0301a"/>'
+         + label(42, 102, '物の中を伝わる', 7.5, '#333', 'middle', False))
+# 対流：液体がまわる
+body += ('<path d="M96 52 h48 v38 h-48 z" fill="#bcd6ee" stroke="#555"/>'
+         + '<path d="M106 84 v-22 M134 62 v22" stroke="#b0301a" stroke-width="1.5"/><path d="M106 60 l-3 5 h6 z" fill="#b0301a"/><path d="M134 86 l-3 -5 h6 z" fill="#1d3d6b"/>'
+         + '<path d="M120 98 q-4 -6 0 -10 q4 4 0 10 z" fill="#e8582a"/>'
+         + label(120, 106, '液体・気体が動く', 7.5, '#333', 'middle', False))
+# 放射：たき火から直接
+body += ('<path d="M178 86 q-8 -12 0 -26 q8 14 0 26 z" fill="#e8582a"/>'
+         + ''.join(f'<path d="M{186+i*0} {66+i*8} l{20} {-4+i*4}" stroke="#e0a020" stroke-width="2"/>' for i in range(3))
+         + label(198, 102, '直接とどく', 7.5, '#333', 'middle', False))
+body += (label(120, 128, 'スプーン・お湯のうず・たき火のぬくもり', 9, '#222', 'middle', False)
+         + label(120, 144, '細かい粉は表面積が大きく、燃えやすい', 8, '#555', 'middle', False))
+add('netsu3', '燃焼と消火', '熱の伝わり方', '伝導・対流・放射の3つ',
+    '熱いなべに入れたスプーンの柄が熱くなるのが伝導、おふろのお湯が上下に回るのが対流、たき火に手をかざすと温かいのが放射です。',
+    '熱の伝わり方には伝導・対流・放射がある。金属は熱せられた部分から順に温まり（伝導）、水や空気は熱せられた部分が移動して全体が温まる（対流）。',
+    body, '文部科学省 中学校・小学校 学習指導要領解説 理科')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
