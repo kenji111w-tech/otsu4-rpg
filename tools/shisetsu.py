@@ -1076,6 +1076,30 @@ add('sanka', '燃焼と消火', '酸化と還元・さび止め', '酸化と還�
     '酸化と還元は同時に起こる。酸化剤は相手を酸化し自分は還元される。地中の鉄管などには、マグネシウム・亜鉛など鉄より低電位の金属をつなぎ、犠牲陽極として身代わりに消耗させる（流電陽極方式）。',
     body, '文部科学省 中学校・高等学校学習指導要領解説 理科（酸化と還元・酸化剤と還元剤）、江別市・岡山市 審査基準（流電陽極方式）')
 
+# ---- 酸と塩基（アルカリ）・pH・中和 ----
+body = label(120, 13, '酸性・中性・アルカリ性', 10.5, '#1d3d6b')
+# pHのものさし
+cols = ['#d9402a', '#e8702a', '#e0a020', '#c8c020', '#8cbf3a', '#3aa060', '#3a8a8a', '#3a6ab0', '#5a4ab0']
+for i, c in enumerate(cols):
+    body += f'<rect x="{12 + i*24}" y="22" width="24" height="14" fill="{c}"/>'
+body += (label(12, 46, '0', 8, '#222', 'middle', False) + label(120, 46, '7', 8, '#222', 'middle', False) + label(228, 46, '14', 8, '#222', 'middle', False)
+         + label(50, 58, '← 酸性が強い', 8, '#b0301a') + label(120, 58, '中性', 8, '#3aa060') + label(190, 58, 'アルカリ性が強い →', 8, '#3a6ab0'))
+# リトマス紙
+def strip(x, c1, c2, t1, t2):
+    return (f'<rect x="{x}" y="68" width="14" height="30" fill="{c1}" stroke="#555"/>'
+            + f'<path d="M{x+18} 83 h10" stroke="#333" stroke-width="1.2"/><path d="M{x+30} 83 l-4 -3 v6 z" fill="#333"/>'
+            + f'<rect x="{x+34}" y="68" width="14" height="30" fill="{c2}" stroke="#555"/>'
+            + label(x + 24, 108, t1, 7.5, '#333', 'middle', False) + label(x + 24, 118, t2, 7.5, '#333', 'middle', False))
+body += strip(28, '#5a8ad0', '#d9605a', '酸性で', '青→赤')
+body += strip(164, '#d9605a', '#5a8ad0', 'アルカリ性で', '赤→青')
+body += label(120, 86, 'リトマス紙', 8.5, '#222')
+body += ('<rect x="6" y="124" width="228" height="26" rx="4" fill="#fff" stroke="#999"/>'
+         + label(120, 141, '酸＋アルカリ → 塩＋水（中和）', 10, '#1d3d6b'))
+add('ph', '燃焼と消火', '酸性・アルカリ性と中和', 'pH7が中性、酸とアルカリで塩と水',
+    '酸性の液は青いリトマス紙を赤に、アルカリ性の液は赤いリトマス紙を青に変えます。色で見分ける試験紙です。',
+    'pHは0〜14で、7が中性。7より小さいほど酸性が強く、大きいほどアルカリ性が強い。青色リトマス紙は酸性で赤、赤色リトマス紙はアルカリ性で青。酸とアルカリが反応すると塩と水ができる（中和）。',
+    body, '千葉県教育委員会 中学3年理科「酸・アルカリ」解答（リトマス紙・pH）、文部科学省 中学校学習指導要領解説 理科（中和で水と塩、pH7が中性）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
