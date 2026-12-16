@@ -426,3 +426,18 @@
 - 運搬容器の積み重ね3m以下（D2-1、D2-005・D2-S04・C5-tsumesugi）：危規則第46条の2。3mは車両の荷台の高さを含まない。出典：同上 宇都宮市「運搬」
 - 自衛消防組織（D3-2、D3-020・D3-S22・MK6-09）：消防法第14条の4（同一事業所で政令で定める製造所等を持ち、政令で定める数量以上を扱う者が置く）。政令第38条の2で一定規模以上の危険物施設を有する事業所に設ける。第4類の取扱量が指定数量の3,000倍以上の区分あり。予防規程には「化学消防自動車の設置その他自衛の消防組織に関すること」を定める（危規則第60条の2）。出典：消防庁「予防規程作成上の留意事項」 https://www.fdma.go.jp/singi_kento/kento/items/post-44/01/sankou1-3.pdf 、消防庁 検討会資料（危険物保安技術協会 自衛防災組織等の防災活動の手引き案） https://www.fdma.go.jp/singi_kento/kento/items/kento131_39_shiryo3.pdf 、尼崎市「予防規程に定めなければならない事項」 https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/002/445/yoboukiteijikou.pdf
 これで法令（D系）の授業文は、記録した出典で一通り確かめ終えた。
+
+## 施設（Q系）の授業文の出典確認（2026-12-16）
+授業文・問題の変更なし（どれも出典と合っていた）。
+
+| 事実（ステージ） | 出典 |
+|---|---|
+| 地下貯蔵タンクとタンク室の内側は0.1m以上あけ、周囲に乾燥砂（Q1-1、政令第13条第1項第2号） | 大津市 地下タンク貯蔵所 https://www.city.otsu.lg.jp/material/files/group/269/sbj101.pdf 、堺市 https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shokai/reiki/31516920240318101556756.files/R8chikatanku.pdf |
+| 頂部は地盤面から0.6m以上下。2以上隣接は相互1m以上（容量の総和が指定数量の100倍以下なら0.5m以上）（Q1-1、同第3号・第4号） | 大津市 同上 |
+| 移動貯蔵タンクは厚さ3.2mm以上の鋼板等、容量30,000L以下、内部は4,000L以下ごとに完全な間仕切（Q1-3、政令第15条第1項第2号・第3号） | 大津市 移動タンク https://www.city.otsu.lg.jp/material/files/group/269/sbj103.pdf 、堺市 https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shokai/reiki/31516920240318101556756.files/R8idoutanku.pdf |
+| 屋内貯蔵タンクは平家建の建築物のタンク専用室。容量は指定数量の40倍以下（第4石油類・動植物油類以外の第4類は20,000L超なら20,000L）（Q2-1、政令第12条第1項第1号・第4号） | 大津市 屋内タンク https://www.city.otsu.lg.jp/material/files/group/269/sbj100.pdf |
+| 簡易貯蔵タンクは1基600L以下、1つの簡易タンク貯蔵所に3基以内、同一品質は2以上置かない。オクタン価の異なるガソリンは同一品質ではない（Q2-2、政令第14条第2号・第5号） | 大津市 簡易タンク https://www.city.otsu.lg.jp/material/files/group/269/sbj102.pdf 、西尾市 https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/009/468/13.pdf 、堺市 |
+| 屋外貯蔵所に置けるのは、第2類の硫黄・硫黄のみを含有するもの・引火性固体（引火点0℃以上）、第4類の第1石油類（引火点0℃以上）・アルコール類・第2〜第4石油類・動植物油類（Q2-3、政令第2条第7号） | 宜野湾市 https://www.city.ginowan.lg.jp/material/files/group/39/10okugaityozousyo.pdf 、新潟市 https://www.city.niigata.lg.jp/kurashi/bohan/shobo/oshirase/jigyosha/kikenshinsakijyun.files/12.2025okugaityozousyo.pdf |
+| 販売取扱所：第1種は指定数量の倍数15以下、第2種は15を超え40以下。第1種は建築物の1階。保安距離・保有空地の規制はない。容器入りのままで販売、詰替えは原則禁止（Q2-4、政令第3条第2号・第18条第1項第1号） | 大津市 販売取扱所 https://www.city.otsu.lg.jp/material/files/group/269/sbj106.pdf 、新潟市 https://www.city.niigata.lg.jp/kurashi/bohan/shobo/oshirase/jigyosha/kikenshinsakijyun.files/14.2025hanbaitoriatukaisyo.pdf |
+
+（給油空地・廃油タンク・移動タンクの標識・防油堤110%・給油時の原動機停止・蓄電池の屋外貯蔵所特例は、上の「法令」「収納率・防油堤」などの節で記録済み。）
