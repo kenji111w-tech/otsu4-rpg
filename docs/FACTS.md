@@ -409,4 +409,14 @@
 | 危険物保安監督者 | 甲種又は乙種で製造所等における6か月以上の実務経験。選任・解任は遅滞なく届出 | 岡山市 https://www.city.okayama.jp/shisei/0000010362.html ・浜松市 https://www.city.hamamatsu.shizuoka.jp/hfdyobo/20220222kikenhosennkaininn.html | 合う（L3-4・D3-1） |
 | 危険物保安統括管理者 | 選任・解任は遅滞なく届出（消防法第12条の7第2項） | 堺市 https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shinsei/kiken/kikenhoantokatsu.html | 合う（D3-1） |
 
-まだ出典を記録していないもの（次の作業で確かめる）：用途廃止の届出（遅滞なく）、保安監督者の解任命令、くず・かすの1日1回以上の処置、特殊引火物の遮光性の被覆、移送前の底弁等の点検と備え付け書類、製造所の地階、所要単位（100㎡／50㎡、倍数10）、運搬容器の積み重ね3m以下、危険等級の表示、自衛消防組織。
+
+## 法令（L系・D系）の授業文の突き合わせ その2（2026-12-16）
+| 項目 | 確かめたこと | 出典 | 結果 |
+|---|---|---|---|
+| 用途廃止 | 用途を廃止したときは遅滞なく届出（消防法第12条の6） | うるま市 https://www.city.uruma.lg.jp/documents/2435/bekki19.pdf ・堺市 https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shinsei/kiken/kikenseihaishi.files/haisi.pdf | 合う（D3-1） |
+| 所要単位 | 製造所・取扱所の建築物：外壁耐火構造100㎡、それ以外50㎡ごと。貯蔵所の建築物：150㎡／75㎡。危険物は指定数量の10倍を1所要単位 | 江別市 https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/74127.pdf | 合う（D1-4） |
+| 危険等級 | 危険等級Ⅰ（第4類は特殊引火物、第6類はすべて など）の区分 | 宇都宮市 https://www.city.utsunomiya.lg.jp/_res/projects/default_project/_page_/001/034/164/4unpan.pdf | 合う（D2-2） |
+| 移動タンク貯蔵所 | 完成検査済証・点検記録等の備付け、底弁の閉め忘れに注意、定期点検で底弁・消火器を点検 | 消防庁 https://www.fdma.go.jp/laws/tutatsu/assets/170120ki15.pdf ・消防庁 別記6 https://www.fdma.go.jp/laws/tutatsu/items/910529_bekki6.pdf | 合う（D2-4） |
+| 製造所の地階 | 危険物施設の建築物には地階を設けない（岡山市 審査基準の記載） | 岡山市 https://www.city.okayama.jp/shisei/cmsfiles/contents/0000077/77409/03seizousyo.pdf | 合う（D1-2） |
+
+まだ出典を記録していないもの（次の作業で確かめる）：保安監督者の解任命令、くず・かすの1日1回以上の処置、特殊引火物の遮光性の被覆、運搬容器の積み重ね3m以下、自衛消防組織。
