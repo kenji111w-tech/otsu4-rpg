@@ -441,3 +441,7 @@
 | 販売取扱所：第1種は指定数量の倍数15以下、第2種は15を超え40以下。第1種は建築物の1階。保安距離・保有空地の規制はない。容器入りのままで販売、詰替えは原則禁止（Q2-4、政令第3条第2号・第18条第1項第1号） | 大津市 販売取扱所 https://www.city.otsu.lg.jp/material/files/group/269/sbj106.pdf 、新潟市 https://www.city.niigata.lg.jp/kurashi/bohan/shobo/oshirase/jigyosha/kikenshinsakijyun.files/14.2025hanbaitoriatukaisyo.pdf |
 
 （給油空地・廃油タンク・移動タンクの標識・防油堤110%・給油時の原動機停止・蓄電池の屋外貯蔵所特例は、上の「法令」「収納率・防油堤」などの節で記録済み。）
+
+Q系の問題（Q1-001〜ID-tsumekae の66問）の正解の数字を、上の出典と1問ずつ照らし合わせた（2026-12-16）。食い違いなし。
+- 追加確認：給油空地には上屋の柱・アイランド等、給油取扱所の構造上必要なものに限り設けられる（Q1-4、Q1-S16「洗車機を置けない」の根拠）。出典：新潟市 給油取扱所 https://www.city.niigata.lg.jp/kurashi/bohan/shobo/oshirase/jigyosha/kikenshinsakijyun.files/11kyuutori.pdf
+- Q2-S02 の解説「ガソリンは40倍の8,000Lまで」は、大津市の表（第1石油類非水溶性8,000L・40倍）と合う。
