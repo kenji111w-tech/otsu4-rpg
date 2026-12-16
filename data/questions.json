@@ -45804,7 +45804,7 @@
    ],
    "answer": 0,
    "shuffle": "all",
-   "hint": "マッチや花火の材料。",
+   "hint": "加熱すると酸素を出す。",
    "weakness_tag": null,
    "explanation": "塩素酸カリウムは無色無臭の結晶。加熱で分解して酸素を出す。有機物・硫黄・金属粉などの可燃物が混ざると、加熱・摩擦・衝撃で爆発する。強酸と作用して二酸化塩素を出す。",
    "choice_explanations": [
@@ -45817,7 +45817,7 @@
    "source_title": "毒物及び劇物の事故時における応急措置に関する基準「塩素酸カリウム」（厚生労働省の基準・広島県掲載）",
    "source_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/72660.pdf",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
@@ -52488,9 +52488,9 @@
    "choices": [
     "木くずや布などの可燃物の上でこぼさないよう、可燃物と同じ棚に置く",
     "可燃物や有機物と接触させない",
-    "容器は耐酸性のものを使う",
+    "容器は密閉して、熱から離して保管する",
     "直射日光を避け、火気や熱から離す",
-    "取り扱うときは、保護眼鏡やゴム手袋で皮膚や目を守り、蒸気を吸わないよう換気をする"
+    "取り扱うときは、保護眼鏡や保護手袋で皮膚や目を守り、蒸気を吸わないよう換気をする"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -52507,7 +52507,7 @@
    "source_title": "毒物及び劇物の事故時における応急措置に関する基準「硝酸」（広島県掲載）",
    "source_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/72891.pdf",
    "legal_reference": "",
-   "checked_date": "2026-12-14",
+   "checked_date": "2026-12-16",
    "effective_from": null,
    "drafted_by": "Claude",
    "checked_by": null,
