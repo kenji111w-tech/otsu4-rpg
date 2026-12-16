@@ -401,3 +401,12 @@
 | 塩素酸塩類 | 上の塩素酸カリウムの行（毒劇物応急措置基準） | 広島県 https://www.pref.hiroshima.lg.jp/uploaded/attachment/72660.pdf | 「花火やマッチの材料」は確かめられない → 外した（R1-2・R1-005のヒント） |
 | 硝酸塩類 | 黒色火薬は硝酸塩を主とする火薬（上の行） | 火薬類取締法 第2条 | 「硫黄と木炭と混ぜると黒色火薬」→「硝酸塩は黒色火薬のもとになる」（R1-4） |
 | 硝酸 | 漏えいした液は土砂等に吸着、有機物等で発火したら水・泡・炭酸ガス、熱から離し密閉保管 | 広島県 https://www.pref.hiroshima.lg.jp/uploaded/attachment/72891.pdf ・モデルSDS https://anzeninfo.mhlw.go.jp/anzen/gmsds/7697-37-2.html | 「おがくずで吸い取るのは厳禁」→「土砂などに吸わせる、おがくずのような有機物で吸い取らない」（有機物で自然発火、上の行）。「耐酸性の容器」「ゴム手袋」は確かめられない → 「密閉して熱から離す」「保護手袋」に（R6-1・R6-3・R6-003） |
+
+## 法令（L系・D系）の授業文の突き合わせ その1（2026-12-16）
+| 項目 | 確かめたこと | 出典 | 結果 |
+|---|---|---|---|
+| 定期点検 | 1年に1回以上、記録は3年間保存、実施者は危険物取扱者・危険物施設保安員・危険物取扱者の立会いを受けた者、位置・構造・設備が技術上の基準に適合しているか | 仙台市 https://www.city.sendai.jp/kikenbutsu/jigyosha/taisaku/bosai/kikenbutsu/teikitenken.html ・川崎市 https://www.city.kawasaki.jp/840/cmsfiles/contents/0000175/175814/05_1syou.pdf | 合う（L3-4） |
+| 危険物保安監督者 | 甲種又は乙種で製造所等における6か月以上の実務経験。選任・解任は遅滞なく届出 | 岡山市 https://www.city.okayama.jp/shisei/0000010362.html ・浜松市 https://www.city.hamamatsu.shizuoka.jp/hfdyobo/20220222kikenhosennkaininn.html | 合う（L3-4・D3-1） |
+| 危険物保安統括管理者 | 選任・解任は遅滞なく届出（消防法第12条の7第2項） | 堺市 https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shinsei/kiken/kikenhoantokatsu.html | 合う（D3-1） |
+
+まだ出典を記録していないもの（次の作業で確かめる）：用途廃止の届出（遅滞なく）、保安監督者の解任命令、くず・かすの1日1回以上の処置、特殊引火物の遮光性の被覆、移送前の底弁等の点検と備え付け書類、製造所の地階、所要単位（100㎡／50㎡、倍数10）、運搬容器の積み重ね3m以下、危険等級の表示、自衛消防組織。
