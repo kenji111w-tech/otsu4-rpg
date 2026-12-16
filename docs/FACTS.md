@@ -500,3 +500,6 @@ P系（燃焼・消火・静電気・状態変化・化学）175問、H系・R�
 ## 比熱の絵（2026-12-16、1.0.85）
 | 比熱 J/(g·K)：水4.217、アルミニウム0.9021、鉄0.4471、銅0.3848。水の比熱は大きく、温まりにくく冷めにくい | 岩手県立総合教育センター「様々な物質の比熱測定」 https://www1.iwate-ed.jp/07tantou/kagaku/h26_kagakutoningen/kagakutoningen_support/02_hikari_netsu/06_hinetsu.pdf |
 | 比熱・熱容量・熱量の保存 | 上の文科省 高等学校学習指導要領解説の行 |
+
+## 物質の分け方の絵（2026-12-16、1.0.86）
+| 純粋な物質＝1種類の物質、混合物＝2種類以上の物質（食塩水・空気）。単体＝1種類の原子だけ（酸素・鉄）、化合物＝2種類以上の原子が組み合わさった物質（酸化銅・二酸化炭素、水H2O）。化学変化＝ある物質が別の種類の物質になる変化 | 大阪府教育委員会 中学2年理科「物質の成り立ち」解答 https://www.pref.osaka.lg.jp/documents/25642/rika_2nen_12_2hoju_kai.docx ・ https://www.pref.osaka.lg.jp/documents/25642/rika_2nen_12_1kaku2_kai.docx |

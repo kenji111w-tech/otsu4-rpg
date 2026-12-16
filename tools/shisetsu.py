@@ -1038,6 +1038,25 @@ add('hinetsu', '燃焼と消火', '比熱と熱量', '水は温まりにくく�
     '比熱は物質1gの温度を1K上げるのに必要な熱量。水は約4.2J/(g·K)で、金属よりずっと大きい（温まりにくく冷めにくい）。必要な熱量＝比熱×質量×温度変化、熱容量＝比熱×質量。',
     body, '岩手県立総合教育センター「様々な物質の比熱測定」（水4.217、アルミニウム0.9021、鉄0.4471、銅0.3848）、文部科学省 高等学校学習指導要領解説 理科（比熱・熱容量）')
 
+# ---- 物質の分け方 ----
+body = label(120, 13, '物質の分け方', 10.5, '#1d3d6b')
+def box(x, y, w, h, t, sub, fill='#fff', col='#1d3d6b'):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="{fill}" stroke="#4a7ab8"/>'
+            + label(x + w / 2, y + 14, t, 9.5, col) + label(x + w / 2, y + 28, sub, 7.5, '#333', 'middle', False))
+body += (f'<rect x="80" y="22" width="80" height="24" rx="5" fill="#fff" stroke="#4a7ab8"/>' + label(120, 38, '物質', 9.5, '#1d3d6b'))
+body += '<path d="M120 46 V58 M64 58 H176 M64 58 V64 M176 58 V64" stroke="#4a7ab8" stroke-width="1.2" fill="none"/>'
+body += box(14, 64, 100, 34, '純粋な物質', '1種類の物質', '#eef5fb')
+body += box(126, 64, 100, 34, '混合物', '空気・食塩水', '#fff4e5', '#b06a00')
+body += '<path d="M64 98 V104 M30 104 H98 M30 104 V108 M98 104 V108" stroke="#4a7ab8" stroke-width="1.2" fill="none"/>'
+body += box(4, 108, 56, 34, '単体', '酸素・鉄', '#eef5fb')
+body += box(68, 108, 62, 34, '化合物', '水・二酸化炭素', '#eef5fb')
+body += (label(184, 114, '別の物質になる', 8, '#b0301a') + label(184, 125, '＝化学変化', 8, '#b0301a')
+         + label(184, 137, '状態が変わるだけ', 7.5, '#333', 'middle', False) + label(184, 147, '＝物理変化', 7.5, '#333', 'middle', False))
+add('bunrui', '燃焼と消火', '物質の分け方', '純粋な物質（単体・化合物）と混合物',
+    '水と塩をまぜた食塩水は混合物、水そのものは2種類の原子が結びついた化合物です。',
+    '純粋な物質＝1種類の物質、混合物＝2種類以上の物質（空気・食塩水）。単体＝1種類の原子（酸素・鉄）、化合物＝2種類以上の原子が組み合わさった物質（水・二酸化炭素）。別の物質になる変化が化学変化、状態が変わるだけなら物理変化。',
+    body, '大阪府教育委員会 中学2年理科「物質の成り立ち」解答プリント、文部科学省 中学校学習指導要領解説 理科（状態変化・化学変化）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'shisetsu.json'
 out.write_text(json.dumps(FAC, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(FAC), 'facilities ->', out)
