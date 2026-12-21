@@ -31,7 +31,7 @@ class Game {
     this.buildKidEnemy();
     try { this._syl = (await (await fetch('data/syllabus.json')).json()).items; } catch (e) { this._syl = []; }
     try { this.chars = await (await fetch('data/characters.json')).json(); } catch (e) { this.chars = { members: {}, subjectMember: {}, boss: {} }; }
-    try { this.pics = await (await fetch('data/shisetsu.json')).json(); } catch (e) { this.pics = []; } // 絵で見る（施設の絵とたとえ）
+    try { this.pics = await (await fetch('data/shisetsu.json')).json(); } catch (e) { this.pics = []; } // 絵で見る（施設の絵と要点）
     try { const ak = await (await fetch('data/aikotoba.json')).json(); this.aiko = ak.tips; this.freq = new Set(ak.freq); } catch (e) { this.aiko = []; this.freq = new Set(); }
     await loadAssets();
     let use3d = true; try { const c = document.createElement('canvas'); use3d = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { use3d = false; }
@@ -837,7 +837,7 @@ class Game {
       while (true) {
         const v = await choose('メニュー', [
           { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まとめ表', value: 'tbl', note: '類・品名・数字を表で覚える' }, { label: '絵で覚える', value: 'pic', note: `施設・きまり・燃焼などを絵とたとえで（${(this.pics || []).length}枚）` }, { label: 'あそびば', value: 'mg', note: 'ミニゲームで数字や組み合わせを覚える' }, { label: 'せってい', value: 'set' }, { label: '📖 攻略サイト', value: 'guide', note: '別の画面で開く（ゲームはこのまま）' }]);
+          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まとめ表', value: 'tbl', note: '類・品名・数字を表で覚える' }, { label: '絵で覚える', value: 'pic', note: `施設・きまり・燃焼などを絵と要点で（${(this.pics || []).length}枚）` }, { label: 'あそびば', value: 'mg', note: 'ミニゲームで数字や組み合わせを覚える' }, { label: 'せってい', value: 'set' }, { label: '📖 攻略サイト', value: 'guide', note: '別の画面で開く（ゲームはこのまま）' }]);
         if (!v) break;
         if (v === 'guide') { const w = window.open('guide/index.html', '_blank'); if (!w) await say(['攻略サイトを開けませんでした。タイトル画面の「📖 攻略サイト」からも開けます。']); continue; }
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
@@ -854,7 +854,7 @@ class Game {
       }
     } finally { this.field.busy = false; }
   }
-  // 絵で覚える：グループを選んで、絵とたとえを1枚ずつ見る（授業の「絵で見る」と同じ絵）
+  // 絵で覚える：グループを選んで、絵と要点を1枚ずつ見る（授業の「絵で見る」と同じ絵）
   async picMenu() {
     const P = this.pics || []; if (!P.length) { await say(['絵を読みこめませんでした。']); return; }
     const G = f => ['製造所', '貯蔵所', '取扱所'].includes(f.group) ? '製造所等（12種類）' : f.group; // 施設はひとまとめ

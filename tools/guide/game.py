@@ -69,12 +69,12 @@ def _qty_fig():
     o.append('</svg>')
     return ''.join(o)
 
-# 施設の絵とたとえ（data/shisetsu.json。ゲームの「絵で見る」と同じ絵）
+# 施設の絵と要点（data/shisetsu.json。ゲームの「絵で見る」と同じ絵）
 import json as _json, pathlib as _pl
 _SH = {f['id']: f for f in _json.loads((_pl.Path(__file__).resolve().parents[2] / 'data' / 'shisetsu.json').read_text())}
 _W = _json.loads((_pl.Path(__file__).resolve().parents[2] / 'data' / 'world.json').read_text())
 def _pic(k):
-    f = _SH[k]; return (f"絵：{f['name']}（{f['short']}）", f['svg'], f"イメージ：{f['analogy']}　覚えるポイント：{f['point']}")
+    f = _SH[k]; return (f"絵：{f['name']}（{f['short']}）", f['svg'], f"ひとことで：{f['analogy']}　覚えるポイント：{f['point']}")
 FIGURES = {
     'L1-2': [('図：第4類は引火点で分ける', _flash_fig(), 'アルコール類は引火点ではなく「炭素の数が1〜3個」で決まります。')],
     'L1-3': [('図：第4類の指定数量', _qty_fig(), '棒の長さは目安です（10倍ごとに同じ長さ）。水に溶けるものは、第1〜第3石油類だけ2倍になります。')],

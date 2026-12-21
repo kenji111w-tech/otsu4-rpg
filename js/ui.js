@@ -187,7 +187,7 @@ export function ask(q, { title = '', hint = null, showDraft = true, mode = null,
 }
 
 // まとめ表：覚え方の表を1枚ずつ見る。id を渡すとその表から、渡さなければ一覧から
-// 絵で見る：施設などの絵（自作の SVG）と、身近なもののたとえを1枚ずつめくって見る。items: data/shisetsu.json の要素
+// 絵で見る：施設などの絵（自作の SVG）と、要点を1枚ずつめくって見る。items: data/shisetsu.json の要素
 export function showPictures(items, title = '絵で見る') {
   return new Promise(res => {
     const p = panel('quiz tbl pic'); let cur = 0;
@@ -196,7 +196,7 @@ export function showPictures(items, title = '絵で見る') {
       const head = el('div', 'qhead'); head.appendChild(el('span', 'qtitle', `${title} ${cur + 1}/${items.length}`)); p.appendChild(head);
       p.appendChild(el('div', 'tbltitle', `${F.name}（${F.group}）`));
       const fig = el('div', 'picfig'); fig.innerHTML = F.svg; p.appendChild(fig); // 絵はアプリの中で作った SVG（外からの文字は入らない）
-      const a = el('div', 'tblnote'); a.appendChild(el('b', '', 'イメージ：')); markText(a, F.analogy); p.appendChild(a);
+      const a = el('div', 'tblnote'); a.appendChild(el('b', '', 'ひとことで：')); markText(a, F.analogy); p.appendChild(a);
       const k = el('div', 'tblnote'); k.appendChild(el('b', '', '覚えるポイント：')); markText(k, hl(F.point)); p.appendChild(k);
       const nav = el('div', 'tblnav');
       const pv = el('button', 'item', '◀ まえ'), nx = el('button', 'item', 'つぎ ▶'), cl = el('button', 'item', 'とじる');
