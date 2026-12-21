@@ -1,6 +1,6 @@
-# 乙4 RPG ～危険物の世界～（試作品）
+# 乙4 RPG ～危険物の世界～
 
-乙種第4類危険物取扱者試験の合格を目指す、ドラクエ型のブラウザRPG。iPhoneのホーム画面に追加して遊ぶ。仕様は『乙4 RPG 共同開発仕様書』（最新版：v1.9）を参照。
+乙種第4類危険物取扱者試験の合格を目指す、コマンドで戦うブラウザRPG。iPhoneのホーム画面に追加して遊ぶ。仕様は『乙4 RPG 共同開発仕様書』（最新版：v1.9）を参照。
 
 ## 中身
 - 物語：序章（村）→ 第1章 法令の国（ホアン）→ 第2章 物理・化学の国（ケミ）→ 第3章 危険物の国（セキユ）→ 終章 試練の塔（4人）→ エピローグ
@@ -30,6 +30,7 @@
   - playthrough.py：自動プレイ（`python3 tools/playthrough.py 0.75 7 all|ch2|ch3|ch3late`）／ smoke.py：起動確認
 
 ## 更新方法
+今は tools/make_questions.py を実行しない（実行すると、あとから data/ に直接入れた直しが消える）。問題・授業は data/questions.json・data/world.json を直接直し、tools/story_data.py にも同じ直しを入れる。以下は最初に作ったときの手順：
 問題を直すときは tools/make_questions.py を編集して `python3 tools/make_questions.py data/questions.json` を実行する。選択肢の長さをそろえる差し替えは tools/choice_fix_*.py（FIX：まちがい選択肢の差し替え、ANS：正解を短く、ONE：まちがい選択肢を1つ長く）。Gemini確認用ファイルは gemini_mock.py・gemini_changed.py で作る。review_status が verified でない問題は「確認前の問題」と表示される（試作品の開発モード）。
 
 ## バックアップ
