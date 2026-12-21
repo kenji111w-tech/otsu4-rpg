@@ -3073,7 +3073,7 @@
    ],
    "answer": 0,
    "shuffle": "all",
-   "hint": "仮貯蔵とまちがえやすい。",
+   "hint": "仮貯蔵とまちがえないように。",
    "weakness_tag": null,
    "explanation": "仮使用は市町村長等の承認。仮貯蔵・仮取扱い（10日以内）の承認をするのは所轄消防長又は消防署長なので、取り違えに注意。",
    "choice_explanations": [
