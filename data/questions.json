@@ -19201,7 +19201,7 @@
    ],
    "answer": 0,
    "shuffle": "all",
-   "hint": "汗が乾くと涼しい。",
+   "hint": "融解・蒸発は、熱を吸収する側。",
    "weakness_tag": null,
    "explanation": "融解・蒸発のときは熱を吸収し、凝固・凝縮のときは熱を放出する。状態が変わっている間は、熱が状態変化に使われるので温度は変わらない。",
    "choice_explanations": [
