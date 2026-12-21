@@ -6,7 +6,7 @@ SRC = '/tmp/ss'; OUT = '/tmp/ss/store'; os.makedirs(OUT, exist_ok=True)
 BLACK = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 BOLD = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 CAP = [
-    ('遊びながら乙4に合格', '危険物の世界を冒険するRPG'),
+    ('遊びながら乙4の勉強', '危険物の世界を冒険するRPG'),
     ('町の人が「合言葉」を伝授', 'まちがいの見分け方がわかる'),
     ('魔物の名前と札がヒント', '「ニヒャク・ガソリン」で指定数量200'),
     ('大事な数字はひと目でわかる', '覚えるところを黄色で強調'),
@@ -68,6 +68,6 @@ center_x = (W - t.width) // 2
 f1 = jp(BLACK, 64); f2 = jp(BOLD, 34)
 def ctext(y, s, f, c):
     w = d.textlength(s, font=f); d.text((center_x - w / 2, y), s, font=f, fill=c)
-ctext(150, '遊びながら', f2, (240, 240, 250)); ctext(200, '乙4に合格', f1, (255, 214, 92)); ctext(300, '危険物の世界を冒険するRPG', f2, (240, 240, 250))
+ctext(150, '遊びながら', f2, (240, 240, 250)); ctext(200, '乙4の勉強', f1, (255, 214, 92)); ctext(300, '危険物の世界を冒険するRPG', f2, (240, 240, 250))
 im.save(f'{OUT}/feature_graphic_1024x500.png')
 print(sorted(os.listdir(OUT)))
