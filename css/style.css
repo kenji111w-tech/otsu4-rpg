@@ -52,7 +52,8 @@ textarea.inp { height: 160px; }
 .cmd { display: grid; grid-template-columns: 1fr 1fr; }
 .cmd .title { grid-column: 1 / -1; }
 .titlemenu { bottom: 22%; }
-.titlemenu .note { word-break: keep-all; }
+.titlemenu .note { word-break: keep-all; text-align: right; }
+.titlemenu .item > span:first-child { white-space: nowrap; flex: none; }
 .titlescr { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, #4a2a1a, #101020 70%); text-align: center; padding-top: 18dvh; z-index: 5; }
 .titlescr .logo { font-size: 52px; font-weight: 800; letter-spacing: .05em; color: #ffd76a; text-shadow: 0 0 18px #ff7a1e, 3px 3px 0 #7a1d18; }
 .titlescr .sub { font-size: 20px; margin-top: 6px; } .titlescr .ver { font-size: 11px; color: #aab; margin-top: 10px; }
