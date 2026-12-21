@@ -40,7 +40,7 @@ def _flash_fig():
     for t in (-20, 21, 70, 200, 250):
         o.append(f'<line x1="{X(t):.1f}" y1="26" x2="{X(t):.1f}" y2="{H-26}" stroke="#999" stroke-dasharray="3 3"/>')
         o.append(f'<text class="s" x="{X(t):.1f}" y="{H-10}" text-anchor="middle">{t}</text>')
-    o.append(f'<text class="s" x="{x0}" y="16">引火点（℃）→ 高いほど火がつきにくい</text>')
+    o.append(f'<text class="s" x="{x0}" y="16">引火点（℃）→ 液温がこれ以上で引火のおそれ</text>')
     for i, (name, a, b, col, note) in enumerate(rows):
         y = ys[i]
         o.append(f'<text class="b" x="4" y="{y+15}">{name}</text>')
