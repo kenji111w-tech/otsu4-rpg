@@ -158,11 +158,11 @@ export class Battle {
     return Math.max(1, Math.round(d * mult));
   }
   async hit(m, mult, label) {
-    const e = this.e, d = this.dmg(m, mult); e.hp -= d; this.flash = 8;
+    const e = this.e, d = this.dmg(m, mult); e.hp -= d; this.flash = 8; if (e.hp > 0) e.finish = false; // くずれたあと、次に当たる1回まではとどめが通る
     await this.msg(`${label || m.name + 'のこうげき！'} ${e.name}に${d}のダメージ！`, 800);
     // 強い敵は、正体を見抜かないと倒れない。ボスは、くずれた時しかとどめが通らない（第4-4節）
     if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; const nm = this.idSkill(); await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。` + (nm ? `（とくぎ「${nm}」で見抜こう。MPがなければ、にげるか、どうぐでMPを回復）` : '（正体を見抜くとくぎが必要）'), 1400); }
-    else if (e.hp <= 0 && e.boss && !e.broken) { e.hp = 1; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。（予告の問題に正しく答えて、くずそう）`, 1400); }
+    else if (e.hp <= 0 && e.boss && !e.broken && !e.finish) { e.hp = 1; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。（予告の問題に正しく答えて、くずそう。くずれたら、次に当たる1回でとどめが通る）`, 1400); }
   }
   // 正体を見抜くとくぎの名前（覚えているもの）。なければ null
   idSkill() { const W = this.g.world, st = this.g.state; const ids = (st.skills || []).filter(id => { const K = W.skills[id]; return K && (id === 'miyaburu' || (K.effect && K.effect.type === 'identify')); }); return ids.length ? W.skills[ids[0]].name : null; }
@@ -175,8 +175,8 @@ export class Battle {
     if (a.type === 'def') { this.party.forEach(p => { p.guard = true; }); return this.msg(`${m.name}たちは身を守っている。（次の受け流しは、正解すればかならずミスになる）`, 900); }
     if (a.type === 'item') {
       const t = this.g.state.members[a.tgt]; const I = a.id; this.g.state.items[I]--;
-      if (I === 'yakusou') { const h = Math.min(15, t.mhp - t.hp); t.hp += h; return this.msg(`${m.name}はやくそうを使った。${t.name}のHPが${h}回復！`); }
-      if (I === 'jouyaku') { const h = Math.min(40, t.mhp - t.hp); t.hp += h; return this.msg(`${m.name}は上やくそうを使った。${t.name}のHPが${h}回復！`); }
+      if (I === 'yakusou') { const h = Math.min(Math.max(15, Math.round(t.mhp * .3)), t.mhp - t.hp); /* 最大HPの3割（15以上） */ t.hp += h; return this.msg(`${m.name}はやくそうを使った。${t.name}のHPが${h}回復！`); }
+      if (I === 'jouyaku') { const h = Math.min(Math.max(40, Math.round(t.mhp * .7)), t.mhp - t.hp); /* 最大HPの7割（40以上） */ t.hp += h; return this.msg(`${m.name}は上やくそうを使った。${t.name}のHPが${h}回復！`); }
       if (I === 'mizu') { const h = Math.min(5, t.mmp - t.mp); t.mp += h; return this.msg(`${m.name}はまほうのみずを使った。${t.name}のMPが${h}回復！`); }
     }
     if (a.type === 'skill') return this.skill(m, a.id);
@@ -345,7 +345,7 @@ export class Battle {
     const q = pick(pool); if (!q) return;
     await this.msg(`${this.e.name}「この問いに答えられるか！」`, 900);
     const r = await this.askQ(q, 'battle', 'ボスの問いかけ');
-    if (r.correct) { this.e.broken = 1; this.e.brokenFresh = true; await this.msg(`${this.e.name}はたじろいだ！ くずれた！（次の味方の攻撃はダメージ2倍）`, 900); }
+    if (r.correct) { this.e.broken = 1; this.e.finish = true; this.e.brokenFresh = true; await this.msg(`${this.e.name}はたじろいだ！ くずれた！（次の味方の攻撃はダメージ2倍）`, 900); }
     else { this.e.hp = Math.min(this.e.mhp, this.e.hp + 20); await this.msg(`${this.e.name}は高笑いし、HPを20回復した！`, 900); }
   }
 
@@ -369,7 +369,7 @@ export class Battle {
         await this.msg(`${A.name}が仲間に加わった！ ${e.name}の攻撃が激しくなる……。`, 1000);
         await this.msg(`（正しい判断：${T.q.choices[T.q.answer]}）`, 1400); return;
       }
-      if (T.ok) { e.broken = 1; this.shake = 10; await this.msg(`${e.name}の大技は不発に終わった！ ${e.name}はくずれた！（次の味方の攻撃はダメージ2倍）`, 1100); return; }
+      if (T.ok) { e.broken = 1; e.finish = true; this.shake = 10; await this.msg(`${e.name}の大技は不発に終わった！ ${e.name}はくずれた！（次の味方の攻撃はダメージ2倍）`, 1100); return; }
       this.shake = 14;
       for (const m of this.alive()) {
         let d = Math.round(e.big * rand(.9, 1.1) * (T.guard ? .5 : 1) * (m.guard ? .75 : 1)); m.hp -= d;
@@ -426,8 +426,9 @@ export class Battle {
     if (result === 'win') {
       await this.msg(`${e.name}をやっつけた！`, 800);
       const z = g.state.zukan[e.id] || (g.state.zukan[e.id] = {}); z.defeated = (z.defeated || 0) + 1; z.weak = z.weak || (e.identified ? e.weak : null);
-      g.state.gold += e.gold; const ups = g.gainExp(e.exp);
-      await this.msg(`${e.exp}の経験値と${e.gold}ゴールドを手に入れた。`, 1000);
+      const xp = this.opt.training ? Math.ceil(e.exp / 2) : e.exp; // 特訓は経験値が半分
+      g.state.gold += e.gold; const ups = g.gainExp(xp);
+      await this.msg(`${xp}の経験値と${e.gold}ゴールドを手に入れた。`, 1000);
       for (const u of ups) await this.msg(u, 1100);
     }
     this.party.forEach(m => { if (m.hp <= 0) m.hp = result === 'lose' ? 0 : 1; });
