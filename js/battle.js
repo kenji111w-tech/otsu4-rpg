@@ -123,16 +123,16 @@ export class Battle {
   async command(m) {
     this.log.textContent = `${m.name}はどうする？`; this.refresh();
     while (true) {
-      const items = [{ label: 'たたかう', value: 'atk', note: '3択' }, { label: 'じゅもん', value: 'spell', note: '5択・MP2', disabled: m.mp < 2 }];
+      const items = [{ label: 'たたかう', value: 'atk', note: '3択' }, { label: 'じゅもん', value: 'spell', note: '5択・MP2・正解でダメージ2.2倍', disabled: m.mp < 2 }];
       const users = this.alive().map(p => p.id);
       const isId = s => { const K = this.g.world.skills[s]; return s === 'miyaburu' || (K && K.effect && K.effect.type === 'identify'); };
       const sk = this.g.state.skills.filter(s => users.includes(this.g.world.skills[s].user) || (isId(s) && !this.e.identified)); // 見抜く技は、持ち主が倒れていても仲間が使える
       if (sk.length) items.push({ label: 'とくぎ', value: 'skill' });
-      items.push({ label: 'ぼうぎょ', value: 'def', note: '問題なし' });
+      items.push({ label: 'ぼうぎょ', value: 'def', note: '問題は出ない' });
       items.push({ label: 'どうぐ', value: 'item' }); items.push({ label: 'にげる', value: 'flee' });
       const v = await choose(`${m.name}のこうどう`, items, { cancel: false, cls: 'cmd' });
       if (v === 'skill') {
-        const s = await choose('とくぎ', sk.map(id => { const S = this.g.world.skills[id]; const u = this.g.state.members[S.user]; const seen = (id === 'miyaburu' || (S.effect && S.effect.type === 'identify')) && this.e.identified; return { label: S.name + (this.rustyFor(id) ? '（さび）' : ''), note: seen ? 'もう見抜いた' : `${u.name} MP${S.mp}`, value: id, disabled: u.mp < S.mp || seen }; }));
+        const s = await choose('とくぎ', sk.map(id => { const S = this.g.world.skills[id]; const o = this.g.state.members[S.user], u = o && o.hp > 0 ? o : m; const seen = (id === 'miyaburu' || (S.effect && S.effect.type === 'identify')) && this.e.identified; return { label: S.name + (this.rustyFor(id) ? '（さび）' : ''), note: seen ? 'もう見抜いた' : `${u.name} MP${S.mp}・${S.desc || ''}`, value: id, disabled: u.mp < S.mp || seen }; }));
         if (s) return { type: 'skill', id: s }; continue;
       }
       if (v === 'item') {
@@ -371,10 +371,11 @@ export class Battle {
       }
       if (T.ok) { e.broken = 1; e.finish = true; this.shake = 10; await this.msg(`${e.name}の大技は不発に終わった！ ${e.name}はくずれた！（次の味方の攻撃はダメージ2倍）`, 1100); return; }
       this.shake = 14;
+      const dl = [];
       for (const m of this.alive()) {
-        let d = Math.round(e.big * rand(.9, 1.1) * (T.guard ? .5 : 1) * (m.guard ? .75 : 1)); m.hp -= d;
+        let d = Math.round(e.big * rand(.9, 1.1) * (T.guard ? .5 : 1) * (m.guard ? .75 : 1)); m.hp -= d; dl.push(`${m.name}に${d}`);
       }
-      await this.msg(`${e.name}の大技！ 味方全員に大ダメージ！`, 1000);
+      await this.msg(`${e.name}の大技！ ${dl.join('、')}のダメージ！`, 1200);
       const right = T.q.choices[T.q.answer];
       await this.msg(`（正しい対策：${right}）`, 1400);
       return;

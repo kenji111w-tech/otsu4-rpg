@@ -814,7 +814,7 @@ class Game {
   }
   async retreat() {
     this.healAll(); const L = this.state.lastInn; this.field.load(L.map, L.x, L.y);
-    await say(['目の前が真っ暗になった……。', '気がつくと、宿屋で寝かされていた。（失ったものはない）', [this.guide(), '予告が出たら「たいさく」です。正体を見抜けば、再生も止まります。']]);
+    await say(['目の前が真っ暗になった……。', '気がつくと、宿屋で寝かされていた。（失ったものはない）', [this.guide(), '予告が出たら、次のターンに出る「たいさく」の問題に正しく答えましょう。正体を見抜けば、再生も止まります。']]);
   }
   async battle(enemyId, opt) {
     { const S = opt && opt.stageId && this.world.stages[opt.stageId]; Sound.bgm(/^enjou/.test(enemyId) ? 'final' : S && S.boss ? 'boss' : 'battle'); }

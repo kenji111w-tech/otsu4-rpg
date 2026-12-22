@@ -172,7 +172,7 @@ export function ask(q, { title = '', hint = null, showDraft = true, mode = null,
       order.forEach((oi, k) => {
         const row = el('div', 'cexp' + (oi === q.answer ? ' ans' : '') + (oi === sel && oi !== q.answer ? ' mine' : ''));
         row.appendChild(el('span', 'lab', labels[k]));
-        const box = el('span', 'ct'); box.appendChild(el('b', '', q.choices[oi])); box.appendChild(el('span', 'why', q.choice_explanations[oi] || '')); row.appendChild(box);
+        const box = el('span', 'ct'); box.appendChild(el('b', '', q.choices[oi] + (oi === q.answer ? '　（正解）' : '') + (oi === sel && oi !== q.answer ? '　（あなたの答え）' : ''))); box.appendChild(el('span', 'why', q.choice_explanations[oi] || '')); row.appendChild(box);
         det.appendChild(row);
       });
       p.appendChild(det);
