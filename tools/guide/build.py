@@ -148,7 +148,7 @@ def table_html(t, cap=True):
     memo = [n for n in notes if not n.startswith('まちがえやすい')]
     miss = [n.replace('まちがえやすい：', '') for n in notes if n.startswith('まちがえやすい')]
     return (f'<div class="tbl stack"><table>{"<caption>" + e(t["title"]) + "</caption>" if cap else ""}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
-            + box('memo', 'ここを覚える', memo) + box('miss', 'まちがえやすい', miss))
+            + box('memo', 'ここを覚える', memo) + box('miss', '区別して覚える', miss))
 
 def battle_img(eid, depth):
     # ボス戦の画面の写真（tools/guide/battle_shots.py で撮る）。なければ出さない
@@ -176,7 +176,7 @@ def q_html(q, i):
     ces = [ce0[k] if k < len(ce0) else '' for k in order]; ans = order.index(q['answer'])
     ch = ''.join(f'<li>{rich(c)}</li>' for c in chs)
     tp = tip_for(q['topic'])
-    tipline = (f'<p class="qtip">⚠️ まちがえやすい：{rich(tp["text"])}' + (f'（<a href="tables.html#{tp["table"]}">表を見る</a>）' if tp.get('table') in TABLES else '') + '</p>') if tp else ''
+    tipline = (f'<p class="qtip">⚠️ 区別して覚える：{rich(tp["text"])}' + (f'（<a href="tables.html#{tp["table"]}">表を見る</a>）' if tp.get('table') in TABLES else '') + '</p>') if tp else ''
     why = ''.join(f'<li class="{"ok" if k == ans else "ng"}"><b>{"○" if k == ans else "×"}</b> {rich(chs[k])}<br><small>{rich(ces[k])}</small></li>' for k in range(n))
     src = ''
     if q.get('legal_reference') or q.get('source_title'):
@@ -258,7 +258,7 @@ def stage_section(sid, depth):
     if s.get('boss'):
         town = sid.split('-')[0]; prev = [x for x in W['stages'] if x.split('-')[0] == town and x != sid]
         if prev: out.append(box('memo', 'このボスで出ること', ['この町の現場で習ったことから出ます：' + '、'.join(stage_link(x, depth) for x in prev)], raw=True))
-    if tips: out.append(box('miss', 'まちがえやすい', tips))
+    if tips: out.append(box('miss', '区別して覚える', tips))
     if tabs: out.append('<p class="rel">関係する表：' + '、'.join(f'<a href="{"../" * depth}study/tables.html#{t}">{e(TABLES[t]["title"])}</a>' for t in tabs) + '</p>')
     if s.get('lesson') and s.get('core'): out.append(f'<details class="lesson"><summary>授業をぜんぶ読む</summary>{say(s["lesson"])}</details>')
     if s.get('boss') and E: out.append(battle_img(en, depth) + f'<p class="rel">👑 <a href="{"../" * depth}bosses.html#{en}">このボスの倒し方</a></p>')
@@ -496,8 +496,8 @@ def build_bosses():
         out.append(fix_img(f'''<section class="stage bossst" id="{en}"><h3>👑 {e(E["name"])}</h3><div class="stinfo">{enemy_img(en)}<dl>
 <dt>場所</dt><dd>{stage_link(sid, 0)}（{e(W["maps"][STAGE_MAP[sid]]["name"])}）</dd><dt>HP</dt><dd>{E["hp"]}（再生 {E.get("regen", 0)}）</dd><dt>攻撃・守り</dt><dd>{E["atk"]}・{E["def"]}</dd></dl></div>
 {battle_img(en, 0)}<dl class="kv"><dt>入れる条件</dt><dd>{stage_link(s["need"], 0) + " を解決したあと" if s.get("need") else "はじめから"}</dd><dt>弱点の知識</dt><dd>{e(E.get("weak", ""))}</dd>{"<dt>呼ぶ仲間</dt><dd>" + calls + "</dd>" if calls else ""}</dl>
-<ol class="flow"><li>戦う前に「<a href="study/{s_topic_page(sid)}#{sid}">このボスの問題</a>」と、下の「まちがえやすい」を読む。</li>{'<li>はじめに正体を見抜いて、再生を止める（再生 ' + str(E.get('regen', 0)) + '／ターン）。</li>' if E.get('regen') else 'f'}<li>予告が出たら、{GUARD}があれば使い、次のターンのたいさくに正しく答えて、ボスをくずす。</li><li>くずれたら、すぐに攻撃（ダメージ2倍。とどめはこの時だけ）。</li>{'<li>4ターン目と7ターン目に仲間を呼ぶ予告がある。</li>' if E.get('calls') else ''}<li>HPが減ったら、やくそうで回復。</li></ol>
-{box("miss", "まちがえやすい", tps)}</section>''', 0))
+<ol class="flow"><li>戦う前に「<a href="study/{s_topic_page(sid)}#{sid}">このボスの問題</a>」と、下の「区別して覚える」を読む。</li>{'<li>はじめに正体を見抜いて、再生を止める（再生 ' + str(E.get('regen', 0)) + '／ターン）。</li>' if E.get('regen') else 'f'}<li>予告が出たら、{GUARD}があれば使い、次のターンのたいさくに正しく答えて、ボスをくずす。</li><li>くずれたら、すぐに攻撃（ダメージ2倍。とどめはこの時だけ）。</li>{'<li>4ターン目と7ターン目に仲間を呼ぶ予告がある。</li>' if E.get('calls') else ''}<li>HPが減ったら、やくそうで回復。</li></ol>
+{box("miss", "区別して覚える", tps)}</section>''', 0))
     page('bosses.html', 'ボス攻略', ''.join(out), [('', 'ボス攻略')])
 
 def build_skills():
@@ -561,9 +561,9 @@ def build_battle():
             + '<li><b>再生</b>：見抜いていない敵は、毎ターンHPが回復する。</li>'
             + f'<li><b>予告 → 大技</b>：予告の問題に、次のターンで正しく答えれば不発（敵はくずれる）。まちがえると、味方全員に大ダメージ。予告中に「{GUARD}」を使っておくと、大技のダメージが半分。</li>'
             + '<li><b>仲間を呼ぶ</b>：呼ぶ魔物がいる敵は、4ターン目（ボスは7ターン目にも）に仲間呼びの予告をする。</li></ul>'
-            + box('miss', 'まちがえやすい', ['ボスは「にげる」ができない。準備してから入る。', f'「{GUARD}」は、予告が出ていないときに使っても効果がない（MPは使わない）。', f'見抜いた敵に「{IDENTIFY}」は使えない（「もう見抜いた」と出る）。'])
+            + box('miss', '区別して覚える', ['ボスは「にげる」ができない。準備してから入る。', f'「{GUARD}」は、予告が出ていないときに使っても効果がない（MPは使わない）。', f'見抜いた敵に「{IDENTIFY}」は使えない（「もう見抜いた」と出る）。'])
             + box('hint', 'ゲームの中でも教えてくれます', ['はじめての戦い・はじめてのボス・はじめての予告・はじめての仲間呼び・再生する魔物と会ったときに、案内役がしくみを説明します。', 'はじめて勝ったときには、記録（セーブ）のつけ方も教えてくれます。'])
-            + box('hint', '負けてしまったら', [f'最後に休んだ{INN}にもどります。失うものはありません。', '前の現場で経験値をためてレベルを上げる。', 'その現場の「覚えること」「まちがえやすい」を読んでから、もう一度。']))
+            + box('hint', '負けてしまったら', [f'最後に休んだ{INN}にもどります。失うものはありません。', '前の現場で経験値をためてレベルを上げる。', 'その現場の「覚えること」「区別して覚える」を読んでから、もう一度。']))
     page('battle.html', '戦いのしくみ', body, [('', '戦いのしくみ')])
 
 
@@ -591,7 +591,7 @@ def build_study():
     page('study/pics.html', '絵で覚える', ''.join(out), [('study/index.html', '勉強'), ('', '絵で覚える')])
     # まちがえやすい（分野ごと）
     rows = ''.join(f'<tr><th scope="row">{e(k)}</th><td>{rich(v["text"])}</td></tr>' for k, v in OB['tip'].items())
-    page('study/miss.html', 'まちがえやすいところ一覧', box('hint', '使い方', ['左の分野で問題が出たら、右の1行を思い出す。', 'くわしくは、まとめ表で確かめる。']) + f'<div class="tbl"><table><thead><tr><th>分野</th><th>まちがえやすいところ</th></tr></thead><tbody>{rows}</tbody></table></div>', [('study/index.html', '勉強'), ('', 'まちがえやすい')])
+    page('study/miss.html', '区別して覚えるところ一覧', box('hint', '使い方', ['左の分野で問題が出たら、右の1行を思い出す。', 'くわしくは、まとめ表で確かめる。']) + f'<div class="tbl"><table><thead><tr><th>分野</th><th>区別して覚えるところ</th></tr></thead><tbody>{rows}</tbody></table></div>', [('study/index.html', '勉強'), ('', '区別して覚える')])
     # 要点・問題（町ごと）
     for gname, towns in STUDY_GROUPS:
         for town in towns:
@@ -626,9 +626,9 @@ def build_study():
         memo = [n for t in tabs for n in (TABLES[t].get('notes') or []) if not n.startswith('まちがえやすい')]
         miss += [n.replace('まちがえやすい：', '') for t in tabs for n in (TABLES[t].get('notes') or []) if n.startswith('まちがえやすい')]
         if memo or miss:
-            last.append(f'<h2>{e(gname)}</h2>' + box('memo', 'ここだけは覚える', list(dict.fromkeys(memo))) + box('miss', 'まちがえやすい', list(dict.fromkeys(miss)))
+            last.append(f'<h2>{e(gname)}</h2>' + box('memo', 'ここだけは覚える', list(dict.fromkeys(memo))) + box('miss', '区別して覚える', list(dict.fromkeys(miss)))
                         + '<p class="rel">表：' + '、'.join(f'<a href="tables.html#{t}">{e(TABLES[t]["title"])}</a>' for t in tabs) + '</p>')
-    page('study/last.html', '試験直前：ここだけは覚える', '<p class="lead">試験の前に、ここだけ読み返しましょう。分野ごとに「覚えること」と「まちがえやすいところ」を短くまとめました。</p>' + ''.join(last), [('study/index.html', '勉強'), ('', '試験直前')])
+    page('study/last.html', '試験直前：ここだけは覚える', '<p class="lead">試験の前に、ここだけ読み返しましょう。分野ごとに「覚えること」と「区別して覚えるところ」を短くまとめました。</p>' + ''.join(last), [('study/index.html', '勉強'), ('', '試験直前')])
     # 出題範囲
     kid_stage = collections.defaultdict(set)
     for q in Q:
@@ -648,11 +648,11 @@ def build_study():
         gl += f'<h2>{e(gname)}</h2><div class="cards">{cards}</div>'
     members = ''.join(f'<li><b>{e(v["name"])}</b>' + (f'（{e(v["subject"])}）' if v.get('subject') else '') + '<ul>' + ''.join(f'<li>{rich(x)}</li>' for x in v.get('tips', [])) + '</ul></li>' for v in CH['members'].values())
     body = ('<p class="lead">ゲームをしなくても、ここだけで勉強できます。表 → 要点 → 問題 の順がおすすめです。</p>'
-            + '<div class="cards"><a class="card" href="last.html" style="border:2px solid var(--brand)"><b>⏰ 試験直前：ここだけは覚える</b><small>分野ごとの「覚える」と「まちがえやすい」</small></a>'
+            + '<div class="cards"><a class="card" href="last.html" style="border:2px solid var(--brand)"><b>⏰ 試験直前：ここだけは覚える</b><small>分野ごとの「覚える」と「区別して覚える」</small></a>'
             + ''.join(f'<a class="card" href="points-{gi}.html"><b>📝 要点：{e(g)}</b><small>現場の「覚えること」を続けて読む</small></a>' for gi, (g, _) in enumerate(STUDY_GROUPS))
             + '<a class="card" href="pics.html"><b>🖼 絵で覚える</b><small>施設・きまり・燃焼と消火を、絵と要点で</small></a>'
             + '<a class="card" href="tables.html"><b>📊 まとめ表</b><small>6つの類・第4類の品名・保安距離・消火設備など ' + str(len(OB['tables'])) + ' 枚</small></a>'
-            + '<a class="card" href="miss.html"><b>⚠️ まちがえやすい一覧</b><small>分野ごとの「ここで迷う」1行</small></a>'
+            + '<a class="card" href="miss.html"><b>⚠️ 区別して覚える一覧</b><small>分野ごとの大事な1行</small></a>'
             + '<a class="card" href="range.html"><b>✅ 出題範囲</b><small>項目と、勉強できる所</small></a></div>'
             + box('memo', '案内役のアドバイス', [] ) .replace('<ul></ul>', '') + (f'<section class="box memo"><h2>✅ 案内役のアドバイス</h2><ul>{members}</ul></section>')
             + gl)
