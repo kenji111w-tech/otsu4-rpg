@@ -125,7 +125,8 @@ export class Battle {
     while (true) {
       const items = [{ label: 'たたかう', value: 'atk', note: '3択' }, { label: 'じゅもん', value: 'spell', note: '5択・MP2', disabled: m.mp < 2 }];
       const users = this.alive().map(p => p.id);
-      const sk = this.g.state.skills.filter(s => users.includes(this.g.world.skills[s].user));
+      const isId = s => { const K = this.g.world.skills[s]; return s === 'miyaburu' || (K && K.effect && K.effect.type === 'identify'); };
+      const sk = this.g.state.skills.filter(s => users.includes(this.g.world.skills[s].user) || (isId(s) && !this.e.identified)); // 見抜く技は、持ち主が倒れていても仲間が使える
       if (sk.length) items.push({ label: 'とくぎ', value: 'skill' });
       items.push({ label: 'ぼうぎょ', value: 'def', note: '問題なし' });
       items.push({ label: 'どうぐ', value: 'item' }); items.push({ label: 'にげる', value: 'flee' });
@@ -275,7 +276,7 @@ export class Battle {
   }
   async skill(m, id) {
     const S = this.g.world.skills[id];
-    m = this.g.state.members[S.user] || m; // MPは技の持ち主が使う
+    { const o = this.g.state.members[S.user]; if (o && o.hp > 0) m = o; } // MPは技の持ち主が使う（持ち主が倒れているときは、使った仲間のMP）
     if (m.mp < S.mp) return this.msg('MPが足りない！', 600);
     if (id === 'kikensatchi' && !this.e.tele) return this.msg('いまは予告が出ていない。（MPは使わなかった）', 800);
     if (id === 'miyaburu' && this.e.identified) return this.msg('もう正体は見抜いている。（MPは使わなかった）', 800);
