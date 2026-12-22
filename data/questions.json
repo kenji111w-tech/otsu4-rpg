@@ -6427,7 +6427,7 @@
    ],
    "answer": 0,
    "shuffle": "all",
-   "hint": "いちばん身近な建物。数字はいちばん小さい組。",
+   "hint": "保安距離の中で、数字がいちばん小さい組。",
    "weakness_tag": null,
    "explanation": "住居（製造所と同じ敷地内のものを除く）との保安距離は10m以上。",
    "choice_explanations": [
@@ -6513,7 +6513,7 @@
    ],
    "answer": 0,
    "shuffle": "all",
-   "hint": "失えば取り返せない。いちばん遠い。",
+   "hint": "保安距離の中でいちばん遠い。",
    "weakness_tag": null,
    "explanation": "重要文化財等の建造物とは50m以上。保安距離の中でいちばん遠い。",
    "choice_explanations": [
@@ -14579,7 +14579,7 @@
    ],
    "answer": 0,
    "shuffle": "all",
-   "hint": "いちばん危ないものは外に置かない。",
+   "hint": "特殊引火物と、引火点0℃未満の第1石油類は扱えない。",
    "weakness_tag": null,
    "explanation": "屋外貯蔵所ではアルコール類は扱える。特殊引火物（ジエチルエーテル、二硫化炭素など）や引火点0℃未満の第1石油類は扱えない。",
    "choice_explanations": [
@@ -31462,7 +31462,7 @@
    ],
    "answer": 0,
    "shuffle": "all",
-   "hint": "重い油は消しにくい。",
+   "hint": "高引火点の油は、燃え出すと消火が難しい。",
    "weakness_tag": null,
    "explanation": "重油は、いったん燃え出すと消火が難しい（埼玉県）。泡・粉末・二酸化炭素などで消す。",
    "choice_explanations": [
