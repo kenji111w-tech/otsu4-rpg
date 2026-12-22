@@ -213,3 +213,4 @@ textarea.inp { height: 160px; }
 #other-games-slot:empty, body:not(.on-title) #other-games-slot { display: none; }
 @media (max-height: 800px) { #other-games-slot { bottom: auto; top: calc(6px + env(safe-area-inset-top)); } } /* 背の低い画面ではメニューと重なるので上に出す */
 @media (max-height: 600px) { .titlemenu .item { min-height: 40px; padding: 8px 12px; font-size: 15px; } .titlemenu { gap: 4px; } } /* 背の低い画面（320x568 など）で、タイトルの版の行がメニューに隠れないように */
+.menu > .item, .menu > .mhead { flex-shrink: 0; } /* 項目が多くてスクロールするとき、項目がつぶれて文字が重ならないように */
