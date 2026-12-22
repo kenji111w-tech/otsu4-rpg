@@ -22,6 +22,7 @@
 - 公式サイト（e-Gov など）は、2026-11-21 に読む許可をもらった。
 
 ## 3. 今の状態
+- 12-22 09:0x 1.0.166：「正解だけ目立って長い」を直した（模試 MK1-26・MK2-22・MK3-32・MK6-18・MK6-23。まちがい選択肢を、うそのまま長くした）。
 - 12-22 08:4x：README の見回り。題名の「（試作品）」を外し、「ドラクエ型」（ほかの会社の商標）→「コマンドで戦う」。乙4・運管は「make_questions.py／unkan_world.py を今は実行しない」を足した。README に「通信」の記述はなく、外部スクリプトの【確認待ち】の対象は privacy.html・版の情報・STORE.md のまま。
 - 12-22 08:3x：build-www.mjs を直したあとの GitHub Actions「apps」（iOS シミュレータ・Android debug APK）は success。
 - 12-22 08:2x：アプリ版の設定の見回り。native/scripts/build-www.mjs が www に guide（攻略サイト）と privacy.html を入れていなかったので、タイトルの「📖 攻略サイト」がアプリ版で開けないところだった→入れるように直した（node で www を作って確かめ、www は消した）。縦向き固定・アイコン・起動画面はそろっている。アプリID（jp.〇〇rpg.app）は仮のまま【ユーザー待ち】。ストアの版（versionName・MARKETING_VERSION、今 1.0.0〜1.0.2）は Web の VERSION とは別に、提出のたびに上げる（versionCode も1ずつ）。INTERNET 権限は、キュッポ工房の外部スクリプトの件【確認待ち】の答えしだいで外せる。
