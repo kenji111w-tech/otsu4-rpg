@@ -470,7 +470,7 @@ def build_enemies():
     groups = collections.OrderedDict()
     for eid, E in W['enemies'].items():
         groups.setdefault(E.get('area', 'その他'), []).append(eid)
-    out = ['<p class="lead">ゲームに出る魔物 ' + str(len(W['enemies'])) + ' 体。「弱点の知識」を勉強しておくと、問題に答えやすくなります。</p>',
+    out = ['<p class="lead">ゲームに出る魔物 ' + str(len(W['enemies'])) + ' 体。魔物ごとに「弱点の知識」と、それに関わる問題を載せています。</p>',
            box('memo', 'ここを覚える', ['魔物のこうげきのときに出る問題に正しく答えると、ダメージが4分の1になります（くわしくは「戦いのしくみ」）。', f'「再生」のある魔物は、正体を見抜く（とくぎ「{IDENTIFY}」など）と再生しなくなり、とどめをさせるようになります。'])]
     for area, ids in groups.items():
         out.append(f'<h2>{e(area_name(area))}</h2><div class="grid2">' + ''.join(enemy_card(i) for i in ids) + '</div>')
