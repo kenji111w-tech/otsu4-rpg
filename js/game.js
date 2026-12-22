@@ -45,7 +45,7 @@ class Game {
     this.bindControls();
     Sound.init();
     { const load = this.field.load.bind(this.field); this.field.load = (m, ...a) => { const r = load(m, ...a); Sound.bgm(this.mapBgm(m)); try { this.updateMeter(); } catch (e) {} return r; }; }
-    if (!isStandalone()) $('#trial').classList.remove('hide');
+    if (!isStandalone()) { $('#trial').classList.remove('hide'); if (innerHeight < 700) $('#trial').classList.add('mini'); } // 背の低い画面では1行の小さい表示から
     window.__game = this; // 開発・テスト用
     hideSplash();
     this.title();
