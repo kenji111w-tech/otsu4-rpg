@@ -51,8 +51,8 @@ button { font: inherit; color: inherit; }
 textarea.inp { height: 160px; }
 .cmd { display: grid; grid-template-columns: 1fr 1fr; }
 .cmd .title { grid-column: 1 / -1; }
-.titlemenu { bottom: 22%; }
-.titlemenu .note { word-break: keep-all; text-align: right; }
+.titlemenu { bottom: auto; top: max(400px, calc(78% - 318px)); } /* 合格率と版の行に重ならない高さから */
+.titlemenu .note { word-break: keep-all; text-align: right; min-width: 0; overflow-wrap: anywhere; }
 .titlemenu .item > span:first-child { white-space: nowrap; flex: none; }
 .titlescr { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, #4a2a1a, #101020 70%); text-align: center; padding-top: 18dvh; z-index: 5; }
 .titlescr .logo { font-size: 52px; font-weight: 800; letter-spacing: .05em; color: #ffd76a; text-shadow: 0 0 18px #ff7a1e, 3px 3px 0 #7a1d18; }
@@ -169,7 +169,7 @@ textarea.inp { height: 160px; }
   .tA .ribbon { font-size: 14px; padding: 2px 18px; margin-top: 4px; }
   .titlescr .ver { font-size: 10px; }
   .titlescr .exam { font-size: 11px; margin-top: 4px; padding: 2px 10px; line-height: 1.4; }
-  .titlemenu { bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .titlemenu { top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); }
 }
 /* 出題メーター（町やダンジョンの右上。たたくと説明） */
 #meter { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: rgba(0,0,0,.6); border-bottom-left-radius: 8px; font-size: 11px; cursor: pointer; z-index: 5; }
@@ -211,4 +211,5 @@ textarea.inp { height: 160px; }
 /* キュッポ工房の帯（kyuppo-brand.js が入れる）：タイトルの間だけ、画面の下（メニューの下のあいた所・右下の刻印の上）に出す。上だとロゴがかくれるため。読めないとき（空）は何も出ない */
 #other-games-slot { position: fixed; z-index: 55; bottom: calc(46px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(480px, 100%); padding: 0 10px; }
 #other-games-slot:empty, body:not(.on-title) #other-games-slot { display: none; }
-@media (max-height: 740px) { #other-games-slot { bottom: auto; top: calc(6px + env(safe-area-inset-top)); } } /* 背の低い画面ではメニューと重なるので上に出す */
+@media (max-height: 800px) { #other-games-slot { bottom: auto; top: calc(6px + env(safe-area-inset-top)); } } /* 背の低い画面ではメニューと重なるので上に出す */
+@media (max-height: 600px) { .titlemenu .item { min-height: 40px; padding: 8px 12px; font-size: 15px; } .titlemenu { gap: 4px; } } /* 背の低い画面（320x568 など）で、タイトルの版の行がメニューに隠れないように */
