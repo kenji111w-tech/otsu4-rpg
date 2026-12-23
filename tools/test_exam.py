@@ -12,6 +12,7 @@ async def main():
         await pg.evaluate("[...document.querySelectorAll('#ui .menu .item')].find(b => b.textContent.startsWith('試験センター')).click()")
         click = lambda js: pg.evaluate(js)
         for _ in range(30):
+            if await pg.evaluate("!!document.querySelector('#ui .sheet')"): await click("document.querySelector('#ui .sheet .tblnav .item').click()"); await pg.wait_for_timeout(120); continue
             if await pg.evaluate("[...document.querySelectorAll('#ui .menu .item')].some(b => b.textContent.startsWith('本番模試'))"): break
             await click("document.querySelector('#ui .msg') && document.querySelector('#ui .msg').click()"); await pg.wait_for_timeout(150)
         print('menu:', await pg.evaluate("[...document.querySelectorAll('#ui .menu .item')].map(b=>b.textContent).join(' | ')"))
@@ -22,13 +23,14 @@ async def main():
             ch = await pg.query_selector_all('#ui .exam .choice')
             if not ch: break
             await random.choice(ch).click(); n += 1; await pg.wait_for_timeout(40)
-            await click("[...document.querySelectorAll('#ui .exam .exbtn')].find(b => /次 →|一覧へ/.test(b.textContent)).click()"); await pg.wait_for_timeout(40)
+            await click("(() => { const nb = [...document.querySelectorAll('#ui .exam .exbtn')]; (nb.find(b => /次 →|一覧へ/.test(b.textContent)) || nb.find(b => b.textContent === '一覧')).click(); })()"); await pg.wait_for_timeout(40)
         await pg.screenshot(path='/tmp/ex_grid.png')
         await click("document.querySelector('#ui .exam .exfin').click()"); await pg.wait_for_timeout(200)
         await click("[...document.querySelectorAll('#ui .menu .item')].filter(b => b.textContent.startsWith('採点する')).pop().click()"); await pg.wait_for_timeout(300)
         await pg.screenshot(path='/tmp/ex_result.png')
         res = await pg.evaluate("document.getElementById('ui').innerText.slice(0,200)")
         for _ in range(30):
+            if await pg.evaluate("!!document.querySelector('#ui .sheet')"): await click("document.querySelector('#ui .sheet .tblnav .item').click()"); await pg.wait_for_timeout(120); continue
             if await pg.evaluate("[...document.querySelectorAll('#ui .menu .item')].some(b => b.textContent.startsWith('はじめから'))"): break
             await click("document.querySelector('#ui .msg') && document.querySelector('#ui .msg').click()"); await pg.wait_for_timeout(120)
         print('answered', n, '| result:', res.replace('\n',' / '))

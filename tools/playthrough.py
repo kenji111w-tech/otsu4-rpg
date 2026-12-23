@@ -274,7 +274,7 @@ SCEN = """
     g.state.items.yakusou = 9; g.state.items.mizu = 3;
     await ev({type:'building', id:'shop'});
     window.__log.push('kama keshi:' + (g.state.items.keshi||0) + ' jouyaku:' + (g.state.items.jouyaku||0));
-    await g.weakScreen(); window.__log.push('weak-ok');
+    await g.weakReport(false); window.__log.push('weak-ok');
     for (let i=0;i<2;i++) await g.encounter();
     await g.menu();
   } catch (e) { window.__log.push('ERR ' + e.message + e.stack); }
@@ -334,7 +334,7 @@ async def main():
             await pg.wait_for_timeout(30)
         await pg.evaluate(SCEN_CH3.replace("/^[LDQP]/.test(k)).forEach(k => s.cleared[k] = true);", "/^([LDQP]|H[1-7])/.test(k)).forEach(k => s.cleared[k] = true); s.flags.chapter3 = true; s.members.sekiyu = {id:'sekiyu',name:'セキユ',lv:30,hp:150,mhp:150,mp:66,mmp:66,atk:38,def:34,exp:0};").replace("s.members.hero.lv = 23; Object.assign(s.members.hero, {mhp: 130, hp: 130, mmp: 56, mp: 56, atk: 33, def: 27});", "s.members.hero.lv = 31; Object.assign(s.members.hero, {mhp: 170, hp: 170, mmp: 72, mp: 72, atk: 42, def: 35});").replace("    s.items = {yakusou: 8, mizu: 4}; s.gold = 3000;", "    s.items = {yakusou: 8, mizu: 4}; s.gold = 3000; s.party = ['hero','sekiyu']; s.lastInn = {map:'town6',x:3,y:4};") if MODE == "ch3late" else SCEN_FIRE if MODE == "fire" else SCEN_CH3 if MODE == "ch3" else SCEN_CH2 if MODE == "ch2" else SCEN)
         counts = {}
-        for i in range(17000):
+        for i in range(45000):  # 最後まで通しきるのに足りる数
             if await pg.evaluate("window.__done"): break
             r = await bot_step(pg, None); counts[r.split(':')[0]] = counts.get(r.split(':')[0], 0) + 1
             await pg.wait_for_timeout(15)
