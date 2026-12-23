@@ -247,6 +247,7 @@ class Game {
     this.state.flags['focus_' + town] = true;
     const m0 = this.meter(town);
     const r = await this.battle(st.enemy, { stage: true, town, stageId: sid, focusUnseen: true, training: true });
+    if (r === 'lose') return;
     const m = this.meter(town);
     { const k = 'trainNoGain_' + town; this.state.flags[k] = m.seen > m0.seen ? 0 : (this.state.flags[k] || 0) + 1; } // 特訓で増えないことが3回続いたら、ボスに挑めるようにする
     await say([[this.guide(), hl(`出題メーター：${m.pct}%（${m.seen}問／${m.total}問）。` + (m.pct >= 80 || (this.state.flags['trainNoGain_' + town] || 0) >= 3 ? 'ボスに挑めます！' : (m.pct >= 50 ? 'あと少し。特訓を続けましょう。' : '特訓を続けて、いろいろな問題に出会いましょう。')))]]);
@@ -821,7 +822,7 @@ class Game {
     $('#pad').classList.add('hide'); const ar = this.world.enemies[enemyId].area || ''; Learn.subject = ar === 'tutorial' ? '導入' : ar[0] === 'P' ? '物理・化学' : ar[0] === 'H' ? '性質・消火' : ar[0] === 'F' ? '総合' : ar[0] === 'R' ? '火の国（他類）' : '法令';
     const r = await new Battle(this).run(enemyId, opt); $('#pad').classList.remove('hide'); if (r === 'win') { this.dirty = true; await this.teachSave(); }
     if (r === 'win') Sound.jingle('victory', this.mapBgm()); else Sound.bgm(this.mapBgm()); try { this.updateMeter(); } catch (e) {}
-    if (r === 'lose' && !opt.tutorial && !opt.stage) await this.retreat();
+    if (r === 'lose' && !opt.tutorial && (!opt.stage || opt.training)) await this.retreat(); // 特訓で負けたときも宿屋へ（全員HP0のまま残らないように）
     return r;
   }
   async encounter() {
