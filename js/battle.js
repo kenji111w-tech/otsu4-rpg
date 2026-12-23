@@ -158,11 +158,11 @@ export class Battle {
     return Math.max(1, Math.round(d * mult));
   }
   async hit(m, mult, label) {
-    const e = this.e, d = this.dmg(m, mult); e.hp -= d; this.flash = 8; if (e.hp > 0) e.finish = false; // くずれたあと、次に当たる1回まではとどめが通る
+    const e = this.e, d = this.dmg(m, mult); e.hp -= d; this.flash = 8;
     await this.msg(`${label || m.name + 'のこうげき！'} ${e.name}に${d}のダメージ！`, 800);
     // 強い敵は、正体を見抜かないと倒れない。ボスは、くずれた時しかとどめが通らない（第4-4節）
     if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; const nm = this.idSkill(); await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。` + (nm ? `（とくぎ「${nm}」で見抜こう。MPがなければ、にげるか、どうぐでMPを回復）` : '（正体を見抜くとくぎが必要）'), 1400); }
-    else if (e.hp <= 0 && e.boss && !e.broken && !e.finish) { e.hp = 1; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。（予告の問題に正しく答えて、くずそう。くずれたら、次に当たる1回でとどめが通る）`, 1400); }
+    else if (e.hp <= 0 && e.boss && !e.broken) { e.hp = 1; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。（予告の問題に正しく答えて、くずそう。とどめが通るのは、くずれた直後のターンの、味方のこうげきだけ）`, 1400); }
   }
   // 正体を見抜くとくぎの名前（覚えているもの）。なければ null
   idSkill() { const W = this.g.world, st = this.g.state; const ids = (st.skills || []).filter(id => { const K = W.skills[id]; return K && (id === 'miyaburu' || (K.effect && K.effect.type === 'identify')); }); return ids.length ? W.skills[ids[0]].name : null; }
@@ -345,7 +345,7 @@ export class Battle {
     const q = pick(pool); if (!q) return;
     await this.msg(`${this.e.name}「この問いに答えられるか！」`, 900);
     const r = await this.askQ(q, 'battle', 'ボスの問いかけ');
-    if (r.correct) { this.e.broken = 1; this.e.finish = true; this.e.brokenFresh = true; await this.msg(`${this.e.name}はたじろいだ！ くずれた！（次の味方の攻撃はダメージ2倍）`, 900); }
+    if (r.correct) { this.e.broken = 1; this.e.brokenFresh = true; await this.msg(`${this.e.name}はたじろいだ！ くずれた！（次の味方の攻撃はダメージ2倍）`, 900); }
     else { this.e.hp = Math.min(this.e.mhp, this.e.hp + 20); await this.msg(`${this.e.name}は高笑いし、HPを20回復した！`, 900); }
   }
 
@@ -369,7 +369,7 @@ export class Battle {
         await this.msg(`${A.name}が仲間に加わった！ ${e.name}の攻撃が激しくなる……。`, 1000);
         await this.msg(`（正しい判断：${T.q.choices[T.q.answer]}）`, 1400); return;
       }
-      if (T.ok) { e.broken = 1; e.finish = true; this.shake = 10; await this.msg(`${e.name}の大技は不発に終わった！ ${e.name}はくずれた！（次の味方の攻撃はダメージ2倍）`, 1100); return; }
+      if (T.ok) { e.broken = 1; this.shake = 10; await this.msg(`${e.name}の大技は不発に終わった！ ${e.name}はくずれた！（次の味方の攻撃はダメージ2倍）`, 1100); return; }
       this.shake = 14;
       const dl = [];
       for (const m of this.alive()) {
@@ -397,7 +397,11 @@ export class Battle {
       e.tele = { q, answered: false, ok: false, guard: false };
       const QE = q.enemy && q.enemy !== e.id && ((this.g.world.enemies || {})[q.enemy] || {}).name; // 手下の台詞の問題は「〇〇の手口」と示す
       await say([[e.name + 'の予告' + (QE ? `（${QE}の手口）` : ''), q.question], `${e.name}は力を溜めている！ 次のターンの問題に正しく答えれば、大技は不発になる。`]);
-      if (e.boss) await say([[this.g.guide(), '来ます！ 次の問題が勝負です！']]); // ボスが力を溜めたら、仲間が声をかける
+      if (e.boss) { // ボスが力を溜めたら、仲間が声をかける（仲間がみな倒れていても、同じことが画面の文でわかる）
+        const hero = this.g.state.members.hero, mate = this.alive().find(x => x !== hero), tip = '正解してくずしたら、次のターンのこうげきが、とどめのチャンスです！';
+        if (mate) await say([[mate.name, '来ます！ 次の問題が勝負です！ ' + tip]]);
+        else await say(['（仲間はみな倒れている。次の問題が勝負だ！ ' + tip.replace('です！', 'だ！') + '）']);
+      }
       { const gn = this.guardSkill(); await this.teach('tele', '「力を溜めている」のは、大技の前ぶれです。次のターンの問題（たいさく）に正しく答えると、大技は不発になり、敵がくずれます。くずれた敵には、こうげきが2倍で当たります。' + (gn ? `予告が出ているあいだに、とくぎ「${gn}」を使っておくと、まちがえても大技のダメージが半分になります。` : '')); }
       this.log.textContent = `${e.name}が力を溜めている！`; return;
     }

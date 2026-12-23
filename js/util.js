@@ -1,5 +1,5 @@
 // 共通の小道具
-export const APP_VERSION = '1.0.188';
+export const APP_VERSION = '1.0.189';
 export const SCHEMA_VERSION = 1;
 export const KEY = 'otsu4rpg:'; // GitHub Pages では同じユーザーの全リポジトリが保存領域を共有するため必ず付ける
 
