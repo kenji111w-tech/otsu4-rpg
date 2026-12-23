@@ -681,7 +681,7 @@ class Game {
     }
     if (ev.id === 'shop') {
       while (true) {
-        const its = Object.entries(this.world.items).filter(([, I]) => I.price > 0).map(([k, I]) => ({ label: I.name, note: `${I.price}G（持っている数 ${s.items[k] || 0}）`, value: k, disabled: s.gold < I.price || (s.items[k] || 0) >= 9 }));
+        const its = Object.entries(this.world.items).filter(([, I]) => I.price > 0).map(([k, I]) => ({ label: I.name, note: `${I.price}G（持っている数 ${s.items[k] || 0}）${I.desc ? '　' + I.desc : ''}`, value: k, disabled: s.gold < I.price || (s.items[k] || 0) >= 9 }));
         its.push({ label: '知恵の釜（調合する）', value: 'kama', note: '問題に正解すると完成' });
         const v = await choose(`道具屋（所持金 ${s.gold}G）`, its); if (!v) return;
         if (v === 'kama') { await this.kama(); continue; }
@@ -726,8 +726,8 @@ class Game {
       if (m.pct < 80 && (s.flags['trainNoGain_' + tw] || 0) < 3) {
         await say([[this.world.enemies[S.enemy].name, 'ふん……まだ未熟だな。そんな知識で、わしに勝てると思うのか。出直してこい！'],
           [G, hl(`この場所の問題に、まだ${m.pct}%しか出会っていません（${m.seen}問／${m.total}問）。80%を超えるまで、特訓して勉強し直しましょう。`)]]);
-        const v = await choose(`出題メーター ${m.pct}%（80%でボスに挑める）`, [{ label: '特訓する', note: 'まだ出会っていない問題が中心', value: 't' }, { label: '出題メーターの説明', value: 'h' }]);
-        if (v === 't') await this.train(tw); if (v === 'h') await this.meterHelp();
+        let v; do { v = await choose(`出題メーター ${m.pct}%（80%でボスに挑める）`, [{ label: '特訓する', note: 'まだ出会っていない問題が中心', value: 't' }, { label: '出題メーターの説明', value: 'h' }]); if (v === 'h') await this.meterHelp(); } while (v === 'h'); // 説明を読んだら、もう一度えらべる
+        if (v === 't') await this.train(tw);
         return;
       }
     }
@@ -1028,7 +1028,7 @@ class Game {
     if (hist.length) items.push({ label: 'これまでの成績', value: 'hist' });
     const v = await choose('どれを受けますか？', items); if (!v) return;
     if (v === 'hist') { await say(['【これまでの模試】'].concat(hist.slice(-10).map(h => `${h.day} ${h.form}：` + Object.entries(h.by).map(([sj, x]) => `${sj}${x.ok}/${x.n}`).join('・') + (h.pass ? '　合格' : '　不合格')))); return this.examCenter(saved); }
-    const form = v === 'honban' ? { ...FORMS.honban, set: nset } : FORMS[v];
+    let form = v === 'honban' ? { ...FORMS.honban, set: nset } : FORMS[v];
     if (v === 'retry') { const ok = await choose('再挑戦模試は、模試専用問題のうち前回から30日以上たった問題を中心に35問を組みます。既出の問題を含むので、推奨条件の判定には数えません。始めますか？', [{ label: '始める', value: 1 }]); if (!ok) return; Learn.examMode = true; Learn.subject = '模試'; const r = await runExam(this.ui, buildRetry(this.questions), FORMS.retry); Learn.examMode = false; if (r.aborted) { await say('やめました。この回は記録していません。'); return; } await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid)); return; }
     if (v === 'honban') { const ok = await choose(`本番模試 第${nset}回。模試専用の問題35問を2時間で解きます。途中でアプリを閉じても時間は進み、開き直すと続きから再開します。中断すると判定に数えません。2時間とれますか？`, [{ label: '始める', value: 1 }]); if (!ok) return;
       const qs = this.questions.filter(q => q.pool === 'mock' && q.mock_set === nset); Learn.examMode = true; Learn.subject = '模試';
@@ -1037,9 +1037,14 @@ class Game {
     if (short.length === Object.keys(form.parts).length && short.every(([sj]) => cnt(sj) === 0)) { await say('まだ習った範囲がありません。冒険を進めてから来てください。'); return; }
     if (short.length) await say(`まだ習った問題が足りない科目があるので、${short.map(([sj, n]) => `${sj}は${cnt(sj)}問`).join('、')}で出題します。`);
     if (form.note) await say(form.note);
-    const ok = await choose(`${form.name}を始めます。${form.minutes ? `制限時間は${form.minutes}分です。` : ''}ヒントや正解の表示はありません。`, [{ label: '始める', value: 1 }]); if (!ok) return;
+    const qs = buildExam(pool, form), total = Object.values(form.parts).reduce((a, b) => a + b, 0);
+    if (qs.length < total) { // 習った問題が足りないとき：実際の問題数と、それに合わせた時間を見せる
+      const min = form.minutes ? Math.max(1, Math.round(form.minutes * qs.length / total)) : 0;
+      form = { ...form, minutes: min, name: form.name.replace(/（[^）]*）/, `（${qs.length}問${min ? `・${min}分` : ''}）`) };
+    }
+    const ok = await choose(`${form.name}を始めます。今回は${qs.length}問です。${form.minutes ? `制限時間は${form.minutes}分です。` : ''}ヒントや正解の表示はありません。`, [{ label: '始める', value: 1 }]); if (!ok) return;
     Learn.examMode = true; Learn.subject = '模試';
-    const r = await runExam(this.ui, buildExam(pool, form), form);
+    const r = await runExam(this.ui, qs, form);
     Learn.examMode = false;
     if (r.aborted) { await say('やめました。この回は記録していません。'); return; }
     await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid));

@@ -100,6 +100,7 @@ export class Battle {
   alive() { return this.party.filter(m => m.hp > 0); }
   async loop() {
     while (true) {
+      this.round = (this.round || 0) + 1; // 1ターンに同じ知らせを2回出さないための番号
       if (!this.alive().length) return 'lose'; // 生きている味方がいなければ負け（念のため）
       // 味方の行動を選ぶ
       const acts = [];
@@ -162,8 +163,8 @@ export class Battle {
     const e = this.e, d = this.dmg(m, mult); e.hp -= d; this.flash = 8;
     await this.msg(`${label || m.name + 'のこうげき！'} ${e.name}に${d}のダメージ！`, 800);
     // 強い敵は、正体を見抜かないと倒れない。ボスは、くずれた時しかとどめが通らない（第4-4節）
-    if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; const nm = this.idSkill(); await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。` + (nm ? `（とくぎ「${nm}」で見抜こう。MPがなければ、にげるか、どうぐでMPを回復）` : '（正体を見抜くとくぎが必要）'), 1400); }
-    else if (e.hp <= 0 && e.boss && !e.broken) { e.hp = 1; if (e.fumi) await this.msg(`${e.name}はふみとどまった！（予告を待とう）`, 700); else { e.fumi = true; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。（予告の問題に正しく答えて、くずそう。とどめが通るのは、くずれた直後のターンの、味方のこうげきだけ）`, 1400); } } // 長い説明は1戦に1回
+    if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; const once = e._held !== this.round; e._held = this.round; const nm = this.idSkill(); if (once) await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。` + (nm ? `（とくぎ「${nm}」で見抜こう。MPがなければ、にげるか、どうぐでMPを回復）` : '（正体を見抜くとくぎが必要）'), 1400); }
+    else if (e.hp <= 0 && e.boss && !e.broken) { e.hp = 1; if (e._held === this.round) { /* 同じターンの追い打ちでは知らせない */ } else if ((e._held = this.round, e.fumi)) await this.msg(`${e.name}はふみとどまった！（予告を待とう）`, 700); else { e.fumi = true; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。（予告の問題に正しく答えて、くずそう。とどめが通るのは、くずれた直後のターンの、味方のこうげきだけ）`, 1400); } } // 長い説明は1戦に1回
   }
   // 正体を見抜くとくぎの名前（覚えているもの）。なければ null
   idSkill() { const W = this.g.world, st = this.g.state; const ids = (st.skills || []).filter(id => { const K = W.skills[id]; return K && (id === 'miyaburu' || (K.effect && K.effect.type === 'identify')); }); return ids.length ? W.skills[ids[0]].name : null; }
@@ -361,7 +362,7 @@ export class Battle {
       const T = e.tele; e.tele = null;
       if (!T.answered) { // 予告していた問題に、いま答える
         await this.msg(T.call ? `${e.name}の仲間がやってくる！ 見破れ！` : `${e.name}の大技がくる！ 正しい対策は？`, 700);
-        const r = await this.askQ(T.q, 'battle', T.call ? '仲間呼びを見破れ' : '大技を不発にしろ', `この敵の弱点は「${e.weak}」に関わる知識。`);
+        const r = await this.askQ(T.q, 'battle', (this.e.boss ? '★勝負の問題　' : '') + (T.call ? '仲間呼びを見破れ' : '大技を不発にしろ'), `この敵の弱点は「${e.weak}」に関わる知識。`);
         T.answered = true; T.ok = r.correct;
       }
       if (T.call) { // 仲間呼びの解決

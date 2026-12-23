@@ -59,7 +59,7 @@ textarea.inp { height: 160px; }
 .titlescr .sub { font-size: 20px; margin-top: 6px; } .titlescr .ver { font-size: 11px; color: #aab; margin-top: 10px; }
 .titlescr .exam { display: block; width: max-content; max-width: 94%; margin: 10px auto 0; padding: 3px 12px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,215,106,.6); border-radius: 12px; font-size: 13px; font-weight: 700; color: #fff; line-height: 1.5; }
 .titlescr .exam b { color: #ffd76a; letter-spacing: 1px; } .titlescr .exam i { font-style: normal; color: #556; letter-spacing: 1px; } .titlescr .exam small { font-size: 10px; color: #ccd; font-weight: 400; } .titlescr .exam .sep { color: #889; margin: 0 6px; }
-.toast { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); background: rgba(0,0,0,.85); border: 1px solid #fff; padding: 8px 14px; border-radius: 6px; z-index: 40; }
+.toast { position: absolute; left: 50%; top: 12%; transform: translateX(-50%); background: rgba(0,0,0,.85); border: 1px solid #fff; padding: 8px 14px; border-radius: 6px; z-index: 40; }
 
 /* 問題 */
 .quiz { top: calc(8px + env(safe-area-inset-top)); bottom: calc(8px + env(safe-area-inset-bottom)); overflow-y: auto; z-index: 30; -webkit-overflow-scrolling: touch; }
@@ -215,4 +215,4 @@ textarea.inp { height: 160px; }
 @media (max-height: 600px) { .titlemenu .item { min-height: 40px; padding: 8px 12px; font-size: 15px; } .titlemenu { gap: 4px; } } /* 背の低い画面（320x568 など）で、タイトルの版の行がメニューに隠れないように */
 .menu > .item, .menu > .mhead { flex-shrink: 0; } /* 項目が多くてスクロールするとき、項目がつぶれて文字が重ならないように */
 .cmd .mhead { grid-column: 1 / -1; } /* 見出しは1行まるごと（コマンドが見出しの横に入って折れないように） */
-.item > span:first-child { flex: 0 1 auto; min-width: min(5.5em, 50%); } .item .note { flex: 1 1 auto; min-width: 0; text-align: right; overflow-wrap: anywhere; } /* 名前（じゅもん・とくぎ名）がたてに1文字ずつ折れないように、注のほうを折る */
+.item > span:first-child { flex: 0 1 auto; min-width: min(5.5em, 50%); } .item .note { flex: 1 1 auto; min-width: 0; text-align: right; overflow-wrap: anywhere; text-wrap: balance; } /* 名前（じゅもん・とくぎ名）がたてに1文字ずつ折れないように、注のほうを折る */

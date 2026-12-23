@@ -70,12 +70,12 @@ export function runExam(layer, qs, form, resume = null) {
       const pv = el('button', 'exbtn', '← 前'); pv.disabled = cur === 0; pv.onclick = () => { cur--; show(); };
       const nx = el('button', 'exbtn', cur === qs.length - 1 ? '一覧へ' : '次 →'); nx.onclick = () => { if (cur < qs.length - 1) { cur++; show(); } else grid(); };
       const gl = el('button', 'exbtn', '一覧'); gl.onclick = grid;
-      nav.append(pv, gl, nx);
+      if (cur < qs.length - 1) nav.append(pv, gl, nx); else nav.append(pv, gl); // 最後の問題では「一覧」を1つだけ
     };
     const grid = () => {
       body.innerHTML = ''; prog.textContent = `答えた数 ${ans.filter(a => a !== null).length}／${qs.length}　★見直し ${mark.filter(Boolean).length}`;
       const g = el('div', 'exgrid');
-      qs.forEach((q, i) => { const b = el('button', 'excell' + (ans[i] !== null ? ' done' : '') + (mark[i] ? ' mark' : ''), String(i + 1)); b.onclick = () => { cur = i; show(); }; g.appendChild(b); });
+      qs.forEach((q, i) => { const b = el('button', 'excell' + (ans[i] !== null ? ' done' : '') + (mark[i] ? ' mark' : ''), (mark[i] ? '★' : '') + String(i + 1)); b.onclick = () => { cur = i; show(); }; g.appendChild(b); });
       body.appendChild(el('div', 'exnote', '番号をタップすると、その問題に戻れます。白は未回答、★は見直す印です。'));
       body.appendChild(g);
       nav.innerHTML = '';
