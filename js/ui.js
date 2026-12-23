@@ -236,3 +236,23 @@ export function showTable(id) {
     draw();
   });
 }
+
+// 模試の採点結果を1画面にまとめて出す（科目ごとの行は表に、判定などは下に）
+export function showSheet(lines, col = '科目') {
+  return new Promise(res => {
+    const p = panel('quiz tbl sheet');
+    const head = el('div', 'qhead'); head.appendChild(el('span', 'qtitle', lines[0] || '')); p.appendChild(head);
+    const tb = el('table', 'otbl'); const tr0 = el('tr'); [col, '正解', '割合', ''].forEach(c => tr0.appendChild(el('th', '', c))); tb.appendChild(tr0);
+    let rows = 0;
+    for (const ln of lines.slice(1)) {
+      const m = /^([^：\n]+)：(\d+)／(\d+)(問|点)(?:（(\d+)%）)?\s*(.*)$/.exec(ln);
+      if (!m) { const d = el('div', 'tblnote'); d.textContent = ln; p.appendChild(d); continue; }
+      const [, sj, ok, n, u, pc, rest] = m, pct = pc != null ? +pc : Math.round(+ok / Math.max(1, +n) * 100);
+      const tr = el('tr', sj === '合計' ? 'sum' : ''); [sj, `${ok}／${n}${u}`, `${pct}%`, rest.trim()].forEach(c => tr.appendChild(el('td', '', c)));
+      tb.appendChild(tr); rows++;
+    }
+    if (rows && ![...tb.querySelectorAll('td:last-child')].some(td => td.textContent)) tb.querySelectorAll('tr').forEach(tr => tr.lastChild.remove()); // ひとことの列が空なら出さない
+    if (rows) { const wrap = el('div', 'tblwrap'); wrap.appendChild(tb); p.insertBefore(wrap, head.nextSibling); }
+    const nav = el('div', 'tblnav'); const ok = el('button', 'item', 'つぎへ'); ok.onclick = () => { close(p); res(); }; nav.appendChild(ok); p.appendChild(nav);
+  });
+}

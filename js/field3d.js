@@ -28,16 +28,17 @@ function charTexture(look, dir, fr = 0) {
 }
 // 建物の名札：ぱっと見でわかるよう、短いキーワードだけを大きな文字で
 function shortLabel(t) {
+  { const f = String(t || '').replace(/[（(].*$/, ''); if (f && f.length <= 6) return f; }  // 6文字までは、そのまま全部（文字を小さくして収める）
   const M = [[/エレベーター/, 'EV'], [/医務室/, '医務室'], [/総務部工場窓口/, '総務'], [/総務/, '総務'], [/休憩|仮眠/, '休憩'], [/食堂/, '食堂'], [/売店/, '売店'], [/予防課|消防署/, '消防署'], [/宿屋|宿/, '宿屋'], [/道具/, '道具屋'], [/講習/, '講習所'], [/敷地/, '出口'], [/役場|役所/, '役場']];
   for (const [r, k] of M) if (r.test(t)) return k;
   return String(t || '').replace(/[（(].*$/, '').slice(0, 4);
 }
-function labelTexture(text) {
-  text = shortLabel(text);
+function labelTexture(text, mode = '') { // mode：'next' 次の行き先（緑のわく・▶）／'lock' まだ行けない（灰色）
+  text = (mode === 'next' ? '▶' : '') + shortLabel(text);
   const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d');
-  const fl = /消防署/.test(text); x.fillStyle = fl ? 'rgba(170,20,20,.95)' : 'rgba(10,10,30,.85)'; x.beginPath(); x.roundRect(4, 4, 248, 88, 18); x.fill(); x.strokeStyle = fl ? '#ffffff' : '#ffd76a'; x.lineWidth = 5; x.stroke();
+  const fl = /消防署/.test(text); x.fillStyle = fl ? 'rgba(170,20,20,.95)' : mode === 'lock' ? 'rgba(60,60,66,.8)' : mode === 'next' ? 'rgba(10,50,30,.92)' : 'rgba(10,10,30,.85)'; x.beginPath(); x.roundRect(4, 4, 248, 88, 18); x.fill(); x.strokeStyle = fl ? '#ffffff' : mode === 'lock' ? '#9a9aa2' : mode === 'next' ? '#6aff9a' : '#ffd76a'; x.lineWidth = 5; x.stroke();
   let fs = 64; x.font = `900 ${fs}px sans-serif`; while (x.measureText(text).width > 228 && fs > 30) { fs -= 4; x.font = `900 ${fs}px sans-serif`; }
-  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 50);
+  x.fillStyle = mode === 'lock' ? '#c4c4cc' : '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 50);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
@@ -123,8 +124,13 @@ export class Field3D {
     this.buildBlocks('R', H, W); this.buildBlocks('W', H, W); this.buildProps(H, W);
     // 焼け跡
     lists.dark.forEach(([i, j], k) => { const p = new THREE.Mesh(new THREE.BoxGeometry(.5, .25 + (k % 3) * .1, .15), new THREE.MeshLambertMaterial({ color: 0x1e1a16 })); p.position.set(i + (k % 2 - .5) * .3, .15, j); p.rotation.y = k; p.castShadow = true; scene.add(p); });
+    // 出口の状態：まだ行けない（need の場面を解決していない）／次の行き先（行ける出口のうち、いちばん新しく開いたもの）
+    const cleared = id => !!(this.hooks.stageCleared && this.hooks.stageCleared(id)), order = Object.keys(this.world.stages || {});
+    const exitMode = new Map(); { let best = null, bi = -1;
+      (this.map.events || []).forEach(e => { if (e.type !== 'exit' || !e.need) return; if (!cleared(e.need)) { exitMode.set(e, 'lock'); return; } const i = order.indexOf(e.need); if (i > bi) { bi = i; best = e; } });
+      if (best && !cleared(String(best.to).replace(/^t/, '') + '-boss')) exitMode.set(best, 'next'); }
     // 看板（施設名）
-    (this.map.events || []).filter(e => e.type === 'building' || (e.type === 'exit' && e.label)).forEach(e => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture(e.short || e.label), depthTest: false })); s.scale.set(1.8, .68, 1); s.position.set(e.x, 2.3, e.y - .7); s.renderOrder = 10; scene.add(s); });
+    (this.map.events || []).filter(e => e.type === 'building' || (e.type === 'exit' && e.label)).forEach(e => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture(e.short || e.label, exitMode.get(e) || ''), depthTest: false })); s.scale.set(1.8, .68, 1); s.position.set(e.x, 2.3, e.y - .7); s.renderOrder = 10; scene.add(s); });
     // 宝箱・回復の泉・たいまつ
     this.chests = [];
     (this.map.events || []).forEach(e => {
@@ -138,8 +144,9 @@ export class Field3D {
     this.exitMarks = [];
     (this.map.events || []).forEach(e => {
       if (e.type === 'exit') {
-        const g = new THREE.Group(); const ring = new THREE.Mesh(new THREE.RingGeometry(.28, .42, 24), new THREE.MeshBasicMaterial({ color: 0xffe04a, transparent: true, opacity: .8, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = .03; g.add(ring);
-        const ar = new THREE.Mesh(new THREE.ConeGeometry(.16, .34, 4), new THREE.MeshBasicMaterial({ color: 0xffd02a })); ar.position.y = .9; ar.rotation.x = Math.PI; g.add(ar);
+        const g = new THREE.Group(); const md = exitMode.get(e) || '', col = md === 'lock' ? 0x8a8a92 : md === 'next' ? 0x5aff8a : 0xffe04a;
+        const ring = new THREE.Mesh(new THREE.RingGeometry(.28, .42, 24), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .8, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = .03; g.add(ring);
+        const ar = new THREE.Mesh(new THREE.ConeGeometry(.16, .34, 4), new THREE.MeshBasicMaterial({ color: md === 'lock' ? 0x8a8a92 : md === 'next' ? 0x3aef7a : 0xffd02a })); ar.visible = md !== 'lock'; ar.position.y = .9; ar.rotation.x = Math.PI; g.add(ar);
         g.position.set(e.x, 0, e.y); scene.add(g); this.exitMarks.push({ ring, ar });
       }
       if (e.type === 'sign') {
@@ -147,7 +154,7 @@ export class Field3D {
         const post = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.2, .12), wood); post.position.y = .6; g.add(post);
         const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const c = cv.getContext('2d');
         c.fillStyle = '#e8c890'; c.fillRect(0, 0, 256, 128); c.strokeStyle = '#6a4020'; c.lineWidth = 10; c.strokeRect(5, 5, 246, 118);
-        { const t = String(e.label || '看板').replace(/[（(].*$/, '').slice(0, 5); let fs = 70; c.font = `900 ${fs}px sans-serif`; while (c.measureText(t).width > 230 && fs > 34) { fs -= 4; c.font = `900 ${fs}px sans-serif`; } c.fillStyle = '#3a2410'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 128, 68); }
+        { const t = String(e.label || '看板').replace(/[（(].*$/, '').slice(0, 6); let fs = 70; c.font = `900 ${fs}px sans-serif`; while (c.measureText(t).width > 230 && fs > 34) { fs -= 4; c.font = `900 ${fs}px sans-serif`; } c.fillStyle = '#3a2410'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 128, 68); }
         const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
         const board = new THREE.Mesh(new THREE.BoxGeometry(1.6, .8, .08), [wood, wood, wood, wood, new THREE.MeshLambertMaterial({ map: tex }), wood]); board.position.y = 1.3; board.rotation.x = -.35; g.add(board);
         g.position.set(e.x, 0, e.y + .3); scene.add(g);

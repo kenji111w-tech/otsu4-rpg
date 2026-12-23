@@ -189,7 +189,7 @@ class Game {
         ['ショウボウ老師', 'うむ、見事じゃ。知恵で大技を止める――それがこの世界の戦い方じゃ。'],
         ['ショウボウ老師', 'やくそうを3つ持っていけ。北の草原を抜けた先に、法令の国の「定義の町」がある。'],
         ['ショウボウ老師', 'それから、旅の記録のつけ方を教えておこう。大事なことじゃ。'],
-        ['ショウボウ老師', '旅の記録（セーブ）は、村や町の「消防署」の窓口で「届出」をすると残る。この村なら、右上の建物が消防署の予防課じゃ。'],
+        ['ショウボウ老師', '旅の記録（セーブ）は、村や町の「消防署」の窓口で「届出」をすると残る。この村なら、右上の建物が消防署の予防課じゃ。（記録をつけたほうがよい時は、窓口の上に💬が出ます）'],
         ['ショウボウ老師', '現実でも、危険物の届出は《市町村長等》にあてて出し、ふだんの窓口は《消防本部や消防署の予防課》じゃ。受け付けると、受付印を押した控えを返してくれる。'],
         ['ショウボウ老師', '窓口で「届出（旅の記録をつける）」を選ぶ。それだけじゃ。届出をしないまま旅をやめると、その前の届出から続きになるぞ。'],
         ['ショウボウ老師', 'ダンジョンの中には消防署がない。入る前に必ず届出をしておくのじゃ。'],
@@ -805,13 +805,8 @@ class Game {
     if (id === 'Q2-4' && !s.flags.q2reward) { s.flags.q2reward = true; s.gold += 400; s.items.mizu = Math.min(9, (s.items.mizu || 0) + 3); await say(['（クラさんから、お礼が届いた）', `${this.world.items.mizu.name}3個と400ゴールドを手に入れた！`]); }
     if (id === 'Q1-4' && !s.flags.q1reward) { s.flags.q1reward = true; s.items.yakusou = Math.min(9, (s.items.yakusou || 0) + 5); s.items.mizu = Math.min(9, (s.items.mizu || 0) + 3); s.gold += 300; const I = this.world.items; await say(['（ゲンさんから、お礼が届いた）', `${I.yakusou.name}5個、${I.mizu.name}3個、300ゴールドを手に入れた！`]); }
   }
-  // はじめて戦いに勝ったとき、記録（セーブ）のしかたを1回だけ教える
-  async teachSave() {
-    const s = this.state; if (!s || !s.flags || s.flags.tut_save) return; s.flags.tut_save = true;
-    let lab = null; for (const m of Object.values(this.world.maps)) { const ev = (m.events || []).find(e => e.type === 'building' && e.id === 'office' && e.label); if (ev) { lab = ev.label; break; } }
-    const where = this.story ? `「${lab || '事務所'}」の窓口` : '消防署の予防課の窓口';
-    const how = this.story ? '「記録をつける（セーブ）」' : '「届出（旅の記録をつける）」';
-    await say([[this.guide(), `大事なことです。旅の進み具合は、${where}で${how}を選ばないと残りません。アプリを閉じる前に、記録をつけておきましょう。（記録をつけたほうがよい時は、窓口の上に💬が出ます）`]]);
+  async teachSave() { // 記録（セーブ）のしかたは、はじめに師匠が1回だけ話す（ここで2回目の説明はしない）
+    const s = this.state; if (s && s.flags) s.flags.tut_save = true;
   }
   async retreat() {
     this.healAll(); const L = this.state.lastInn; this.field.load(L.map, L.x, L.y);
