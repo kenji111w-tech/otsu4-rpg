@@ -297,7 +297,7 @@ async def bot_step(pg, state):
       const msg = ui.querySelector('.msg'); if (msg) { if (msg.innerText.includes('苦手だった')) window.__log.push('WEAKMSG'); msg.click(); return 'msg'; }
       const m = ui.querySelector('.menu'); if (m) {
         const title = (m.querySelector('.title')||{}).textContent || '';
-        const items = [...m.querySelectorAll('.item')]; const by = t => items.find(b => b.textContent.startsWith(t));
+        const items = [...m.querySelectorAll('.item')]; const by = t => items.find(b => b.textContent.startsWith(t)) || (t === 'もどる' ? m.querySelector('.cancel') : undefined);
         const inp = m.querySelector('.inp'); if (inp) { by('決定').click(); return 'prompt'; }
         if (title === 'メニュー') { window.__menuN = (window.__menuN||0)+1; const order=['つよさ','とくぎ','きろく（学習）','にがて','ずかん']; const t = order[window.__menuN-1]; (t? by(t): by('もどる')).click(); return 'menu'; }
         if (title.startsWith('道具屋')) { window.__shopN = (window.__shopN||0)+1; const k = by('知恵の釜'); if (window.__shopN === 1 && k) { k.click(); return 'kama'; } (m.querySelector('.cancel') || by('もどる')).click(); return 'shopx'; }

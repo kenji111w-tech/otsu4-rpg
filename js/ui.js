@@ -72,10 +72,10 @@ export function choose(title, items, { cancel = true, cls = '' } = {}) {
     // 町やフィールドでは、選ぶ枠も会話と同じく上に出す（下のスティックやボタンを隠さない）
     const fw = document.getElementById('field-wrap'), onField = fw && !fw.classList.contains('hide') && !document.querySelector('#ui .battle, #ui .titlescr');
     const p = panel('menu ' + cls + (onField ? ' top' : ''));
-    // 見出しの行：右上にいつも「✕ とじる」を出す（項目が多くても上で閉じられる）
+    // 見出しの行：右上にいつも「✕ とじる」を出す（項目が多くても上で閉じられる。Android の戻るボタンもこれを押す）
     if (title || cancel) {
       const h = el('div', 'mhead'); h.appendChild(el('div', 'title', title || ''));
-      if (cancel) { const x = el('button', 'xclose', '✕ とじる'); x.onclick = () => { close(p); res(null); }; h.appendChild(x); }
+      if (cancel) { const x = el('button', 'xclose cancel', '✕ とじる'); x.onclick = () => { close(p); res(null); }; h.appendChild(x); }
       p.appendChild(h);
     }
     items.forEach(it => {
@@ -85,7 +85,7 @@ export function choose(title, items, { cancel = true, cls = '' } = {}) {
       b.onclick = () => { if (it.disabled) return; close(p); res(it.value); };
       p.appendChild(b);
     });
-    if (cancel) { const c = el('button', 'item cancel', 'もどる'); c.onclick = () => { close(p); res(null); }; p.appendChild(c); }
+    // とじるは右上の「✕ とじる」1つだけ（下の「もどる」と二重にしない）
     // 項目が多くてスクロールできるときは、下に「まだある」目印を出す
     requestAnimationFrame(() => { if (p.scrollHeight <= p.clientHeight + 4) return; const m = el('div', 'more', '▼ 下にもあります'); p.appendChild(m); const upd = () => m.classList.toggle('hide', p.scrollTop + p.clientHeight >= p.scrollHeight - 30); p.addEventListener('scroll', upd, { passive: true }); upd(); });
   });
