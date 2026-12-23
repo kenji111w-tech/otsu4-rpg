@@ -164,6 +164,7 @@ export class Battle {
     await this.msg(`${label || m.name + 'のこうげき！'} ${e.name}に${d}のダメージ！`, 800);
     // 強い敵は、正体を見抜かないと倒れない。ボスは、くずれた時しかとどめが通らない（第4-4節）
     if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; const once = e._held !== this.round; e._held = this.round; const nm = this.idSkill(); if (once) await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。` + (nm ? `（とくぎ「${nm}」で見抜こう。MPがなければ、にげるか、どうぐでMPを回復）` : '（正体を見抜くとくぎが必要）'), 1400); }
+    else if (e.hp <= 0 && this.opt.tutorial && e.turn <= 2) { e.hp = 1; if (!e._tutHold) { e._tutHold = true; await this.msg(`${e.name}はまだ倒れない！（予告の問題で、くずしてみよう）`, 800); } } // チュートリアル：予告とくずれを一度体験してから倒れる
     else if (e.hp <= 0 && e.boss && !e.broken) { e.hp = 1; if (e._held === this.round) { /* 同じターンの追い打ちでは知らせない */ } else if ((e._held = this.round, e.fumi)) await this.msg(`${e.name}はふみとどまった！（予告を待とう）`, 700); else { e.fumi = true; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。（予告の問題に正しく答えて、くずそう。とどめが通るのは、くずれた直後のターンの、味方のこうげきだけ）`, 1400); } } // 長い説明は1戦に1回
   }
   // 正体を見抜くとくぎの名前（覚えているもの）。なければ null
@@ -209,11 +210,11 @@ export class Battle {
       if (w.length) { const q = pick(w); this.e.used.add(q.id); return q; }
     }
     const e = this.e, all = this.g.questions.filter(q => kinds.includes(q.kind) && this.taught(q) && q.topic !== 'identify' && !q.call && q.pool !== 'mock' && (!e.subjects || e.subjects.includes(q.subject)));
-    let cand = all.filter(q => !e.used.has(q.id)); if (!cand.length) cand = all;
+    let cand = all.filter(q => !e.used.has(q.id)); if (!cand.length) cand = all.filter(q => !(e.tele && e.tele.q === q)); if (!cand.length) cand = all; // 予告中の問題は、ほかの問いに出さない
     { const own = cand.filter(q => q.kind !== 'situation' || q.enemy === e.id); if (own.length) cand = own; } // 状況問題は魔物の台詞の話なので、いま戦っている魔物の問題だけにする
     const area = cand.filter(q => q.town === e.area), pref = prefer ? cand.filter(prefer) : [];
     if ((this.opt.focusUnseen || this.g.state.flags['focus_' + e.area]) && !this.g.state.cleared[e.area + '-boss'] && Math.random() < .85) { // 特訓：まだ出会っていない問題を中心に
-      const seen = this.g.seenSet(), un = area.filter(q => !seen.has(q.id));
+      const seen = this.g.seenSet(), un = area.filter(q => !seen.has(q.id) && !e.used.has(q.id));
       if (un.length) { const q = pick(un); e.used.add(q.id); return q; }
     }
     const due = cand.filter(q => Learn.isDue(q.knowledge_id)); // 復習の時期が来た知識を、半分くらいの確率で優先して出す
@@ -282,7 +283,7 @@ export class Battle {
     if (m.mp < S.mp) return this.msg('MPが足りない！', 600);
     if (id === 'kikensatchi' && !this.e.tele) return this.msg('いまは予告が出ていない。（MPは使わなかった）', 800);
     if (id === 'miyaburu' && this.e.identified) return this.msg('もう正体は見抜いている。（MPは使わなかった）', 800);
-    m.mp -= S.mp; this.refresh();
+    m.mp -= S.mp; this.refresh(); this._idCost = { m, mp: S.mp }; // 見抜きに失敗したときはMPを返す
     await this.msg(`${m.name}は「${S.name}」を使った！`, 600);
     if (!(await this.rustCheck(id))) return;
     if (id === 'miyaburu') return this.identify();
@@ -308,7 +309,7 @@ export class Battle {
     await this.msg('正体を見抜け！', 400);
     const r = await this.askQ(q, 'identify', `物質識別：${this.e.name}の正体は？`);
     if (r.correct) { this.e.identified = true; z.identified = true; z.weak = this.e.weak; await this.msg(`見抜いた！ 弱点は「${this.e.weak}」。再生が止まった！`, 1100); }
-    else await this.msg('見抜けなかった……。', 700);
+    else { const c = this._idCost; if (c && c.m) { c.m.mp += c.mp; this.refresh(); } await this.msg('見抜けなかった……。（MPはもどった）', 700); }
   }
 
   async taisaku(m) {

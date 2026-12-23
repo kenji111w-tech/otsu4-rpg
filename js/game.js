@@ -827,6 +827,7 @@ class Game {
   }
   async encounter() {
     const s = this.state;
+    if (!s.flags.tutorial) return; // まだ師匠に会っていない（チュートリアルの前）ときは、野良の魔物を出さない
     const due = Learn.dueKids().filter(k => this.kidEnemy[k] && (s.zukan[this.kidEnemy[k]] || {}).defeated);
     if (due.length && Math.random() < .6) {
       const kid = pick(due), en = this.kidEnemy[kid];
