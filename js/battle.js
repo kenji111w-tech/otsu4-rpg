@@ -259,7 +259,7 @@ export class Battle {
   async rustCheck(skillId) {
     const S = this.g.world.skills[skillId];
     const due = S.kids.filter(k => Learn.isDue(k));
-    if (!due.length && skillId === 'miyaburu') return true; // みやぶるは、このあと正体の問題が出る
+    if (!due.length && (skillId === 'miyaburu' || ((this.g.world.skills[skillId] || {}).effect || {}).type === 'identify')) return true; // 見抜く技は、このあと正体の問題が出る
     if (!due.length) { // さびていなくても、技は問題に正解して発動する
       const q = this.three(this.pickQ(['mcq5', 'situation'], x => S.kids.includes(x.knowledge_id)));
       const r = await this.askQ(q, 'battle', `${S.name}：正しいものは？`);
@@ -311,7 +311,7 @@ export class Battle {
 
   async taisaku(m) {
     const T = this.e.tele; T.answered = true;
-    const r = await this.askQ(T.q, 'battle', `${m.name}のたいさく`, `この敵の弱点は「${this.e.weak}」に関わる知識。` + (this.g.state.party.includes('hoan') ? '（ホアンの助言）' : ''));
+    const r = await this.askQ(T.q, 'battle', (this.e.boss ? '★勝負の問題　' : '') + `${m.name}のたいさく`, `この敵の弱点は「${this.e.weak}」に関わる知識。` + (this.g.state.party.includes('hoan') ? '（ホアンの助言）' : ''));
     T.ok = r.correct;
     this.log.textContent = r.correct ? '正しい対策をとった！' : '対策をまちがえた……！';
   }
