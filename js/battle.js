@@ -1,7 +1,7 @@
 // 戦闘（仕様書 第4章・0.8で変更）：クイズ形式のコマンドバトル。
 // こちらの行動（たたかう・じゅもん・とくぎ）も、敵の攻撃も、問題に答えて決まる。
 // 強い敵の「再生」、ボスの「くずれ」、予告→大技、仲間呼びはそのまま。
-import { el, sleep, rand, pick, shuffle } from './util.js';
+import { el, sleep, rand, pick } from './util.js';
 import { say, choose, ask, toast } from './ui.js';
 import { drawEnemy } from './sprites.js';
 import { drawEnemyHQ, drawBattleBg, STYLE, drawEnemyDot, drawBattleBgDot, drawEnemySoft } from './art.js';
@@ -223,7 +223,15 @@ export class Battle {
   }
   three(q) { // 5択を、正解＋まちがい2つの3択にする（たたかう・受け流し用）
     if (q.choices.length <= 3) return q;
-    const wrong = shuffle(q.choices.map((c, i) => i).filter(i => i !== q.answer)).slice(0, 2), idx = [q.answer, ...wrong];
+    // まちがいは、正解と文字数が近いものほど選ばれやすくする（重み 1/(1+差)^2）。ランダムに2つ落とすと、正解がいちばん長く残りやすいため
+    const La = q.choices[q.answer].length, rest = q.choices.map((c, i) => i).filter(i => i !== q.answer), wrong = [];
+    for (let k = 0; k < 2; k++) {
+      const wt = rest.map(i => 1 / (1 + Math.abs(q.choices[i].length - La)) ** 2);
+      let x = Math.random() * wt.reduce((a, b) => a + b, 0), j = 0;
+      while (j < rest.length - 1 && (x -= wt[j]) >= 0) j++;
+      wrong.push(rest.splice(j, 1)[0]);
+    }
+    const idx = [q.answer, ...wrong];
     return { ...q, kind: 'mcq3', choices: idx.map(i => q.choices[i]), choice_explanations: idx.map(i => (q.choice_explanations || [])[i] || ''), answer: 0, shuffle: 'all' };
   }
   fast(r, q) { return r.correct && !r.unsure && !r.hint && r.dms < (q.question.length > 60 ? 12000 : 8000); }
