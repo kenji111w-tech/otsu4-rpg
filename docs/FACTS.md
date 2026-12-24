@@ -471,6 +471,8 @@ L1・L2・L3 の問題の正解を、この FACTS の出典と1問ずつ照ら�
 | 指定数量未満の危険物の貯蔵・取扱いは市町村の火災予防条例（L1-020・L1-S14） | 奈良県 同上、堺市 危険物規制の概要 https://www.city.sakai.lg.jp/kurashi/bosai/shobo/shokai/reiki/31516920240318101556756.files/kikennbutukiseinogaiyou.pdf |
 | 仮貯蔵・仮取扱いは所轄消防長又は消防署長の承認を受けて10日以内。指定数量以上は貯蔵所（移動タンク貯蔵所を含む）以外で貯蔵しない（L1-022・L1-023・L1-S15〜S17・ID-ogre） | 消防法第10条第1項。堺市 同上、宜野湾市 https://www.city.ginowan.lg.jp/material/files/group/39/2sinnsaunnyousisinn.pdf |
 | 免状は都道府県知事が交付し、全国で有効（L3-006・L3-007・L3-S08） | 京都市消防局 危険物Q&A https://www.city.kyoto.lg.jp/shobo/cmsfiles/contents/0000215/215688/q-gaiyou-b-11.pdf |
+| 保安講習（消防法第13条の23）は、都道府県知事（総務大臣が指定する市町村長その他の機関を含む）が行う（L3-013） | 総務省消防庁「危険物の取扱作業の保安に関する講習事務」 https://www.soumu.go.jp/menu_sosiki/syokan/gyoumu_jigyou/pdf/27.pdf （12-24 確認） |
+| 完成検査前検査は消防法第11条の2第1項（液体の危険物のタンクの工事。完成検査の前に市町村長等が行う）（L2-016） | 消防庁 検討会資料 https://www.fdma.go.jp/singi_kento/kento/items/kento079_05_1-4.pdf （12-24 確認） |
 | 危険物保安統括管理者・危険物施設保安員になるための資格は特に定められていない（L3-023・L3-S18） | 京都市消防局 同上 |
 | 丙種：ガソリン・灯油・軽油・第3石油類（重油・潤滑油・引火点130℃以上）・第4石油類・動植物油類。立会い不可、保安監督者不可、定期点検は可（L3-002・L3-004・L3-024・L3-S02・S03） | 東京消防庁 https://www.tfd.metro.tokyo.lg.jp/content/000019603.pdf |
 | 保安講習を受講しない受講義務者は免状の返納を命ぜられることがある（消防法第13条の2第5項）。受講義務がない免状所持者も希望すれば受講できる（L3-017・L3-018・L3-S11・S12） | 神奈川県 https://www.pref.kanagawa.jp/docs/kd8/cnt/f7033/ |
