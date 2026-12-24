@@ -46,8 +46,8 @@ export class Field {
     const ev = this.eventAt(this.x, this.y);
     if (ev && (ev.type !== 'stage' || this.hooks.stageVisible(ev.id))) { this.held = null; this.busy = true; await this.hooks.onEvent(ev); this.busy = false; return; }
     if (this.map.encounter) {
-      const c = this.tile(this.x, this.y); const rate = c === '.' ? 1 / 12 : c === ',' ? 1 / 10 : c === '=' ? 1 / 40 : 0;
-      if (Math.random() < rate) { this.held = null; this.busy = true; await this.hooks.onEncounter(); this.busy = false; }
+      const c = this.tile(this.x, this.y); let rate = c === '.' ? 1 / 20 : c === ',' ? 1 / 16 : c === '=' ? 1 / 60 : 0; if (this.encGrace > 0) { this.encGrace--; rate = 0; } // 戦いのあと6歩は出ない（テストプレイの指摘：野良が多い）
+      if (Math.random() < rate) { this.held = null; this.busy = true; await this.hooks.onEncounter(); this.encGrace = 6; this.busy = false; }
     }
   }
   // 目の前の相手や建物を調べる。nearby のときは、まわり8マスにいる相手にも向きを変えて話しかける
