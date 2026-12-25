@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>消火の実験室（試作）</title>
+<body style="background:#0f1320;color:#eef;font-family:sans-serif">
+<p style="padding:16px">消火の実験室（試作）を開いています…<br>終わったら <a style="color:#ffd76a" href="">もう一度</a></p>
+<script type="module">
+// 試作の確認用：ゲームを進めなくても「消火の実験室」をすぐ遊べるページ（記録は残さない）
+import { runMini } from '../js/mini.js';
+import { MINIS } from '../js/minidata.js';
+runMini(MINIS.find(m => m.id === 'jikken'), {});
+</script>
