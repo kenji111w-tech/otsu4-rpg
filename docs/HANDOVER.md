@@ -45,6 +45,7 @@
 - 通しテスト（22:1x）：playthrough 0.9 1 の既定 L1〜H3（lv32）・ch3 で F-boss（lv44）・fire で R1〜R6（lv53）、止まり・エラーなし。
 - 残り：判断待ち1〜4（キュッポ工房の台本と「通信なし」、アプリID、運営者名・連絡先・制定日、申請の手順）は聞かない（12-23 14:42 ユーザー「そのままに」）。
 
+- 12-25 21:32 テスト道具を PORT=8765 で一通り回した（tools だけ、変更なし）：test_story・test_aiko・test_controls・test_pics_stage・test_exam は errors none。smoke・test_sound の「ERR_TUNNEL_CONNECTION_FAILED」は外のサイト（フォントなど）につながらないこの環境の読み込みで、ゲームのエラーではない。regress の「broken boot」はこわれた記録を読ませるテストの中身どおり。
 - 12-25 21:06 テスト道具のポート（tools だけ、ゲームの版上げなし）：tools/*.py の中の http://localhost:番号 と PORT = 番号（16ファイル）を、環境変数 PORT で変えられるようにした（指定がなければ今までと同じ番号）。乙4の道具を写して作ったため、ほかの本のポート（8765 など）のままの道具が多かった。使い方：PORT=<この本のサーバーのポート> python3 tools/examtest.py ...。この本のサーバーのいつものポートは 8765。確かめ：毒劇 PORT=8770 examtest 50／50、衛生 examtest 400／400、乙4 test_exam errors none、FP examtest 60／60。全ファイル py_compile OK。
 - 12-25 20:59 通しテスト（今日の文の直しのあと、コードの変更なし）：check_* すべて 0、guide build と check errs []、tools/test_exam.py errors none、まとめ表を全部開いて errors []（/tmp/tblw.py）、問題と解説・授業・図鑑を 390×844 で開いて はみ出し等 0件・errors []（/tmp/dview.py）。
 - 12-25 20:46 確かめ（変更なし）：公開される説明文（README.md・manifest.json・タイトル画面）を見た。README の「模試専用問題210問（6回分）」は data/questions.json の mock 210問と同じ。タイトルの合格率「約32%」は178行。効果の言い切りや出題傾向の言い方はなし。
