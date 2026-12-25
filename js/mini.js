@@ -1,7 +1,7 @@
 // あそびば：覚えにくい数字や組み合わせを遊びで覚えるミニゲームの共通エンジン
 // どのゲームでも同じ形で使えるように、ゲーム固有のものは読み込まない。
 // runMini(def, { se, onMiss }) → 結果 { score, rank, misses, sec } か、途中でやめたら null
-//   def.type: 'memory'（神経衰弱） 'sort'（仕分け） 'order'（ならべ替え） 'soko'（倉庫番） 'place'（配置） 'mines'（マインスイーパー）
+//   def.type: 'memory'（神経衰弱） 'sort'（仕分け） 'order'（ならべ替え） 'soko'（倉庫番） 'place'（配置） 'mines'（マインスイーパー） 'fire'（消火の実験室・js/fire.js）
 
 const CSS = `
 .mini,.mini *{box-sizing:border-box}
@@ -67,11 +67,14 @@ function result(f, misses, table, bonus = 0) { const rank = rankOf(misses, table
 
 export async function runMini(def, opts = {}) {
   const f = frame(def, opts);
-  const play = { memory, sort, order, soko, place, mines }[def.type];
+  const play = { memory, sort, order, soko, place, mines, fire }[def.type];
   const r = await Promise.race([play(f, def), f.quitP]);
   if (!r) { f.close(); return null; }
   return finish(f, r, def.after);
 }
+
+// ── 消火の実験室：粒を注いで燃える油を消す（本体は js/fire.js。開いたときだけ読み込む）
+async function fire(f, def) { const m = await import('./fire.js'); return m.fire(f, def, { mk, wait, result, ruleBox }); }
 
 // ── 神経衰弱：pairs [[左, 右, 解説, kid]] から n 組を選び、カードをめくって組を当てる
 async function memory(f, def) {
