@@ -1,4 +1,7 @@
 # 物語と短い授業を world.json に書き込む： python3 tools/apply_story.py
+import os as _o, sys as _s
+if _o.environ.get('FORCE') != '1':  # 12-25：data/*.json を直接直してきたので、このファイルは古い（実行すると直した文が古い文にもどる）
+    _s.exit('このファイルは古いので止めました（data/*.json を直接直しています）。どうしても実行するときは FORCE=1。docs/HANDOVER.md の「そのほかの作り直し」を見てください。')
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story_data import MYST, STAGE

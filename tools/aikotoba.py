@@ -1,5 +1,8 @@
 # 合言葉（見分け方・決まり）のデータを作る： python3 tools/aikotoba.py
 # 形式: (町, 関係する問題のtopic, 合言葉（この言葉が出たら）, 答え（こう覚える）)
+import os as _o, sys as _s
+if _o.environ.get('FORCE') != '1':  # 12-25：data/*.json を直接直してきたので、このファイルは古い（実行すると直した文が古い文にもどる）
+    _s.exit('このファイルは古いので止めました（data/*.json を直接直しています）。どうしても実行するときは FORCE=1。docs/HANDOVER.md の「そのほかの作り直し」を見てください。')
 import json, os
 A = [
 # 村：どの問題にも使える読み方

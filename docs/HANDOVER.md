@@ -45,6 +45,7 @@
 - 通しテスト（22:1x）：playthrough 0.9 1 の既定 L1〜H3（lv32）・ch3 で F-boss（lv44）・fire で R1〜R6（lv53）、止まり・エラーなし。
 - 残り：判断待ち1〜4（キュッポ工房の台本と「通信なし」、アプリID、運営者名・連絡先・制定日、申請の手順）は聞かない（12-23 14:42 ユーザー「そのままに」）。
 
+- 12-25 22:39 12-25 22:50 乙4の作り直しスクリプトを確かめた：apply_story.py（story_data.py）・fire_world.py（fire_spec.py）・aikotoba.py・characters.py を写しで走らせると古い文にもどる（world.json は222か所）。4本を頭で止めるようにし（FORCE=1 のときだけ動く）、HANDOVER の「そのほかの作り直し」を書き直した。ゲームは変わらないので版上げなし
 - 12-25 22:31 今日直した言い方の取り残しを直した（1.0.236、/tmp/leftover.py）：(1) P1-S13 の正解「積み重ねると熱がこもり、自然発火しやすい」と解説（「ヨウ素価の大きい乾性油ほど危険」も）→「熱がたまって自然発火することがある」「油のしみた布は、熱が蓄積して自然発火することがある（東京消防庁）」（FACTS.md 167行。合言葉 AK084 と同じ直し）。絵 shizen の short「積み重ねると熱がこもって燃え出す」も同じ言い方に、point の終わりを「出火することがある」に（tools/shisetsu.py と data/shisetsu.json）。(2) MK2-27（誤っているものを選ぶ問題）で正しい文として出していた「水に溶けないものが多い」→「水に溶けにくいものが多い」（704行で外した言い方、埼玉県の「溶けにくい」）。(3) P2-016 の解説「セルフスタンドの静電気火災も、相対湿度が低く乾燥した時期に多く起きている」は 396行で出典を確かめられなかった言い方なので→「空気が乾いていると静電気がにげにくい。湿度を高くするのも対策（埼玉県）」。(4) tools/story_data.py・tools/fire_spec.py に「粉末で窒息消火」「乾燥砂などで覆う窒息消火」「窒息消火は効かない」などの古い文が残っているが、今の data/world.json には出ていない（この2つの元ファイルから今も world.json を作りなおしているかは確かめていない。作りなおすと古い文がもどるおそれがあるので、次に確かめる）。check 0・目立って長い 0・guide errs []・test_exam errors none。
 - 12-25 21:32 テスト道具を PORT=8765 で一通り回した（tools だけ、変更なし）：test_story・test_aiko・test_controls・test_pics_stage・test_exam は errors none。smoke・test_sound の「ERR_TUNNEL_CONNECTION_FAILED」は外のサイト（フォントなど）につながらないこの環境の読み込みで、ゲームのエラーではない。regress の「broken boot」はこわれた記録を読ませるテストの中身どおり。
 - 12-25 21:06 テスト道具のポート（tools だけ、ゲームの版上げなし）：tools/*.py の中の http://localhost:番号 と PORT = 番号（16ファイル）を、環境変数 PORT で変えられるようにした（指定がなければ今までと同じ番号）。乙4の道具を写して作ったため、ほかの本のポート（8765 など）のままの道具が多かった。使い方：PORT=<この本のサーバーのポート> python3 tools/examtest.py ...。この本のサーバーのいつものポートは 8765。確かめ：毒劇 PORT=8770 examtest 50／50、衛生 examtest 400／400、乙4 test_exam errors none、FP examtest 60／60。全ファイル py_compile OK。
@@ -441,7 +442,7 @@
 - 問題を作り直す：`python3 tools/make_questions.py data/questions.json`（※2026-12-21 時点で古い。走らせない。questions.json を直接直す）
   - 間違い以外の選択肢の作り直しは tools/choice_fix_*.py に書く（後のファイルが前のファイルを上書きする）。
   - 確認済みのIDは tools/verified_ids.txt に書く（今は ALL）。
-- そのほかの作り直し：tools/aikotoba.py、tools/characters.py、tools/apply_story.py
+- そのほかの作り直し：tools/shisetsu.py（shisetsu.json。12-25 に走らせて変化なしを確かめた）。tools/aikotoba.py・characters.py・apply_story.py（story_data.py を読む）・fire_world.py（fire_spec.py を読む）は古い：12-25 に写しで走らせたら、world.json は222か所（直した文・授業・pics など）、aikotoba.json・characters.json も古い文にもどった。このため4本とも頭で止めるようにした（FORCE=1 のときだけ動く）。data/world.json・aikotoba.json・characters.json は直接直す。元ファイルを今の json に合わせる作業はしていない
 - チェック：test_pics.py（絵の文字）、check_data.py、check_taught.py、check_terms.py、check_length.py、smoke.py、regress*.py、playthrough.py、monkey.py、test_*.py
   - どれも、コマンドのたびに `python3 -m http.server 8765` を立ち上げ直してから実行する。
   - Playwright の evaluate は Promise を待つので、`() => { g.x(); }` の形で包む。

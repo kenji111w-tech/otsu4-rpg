@@ -1,4 +1,7 @@
 # 仲間の口ぐせ・覚え方、ボスのうその決めゼリフ： python3 tools/characters.py → data/characters.json
+import os as _o, sys as _s
+if _o.environ.get('FORCE') != '1':  # 12-25：data/*.json を直接直してきたので、このファイルは古い（実行すると直した文が古い文にもどる）
+    _s.exit('このファイルは古いので止めました（data/*.json を直接直しています）。どうしても実行するときは FORCE=1。docs/HANDOVER.md の「そのほかの作り直し」を見てください。')
 import json, os
 H, K, S, R = 'ホアン', 'ケミ', 'セキユ', 'ショウボウ老師'
 MEMBERS = {

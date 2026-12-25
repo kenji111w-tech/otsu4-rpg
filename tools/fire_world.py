@@ -1,5 +1,8 @@
 # 後日談「火の国」の地図・ステージ・魔物を data/world.json に書きこむ（何度実行しても同じ結果になる）
 # 使い方：python3 tools/fire_world.py
+import os as _o, sys as _s
+if _o.environ.get('FORCE') != '1':  # 12-25：data/*.json を直接直してきたので、このファイルは古い（実行すると直した文が古い文にもどる）
+    _s.exit('このファイルは古いので止めました（data/*.json を直接直しています）。どうしても実行するときは FORCE=1。docs/HANDOVER.md の「そのほかの作り直し」を見てください。')
 import json, copy, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fire_spec import TOWNS
