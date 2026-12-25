@@ -81,3 +81,6 @@ FIGURES = {
 }
 for _sid, _st in _W['stages'].items():
     if _st.get('pics'): FIGURES.setdefault(_sid, []).extend(_pic(k) for k in _st['pics'])
+
+# 分野（topic）が oboe.js の __OTHER にあるときに出す予備のこつ（build.py の tip_for が使う）
+OTHER_TIP = {'table': 'rui', 'text': '酸化性なのは1類（固体）と6類（液体）。液体だけの類は4類と6類。'}
