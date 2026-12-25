@@ -6,7 +6,7 @@ async def main():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width':390,'height':844})
         await pg.add_init_script('window.setTimeout = ((st) => (f, ms, ...a) => st(f, Math.min(ms||0, 3), ...a))(window.setTimeout);')
-        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(800)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(800)
         await pg.evaluate("""(async()=>{ const g=window.__game; document.querySelectorAll('#ui > *').forEach(e=>e.remove()); g.state=g.newState('T'); g.state.party=['hero','hoan']; g.state.skills=['miyaburu']; g.enterWorld();
           for (const id of ['hero','hoan']) Object.assign(g.state.members[id],{lv:30,hp:999,mhp:999,atk:80,def:40});
           const {Battle}=await import('./js/battle.js'); window.__out={};

@@ -6,7 +6,7 @@ OUT = '/tmp/ss'; os.makedirs(OUT, exist_ok=True)
 HIDE = "() => { const s=document.createElement('style'); s.textContent='.tver,.ver,.version{visibility:hidden!important}'; document.head.appendChild(s); [...document.querySelectorAll('*')].filter(e=>e.children.length===0 && /試作品/.test(e.textContent)).forEach(e=>e.style.visibility='hidden'); }"
 MSG = "document.querySelector('#ui .msg') && document.querySelector('#ui .msg').click()"
 async def start(pg):
-    await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(2500)
+    await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(2500)
     for _ in range(40):
         if await pg.evaluate("!!(window.__game.state) && !document.querySelector('#ui .msg') && !document.querySelector('#ui .menu')"): break
         await pg.evaluate("""() => { const ui=document.getElementById('ui'); const m=ui.querySelector('.msg'); if (m) return m.click();
@@ -19,7 +19,7 @@ async def main():
         cx = await b.new_context(viewport={'width':390,'height':844}, device_scale_factor=3, is_mobile=True, has_touch=True, service_workers='block')
         pg = await cx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         # 1 タイトル
-        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(1500)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(1500)
         await pg.evaluate(HIDE); await pg.wait_for_timeout(200)
         await pg.screenshot(path=f'{OUT}/raw_1.png')
         await start(pg)

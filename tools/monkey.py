@@ -13,7 +13,7 @@ async def main():
         pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)[:300]))
         pg.on('response', lambda r: errs.append('404 ' + r.url) if r.status == 404 else None); pg.on('console', lambda m: errs.append('CONSOLE ' + m.text[:300]) if m.type == 'error' and 'favicon' not in m.text else None)
         pg.on('filechooser', lambda fc: asyncio.ensure_future(fc.set_files([])))  # ファイル選びは「やめた」ことにする
-        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(1000)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(1000)
         t0 = time.time(); n = 0; stuck = 0; last = ''; hist = []
         while time.time() - t0 < SECS:
             n += 1
@@ -43,7 +43,7 @@ async def main():
                 pass
             await pg.wait_for_timeout(rnd.randint(20, 120))
             if '/guide/' in pg.url or not pg.url.startswith(f'http://localhost:{_PORT}/index'):
-                hist.append('LEFT ' + pg.url[-30:]); await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(1500); continue
+                hist.append('LEFT ' + pg.url[-30:]); await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(1500); continue
             if n % 50 == 0:
                 cur = await pg.evaluate("document.getElementById('ui').innerText.slice(0,60) + '|' + (window.__game && window.__game.field ? window.__game.field.mapId + ',' + window.__game.field.x + ',' + window.__game.field.y : '')")
                 stuck = stuck + 1 if cur == last else 0; last = cur

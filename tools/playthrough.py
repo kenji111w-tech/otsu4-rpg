@@ -327,7 +327,7 @@ async def main():
         pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in m.text and '404' not in m.text else None)
         await pg.add_init_script("Math.random = (() => { let s = %d; return () => { s = (s * 1103515245 + 12345) %% 2147483648; return s / 2147483648; }; })(); window.setTimeout = ((st) => (f, ms, ...a) => st(f, Math.min(ms||0, 5), ...a))(window.setTimeout);" % random.randint(1, 10**6))
-        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(800)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(800)
         # タイトル→はじめから→名前→オープニング
         for _ in range(30):
             r = await bot_step(pg, None)

@@ -51,6 +51,7 @@
 - 通しテスト（22:1x）：playthrough 0.9 1 の既定 L1〜H3（lv32）・ch3 で F-boss（lv44）・fire で R1〜R6（lv53）、止まり・エラーなし。
 - 残り：判断待ち1〜4（キュッポ工房の台本と「通信なし」、アプリID、運営者名・連絡先・制定日、申請の手順）は聞かない（12-23 14:42 ユーザー「そのままに」）。
 
+- 12-26 06:11 ほかのテスト道具の待ち方もそろえた：tools/*.py のうち、ページを開いた直後（goto のあと）に決まった時間だけ待っていた所に、window.__game と問題の用意を待つ一行を足した（6本で68か所、この本は 14 files）。待ちの秒数はそのまま残した。リロードのあとの待ち（壊れた記録を読ませる場面など）は、わざとの場面があるので変えていない。/tmp/runtools.sh（smoke・regress・regress3・test_controls・test_pics_stage・examtest など）を走らせ、前と同じ結果（エラーは外のサイトへの接続だけ、regress は errors none）。ゲームは変わらないので版上げなし
 - 12-26 05:21 待ち方を直した tools/regress.py を走らせた（制限500秒）：最後まで通り errors none・rc=0
 - 12-26 04:57 tools/regress.py の待ち方を eisei と同じに直した（読み込み・リロードのあと決まった800ミリ秒だけ待つ → window.__game と問題の用意を待ってから1.5秒待つ。重いときに用意が間に合わず止まることがあったため）。この本では直したあと走らせていない（構文は py_compile で確かめた）。版上げなし
 - 12-26 04:45 明け方の通しの確認（01:30 以降の版上げのあと）：/tmp/runtools.sh（制限400秒）で smoke・regress・regress3・test_controls・test_pics_stage・examtest など。エラーは外のサイトへつなげないものだけ。check 0、guide errs []、まとめ表の幅（/tmp/tblw.py）errors []。直すものなし

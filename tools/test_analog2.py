@@ -7,7 +7,7 @@ async def main():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'])
         pg = await b.new_page(viewport={'width':390,'height':844}, device_scale_factor=2, is_mobile=True, has_touch=True)
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(800)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(800)
         await pg.evaluate("""(async()=>{document.querySelector('.titlemenu .item').click(); await new Promise(r=>setTimeout(r,200)); document.querySelector('.menu .item').click(); })(); 0""")
         await pg.wait_for_timeout(500)
         for _ in range(30): await pg.evaluate("document.querySelector('.msg') && document.querySelector('.msg').click()"); await pg.wait_for_timeout(80)

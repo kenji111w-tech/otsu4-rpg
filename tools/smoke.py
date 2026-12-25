@@ -8,7 +8,7 @@ async def main():
         errs=[]
         pg.on('console', lambda m: errs.append(m.type+': '+m.text) if m.type in ('error','warning') else None)
         pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)))
-        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(1500)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(1500)
         await pg.screenshot(path='/tmp/s1.png')
         print('\n'.join(errs) or 'no errors')
         await b.close()
