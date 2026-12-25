@@ -74,7 +74,7 @@ def qs_for_stage(sid):
 def tip_for(topic):
     t = OB['tip'].get(topic)
     if t: return t
-    if topic in OB['other']: return {'table': 'rui', 'text': '燃えないのは1類と6類。液体だけの類は4類と6類。'}
+    if topic in OB['other']: return {'table': 'rui', 'text': '酸化性なのは1類（固体）と6類（液体）。液体だけの類は4類と6類。'}
     return None
 
 # ---------- 共通の枠 ----------
