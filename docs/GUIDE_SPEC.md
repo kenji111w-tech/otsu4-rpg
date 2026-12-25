@@ -38,8 +38,9 @@
 - PC：同じ。幅 960px までは2列、それより狭いと1列。
 
 ## 5. 作り方
-- tools/guide_build.py：world.json などから guide/*.html と地図の SVG を作る（手で HTML を直さない）。
-- tools/guide_shots.py：Playwright でゲームの描画コード（art.js）を使い、魔物・仲間の絵を PNG にする（guide/img/）。
+- tools/guide/build.py：data から guide/*.html と地図の SVG を作る（手で HTML を直さない）。設定は tools/guide/game.py。
+- tools/guide/shots.py・battle_shots.py：ゲームの描画コード（art.js）で魔物・仲間・戦いの絵を PNG にする（guide/img/）。
+- tools/guide/check.py：リンク切れ・360px幅のはみ出し・コントラストを調べる。
 - ゲームのタイトル画面に「📖 攻略」ボタン（guide/ を開く）。
 
 ## 6. 今回は作らないもの

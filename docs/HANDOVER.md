@@ -45,6 +45,7 @@
 - 通しテスト（22:1x）：playthrough 0.9 1 の既定 L1〜H3（lv32）・ch3 で F-boss（lv44）・fire で R1〜R6（lv53）、止まり・エラーなし。
 - 残り：判断待ち1〜4（キュッポ工房の台本と「通信なし」、アプリID、運営者名・連絡先・制定日、申請の手順）は聞かない（12-23 14:42 ユーザー「そのままに」）。
 
+- 12-25 23:38 説明の書類と今の tools を照らした：README の更新方法「tools/story_data.py にも同じ直しを入れる」→ json を直接直し、古い4本は FORCE=1 でだけ動く、と書き直した。make_questions.py に（古い。今は走らせない）。GUIDE_SPEC の作り方の「tools/guide_build.py・guide_shots.py」（ない）→ tools/guide/build.py・shots.py・battle_shots.py・check.py。ほかのゲームのポートを書いた文はなかった
 - 12-25 23:03 問題の強い言い方を見直した（1.0.237）：問題文・正解・解説で「だけ・必ず・いちばん・最も・ほど・すべて」などを含む181文を書き出し、FACTS と比べた。いちばん・最も・すべて・だけは、FACTS 701行で確かめ済みのものか法令の決まり（指定数量・表示・免状など）。直したもの：(1) ヨウ素価の正解6問（P1-016・C7-jinenmoe・H7-005・H7-S05・H7-S18・MK1-34）「大きいほど自然発火しやすい」→「大きいほど酸化して熱を出すのが早い傾向（自然発火の危険の目安）」（FACTS 642・672行。評価にはヨウ素価だけでなく最大発熱速度も要る）。(2) H1-S10 正解・MK1-28 解説「流速が速いほど静電気が出る」→「流速を遅くするのが対策」（165行）。(3) P1-017 解説「粒子が小さいほど危険」→「細かいと比表面積が大きく燃えやすい」（164行）。(4) H8-S05 正解「油種を必ず確認」→「荷卸しの前に油種を確かめる」、解説に納品書での確認（資源エネルギー庁 306行）。わざとまちがえてある選択肢と、魔物のうその台詞はそのまま。check 4つ 0、test_exam errors none、guide errs []
 - 12-25 22:55 通しの確認（今日の直しのあと）：check_data・check_taught・check_terms・check_length が 0、check_town はこのリポジトリにない、guide の build→check が errs []、tools/test_exam.py（でたらめに答えて最後まで解き、採点と記録を見る）errors none。直すものなし
 - 12-25 22:39 乙4の作り直しスクリプトを確かめた：apply_story.py（story_data.py）・fire_world.py（fire_spec.py）・aikotoba.py・characters.py を写しで走らせると古い文にもどる（world.json は222か所）。4本を頭で止めるようにし（FORCE=1 のときだけ動く）、HANDOVER の「そのほかの作り直し」を書き直した。ゲームは変わらないので版上げなし

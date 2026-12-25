@@ -25,12 +25,12 @@
 - js/art.js・js/sprites.js：人物・魔物・背景の絵（コードで描画） ／ js/util.js：共通
 - data/questions.json：問題（練習・模試専用・導入） ／ data/world.json：地図・ステージ・敵・技 ／ data/syllabus.json：出題範囲81項目
 - tools/：開発用（公開には不要）
-  - make_questions.py：問題データを作る
+  - make_questions.py：問題データを作る（古い。今は走らせない）
   - check_taught.py：教える前に問う問題がないか ／ check_terms.py：用語が説明より先に出ていないか ／ coverage.py：出題範囲の網羅 ／ check_length.py：正解だけが長い選択肢のかたより
   - playthrough.py：自動プレイ（`python3 tools/playthrough.py 0.75 7 all|ch2|ch3|ch3late`）／ smoke.py：起動確認
 
 ## 更新方法
-今は tools/make_questions.py を実行しない（実行すると、あとから data/ に直接入れた直しが消える）。問題・授業は data/questions.json・data/world.json を直接直し、tools/story_data.py にも同じ直しを入れる。以下は最初に作ったときの手順：
+今は tools/make_questions.py を実行しない（実行すると、あとから data/ に直接入れた直しが消える）。問題・授業・合言葉・仲間は data/questions.json・data/world.json・data/aikotoba.json・data/characters.json を直接直す。tools/apply_story.py（story_data.py）・fire_world.py（fire_spec.py）・aikotoba.py・characters.py も古く、実行すると直した文が古い文にもどるので、頭で止めてある（FORCE=1 のときだけ動く）。以下は最初に作ったときの手順：
 問題を直すときは tools/make_questions.py を編集して `python3 tools/make_questions.py data/questions.json` を実行する。選択肢の長さをそろえる差し替えは tools/choice_fix_*.py（FIX：まちがい選択肢の差し替え、ANS：正解を短く、ONE：まちがい選択肢を1つ長く）。Gemini確認用ファイルは gemini_mock.py・gemini_changed.py で作る。review_status が verified でない問題は「確認前の問題」と表示される（試作品の開発モード）。
 
 ## バックアップ
