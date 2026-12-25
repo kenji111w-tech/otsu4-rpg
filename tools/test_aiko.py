@@ -1,6 +1,7 @@
 # 合言葉の確認：村人から教わる→合言葉帳→戦いのヒントに出る→★よく出る
 import asyncio
 from playwright.async_api import async_playwright
+import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
 async def tap_until(pg, cond, n=60, shot=None):
     for i in range(n):
         if await pg.evaluate(cond): return True
@@ -12,7 +13,7 @@ async def main():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'])
         pg = await b.new_page(viewport={'width':390,'height':844}, device_scale_factor=1, is_mobile=True, has_touch=True)
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(1200)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(1200)
         print('start', flush=True)
         for _ in range(40):
             if await pg.evaluate("!!(window.__game.state) && !document.querySelector('#ui .msg') && !document.querySelector('#ui .menu')"): break

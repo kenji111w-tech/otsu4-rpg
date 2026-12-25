@@ -1,5 +1,6 @@
 # 物語と短い授業の見本画面を撮る（定義の町 L1-1 → ボス前の推理 → 事件の手帳）
 import asyncio, re, sys, os
+import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
 src = open(os.path.join(os.path.dirname(__file__), 'playthrough.py')).read().replace('asyncio.run(main())', '')
 sys.argv = ['x', '0.95', '3']; exec(src)
 async def run():
@@ -7,7 +8,7 @@ async def run():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'])
         pg = await b.new_page(viewport={'width':390,'height':844}, device_scale_factor=1, is_mobile=True, has_touch=True)
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(1000)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(1000)
         for _ in range(40):
             r = await bot_step(pg, None)
             if r == 'idle' and await pg.evaluate("!!(window.__game.state)"): break

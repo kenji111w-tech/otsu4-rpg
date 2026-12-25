@@ -2,13 +2,14 @@
 import asyncio, random, re
 from playwright.async_api import async_playwright
 import sys
+import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
 EN=sys.argv[1:] or ['yotsumoe','futtou','moesakaru','ukishizumi']
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
         pg=await b.new_page(viewport={'width':390,'height':844}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
         pg.on('console', lambda m: errs.append('C '+m.text[:150]) if m.type=='error' and 'ERR_TUNNEL' not in m.text and '403' not in m.text else None)
-        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(2500)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(2500)
         await pg.evaluate("document.querySelectorAll('.titlescr, .titlemenu').forEach(e=>e.remove()); document.body.classList.remove('on-title')")
         for eid in EN:
             await pg.evaluate("window.__game.state=window.__game.newState('テスト'); window.__btr=undefined; void window.__game.battle('%s',{}).then(r=>window.__btr=r)"%eid)

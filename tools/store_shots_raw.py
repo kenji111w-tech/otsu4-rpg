@@ -1,11 +1,12 @@
 # ストア用の素の画面を撮る（390x844、3倍）→ /tmp/ss/raw_*.png
 import asyncio, os, random
 from playwright.async_api import async_playwright
+import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
 OUT = '/tmp/ss'; os.makedirs(OUT, exist_ok=True)
 HIDE = "() => { const s=document.createElement('style'); s.textContent='.tver,.ver,.version{visibility:hidden!important}'; document.head.appendChild(s); [...document.querySelectorAll('*')].filter(e=>e.children.length===0 && /試作品/.test(e.textContent)).forEach(e=>e.style.visibility='hidden'); }"
 MSG = "document.querySelector('#ui .msg') && document.querySelector('#ui .msg').click()"
 async def start(pg):
-    await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(2500)
+    await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(2500)
     for _ in range(40):
         if await pg.evaluate("!!(window.__game.state) && !document.querySelector('#ui .msg') && !document.querySelector('#ui .menu')"): break
         await pg.evaluate("""() => { const ui=document.getElementById('ui'); const m=ui.querySelector('.msg'); if (m) return m.click();
@@ -18,7 +19,7 @@ async def main():
         cx = await b.new_context(viewport={'width':390,'height':844}, device_scale_factor=3, is_mobile=True, has_touch=True, service_workers='block')
         pg = await cx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         # 1 タイトル
-        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(1500)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(1500)
         await pg.evaluate(HIDE); await pg.wait_for_timeout(200)
         await pg.screenshot(path=f'{OUT}/raw_1.png')
         await start(pg)

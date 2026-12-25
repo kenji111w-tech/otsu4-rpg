@@ -1,12 +1,13 @@
 # アナログ移動と💬の確認
 import asyncio, math
 from playwright.async_api import async_playwright
+import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'])
         pg = await b.new_page(viewport={'width':390,'height':844}, device_scale_factor=1, is_mobile=True, has_touch=True)
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(800)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(800)
         await pg.evaluate("""(async()=>{document.querySelector('.titlemenu .item').click(); await new Promise(r=>setTimeout(r,200)); document.querySelector('.menu .item').click(); })(); 0""")
         await pg.wait_for_timeout(500)
         for _ in range(30):

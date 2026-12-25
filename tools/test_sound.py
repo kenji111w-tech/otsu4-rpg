@@ -1,5 +1,6 @@
 # 音の確認：AudioContextが作られ、場所や戦いで曲が切りかわり、設定でオフにできるか
 import asyncio, sys, os
+import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
 src = open(os.path.join(os.path.dirname(__file__), 'playthrough.py')).read().replace('asyncio.run(main())', '')
 sys.argv = ['x', '0.9', '5']; exec(src)
 async def run():
@@ -7,7 +8,7 @@ async def run():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'])
         pg = await b.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' and '404' not in m.text and 'favicon' not in m.text else None)
-        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(800)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(800)
         await pg.mouse.click(200, 400); await pg.wait_for_timeout(300)
         S = "(() => { const S = window.__game && (window.__sound || null); return null; })()"
         cur = "window.__S.cur ? window.__S.cur.name : null"

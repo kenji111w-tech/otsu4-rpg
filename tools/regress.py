@@ -1,12 +1,13 @@
 import asyncio, json
 from playwright.async_api import async_playwright
+import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width':390,'height':844})
         await pg.add_init_script('window.setTimeout = ((st) => (f, ms, ...a) => st(f, Math.min(ms||0, 3), ...a))(window.setTimeout);')
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_function('window.__game && window.__game.field', timeout=20000); await pg.wait_for_timeout(2500); await pg.wait_for_function('window.__game && window.__game.field', timeout=20000)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.field', timeout=20000); await pg.wait_for_timeout(2500); await pg.wait_for_function('window.__game && window.__game.field', timeout=20000)
         # (2) 同じ日に何度正解しても段階は進まない
         r = await pg.evaluate("""(async()=>{ const {Learn}=await import('./js/learn.js'); const {studyDay,addDays}=await import('./js/util.js');
           const t=studyDay(); delete Learn.d.review['X']; for(let i=0;i<7;i++) Learn.updateReview('X',{correct:true,unsure:false,hint:false},t);
