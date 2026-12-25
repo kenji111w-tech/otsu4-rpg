@@ -238,7 +238,7 @@ export function showTable(id) {
 }
 
 // 模試の採点結果を1画面にまとめて出す（科目ごとの行は表に、判定などは下に）
-export function showSheet(lines, col = '科目') {
+export function showSheet(lines, col = '科目', btns = null) { // btns：[{ label, value }] を渡すと、そのボタンを並べて押したものの value を返す
   return new Promise(res => {
     const p = panel('quiz tbl sheet');
     const head = el('div', 'qhead'); head.appendChild(el('span', 'qtitle', lines[0] || '')); p.appendChild(head);
@@ -253,6 +253,8 @@ export function showSheet(lines, col = '科目') {
     }
     if (rows && ![...tb.querySelectorAll('td:last-child')].some(td => td.textContent)) tb.querySelectorAll('tr').forEach(tr => tr.lastChild.remove()); // ひとことの列が空なら出さない
     if (rows) { const wrap = el('div', 'tblwrap'); wrap.appendChild(tb); p.insertBefore(wrap, head.nextSibling); }
-    const nav = el('div', 'tblnav'); const ok = el('button', 'item', 'つぎへ'); ok.onclick = () => { close(p); res(); }; nav.appendChild(ok); p.appendChild(nav);
+    const nav = el('div', 'tblnav');
+    for (const bt of btns || [{ label: 'つぎへ', value: undefined }]) { const b = el('button', 'item', bt.label); b.onclick = () => { close(p); res(bt.value); }; nav.appendChild(b); }
+    p.appendChild(nav);
   });
 }

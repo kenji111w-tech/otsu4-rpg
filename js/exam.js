@@ -125,7 +125,9 @@ export async function showResult(r, qById, where = null, areaOf = null) {
   if (!v) return;
   for (const [i, w] of r.wrong.entries()) { // 1問ずつ、問題・自分の答え・正解・解説を1画面に
     const q = qById[w.id]; const mine = w.a === null ? '（未回答）' : q.choices[w.a];
-    await showSheet([`【見直し ${i + 1}／${r.wrong.length}】${q.subject}`, q.question, `あなたの答え：${mine}`, `正解：${q.choices[q.answer]}`, `解説：${q.explanation}`]);
+    const last = i === r.wrong.length - 1;
+    const go = await showSheet([`【見直し ${i + 1}／${r.wrong.length}】${q.subject}`, q.question, `あなたの答え：${mine}`, `正解：${q.choices[q.answer]}`, `解説：${q.explanation}`], '科目', last ? [{ label: 'おわる', value: 1 }] : [{ label: 'つぎへ', value: 1 }, { label: '見直しをやめる', value: 0 }]);
+    if (!go) break;
   }
 }
 
