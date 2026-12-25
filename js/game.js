@@ -1020,7 +1020,7 @@ class Game {
       await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid)); return;
     }
     const hist = Learn.d.mocks || [], nset = nextMockSet(this.questions);
-    const items = Object.entries(FORMS).filter(([k]) => k !== 'retry' || (all && !nset)).map(([k, f]) => ({ label: f.name, value: k, disabled: k === 'honban' && (!all || !nset), note: k === 'honban' ? (!all ? '物語をクリアすると受けられます' : nset ? `第${nset}回` : '6回分を受け終えました') : k === 'retry' ? '判定には数えません' : '' }));
+    const items = Object.entries(FORMS).filter(([k]) => k !== 'retry' || (all && !nset)).map(([k, f]) => ({ label: f.name, value: k, disabled: k === 'honban' && (!all || !nset), note: k === 'honban' ? (!all ? '物語をクリアすると受けられます' : nset ? `第${nset}回` : `${new Set(this.questions.filter(q => q.pool === 'mock' && q.mock_set != null).map(q => q.mock_set)).size}回分を受け終えました`) : k === 'retry' ? '判定には数えません' : '' }));
     if (hist.length) items.push({ label: 'これまでの成績', value: 'hist' });
     const v = await choose('どれを受けますか？', items); if (!v) return;
     if (v === 'hist') { await say(['【これまでの模試】'].concat(hist.slice(-10).map(h => `${h.day} ${h.form}：` + Object.entries(h.by).map(([sj, x]) => `${sj}${x.ok}/${x.n}`).join('・') + (h.pass ? '　合格' : '　不合格')))); return this.examCenter(saved); }
