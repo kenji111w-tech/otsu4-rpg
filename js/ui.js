@@ -225,7 +225,7 @@ export function showTable(id) {
         T.rows.forEach(r => { const tr = el('tr'); r.forEach(c => tr.appendChild(el('td', '', c))); tb.appendChild(tr); });
         const wrap = el('div', 'tblwrap'); wrap.appendChild(tb); p.appendChild(wrap);
       }
-      T.notes.forEach(n => { const d = el('div', 'tblnote'); markText(d, hl(n)); p.appendChild(d); });
+      (T.notes || []).forEach(n => { const d = el('div', 'tblnote'); markText(d, hl(n)); p.appendChild(d); });
       const nav = el('div', 'tblnav');
       const pv = el('button', 'item', '◀ まえ'), nx = el('button', 'item', 'つぎ ▶'), cl = el('button', 'item', 'とじる');
       pv.onclick = () => { cur = (cur + TABLES.length - 1) % TABLES.length; draw(); };
