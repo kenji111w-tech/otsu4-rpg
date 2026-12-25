@@ -1033,6 +1033,7 @@ class Game {
     if (short.length === Object.keys(form.parts).length && short.every(([sj]) => cnt(sj) === 0)) { await say('まだ習った範囲がありません。冒険を進めてから来てください。'); return; }
     if (short.length) await say(`まだ習った問題が足りない科目があるので、${short.map(([sj, n]) => `${sj}は${cnt(sj)}問`).join('、')}で出題します。`);
     if (form.note) await say(form.note);
+    if (form.weak && !Learn.d.answers.some(x => x.mode !== 'mock')) await say('まだ答えの記録がないので、ふつうの練習模試と同じように問題を選びます。');
     const qs = buildExam(pool, form), total = Object.values(form.parts).reduce((a, b) => a + b, 0);
     if (qs.length < total) { // 習った問題が足りないとき：実際の問題数と、それに合わせた時間を見せる
       const min = form.minutes ? Math.max(1, Math.round(form.minutes * qs.length / total)) : 0;
