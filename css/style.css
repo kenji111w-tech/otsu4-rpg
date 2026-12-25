@@ -199,6 +199,7 @@ textarea.inp { height: 160px; }
 .picfig { margin: 6px 0; border-radius: 8px; overflow: hidden; }
 .picfig svg { display: block; width: 100%; height: auto; }
 .tblnav { display: flex; gap: 6px; margin-top: 8px; } .tblnav .item { flex: 1; }
+.tbl .tblnav { position: sticky; bottom: -12px; background: #0b0b18; padding: 8px 0 12px; margin-bottom: -12px; z-index: 1; }
 .ocard { background: #141e30; border: 1px solid #345; border-radius: 6px; padding: 6px 8px; margin: 6px 0; font-size: 14px; line-height: 1.5; }
 .ochead { font-weight: bold; color: #ffe9a8; font-size: 15px; margin-bottom: 2px; }
 .ocln { display: flex; gap: 8px; } .ocl { flex: 0 0 6.5em; color: #9ab; font-size: 12px; padding-top: 2px; }
