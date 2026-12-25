@@ -30,7 +30,7 @@ async def main():
         await pg.reload(); await pg.wait_for_timeout(1000)
         print('broken boot ui:', (await pg.evaluate("document.getElementById('ui').innerText"))[:80].replace('\n',' / '), '| err:', await pg.evaluate("document.getElementById('err').className"))
         # (3) 高レベルでも知識なしでは強い敵・ボスに勝てない
-        await pg.evaluate("localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(800)
+        await pg.evaluate("localStorage.clear()"); await pg.reload(); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(1500)
         res = await pg.evaluate("""(async()=>{ const g=window.__game; g.state=g.newState('T'); g.state.party=['hero','hoan']; g.enterWorld();
           for (const id of ['hero','hoan']) Object.assign(g.state.members[id],{lv:30,hp:999,mhp:999,atk:80,def:40});
           const {Battle}=await import('./js/battle.js'); const out={};
