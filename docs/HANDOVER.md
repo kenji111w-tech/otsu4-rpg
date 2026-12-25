@@ -23,6 +23,12 @@
 
 ## 3. 今の状態
 
+### 12-26 未明のまとめ（03時。下に「12-25 未明のまとめ」と、時刻の新しい順の記録）
+- 今の版 1.0.241。12-25 22:30〜12-26 03:00 は、出典（FACTS）より強い言い方の見直し（問題・選択肢ごとの説明・ヒント・授業・要点・まとめ表・合言葉・仲間・攻略サイトの文）、数字と単位の照合、期限つきの文の一覧、合格率の年度、tools の片づけをした。中身は下の記録の行。
+- テスト道具（tools/*.py）は、環境変数 PORT を付けないと、このゲームのポート 8765 を見る（12-25 に、ほかのゲームのポートになっていたものをそろえた）。
+- regress.py・regress3.py は90秒では終わらない。400〜500秒の制限で走らせる（/tmp/runtools.sh は400秒にした）。
+- docs/FACTS.md に行を足すときは、いちばん最後に足す（途中に入れると、HANDOVER に書いた FACTS の行番号がずれる）。
+
 ### 12-25 未明のまとめ（03時。05時半前に数を更新、08時に05:30 以降の行を足した。下に「12-24 のまとめ」と、時刻の新しい順の記録）
 - 今の版 1.0.217（11時。前の行の版は 1.0.214。09時。08時は 1.0.213、05時は 1.0.209、03時は 1.0.201、12-24 23時は 1.0.199）。6本とも公開済み。
 - 選択肢の長さの偏りを直した：正解がいちばん短い（または長い）選択肢になる割合を偶然に近づけるため、短い不正解に誤りの点を変えずに主語・場面を足した。3択 最短が正解 24%（直さず）・5択 12%→13%。測り方は tools/check_length.py の最後の行（最長・最短が1つに決まる問題のうち、それが正解の割合。偶然は 1/選択肢の数）。
@@ -463,7 +469,7 @@
   - 確認済みのIDは tools/verified_ids.txt に書く（今は ALL）。
 - そのほかの作り直し：tools/shisetsu.py（shisetsu.json。12-25 に走らせて変化なしを確かめた）。tools/aikotoba.py・characters.py・apply_story.py（story_data.py を読む）・fire_world.py（fire_spec.py を読む）は古い：12-25 に写しで走らせたら、world.json は222か所（直した文・授業・pics など）、aikotoba.json・characters.json も古い文にもどった。このため4本とも頭で止めるようにした（FORCE=1 のときだけ動く）。data/world.json・aikotoba.json・characters.json は直接直す。元ファイルを今の json に合わせる作業はしていない
 - チェック：test_pics.py（絵の文字）、check_data.py、check_taught.py、check_terms.py、check_length.py、smoke.py、regress*.py、playthrough.py、monkey.py、test_*.py
-  - どれも、コマンドのたびに `python3 -m http.server 8765` を立ち上げ直してから実行する。
+  - どれも、コマンドのたびに `python3 -m http.server 8765` を立ち上げ直してから実行する（PORT を付けなければ 8765 を見る。regress.py・regress3.py は400秒以上の制限で）。
   - Playwright の evaluate は Promise を待つので、`() => { g.x(); }` の形で包む。
 - ビルド用フォルダ（/home/claude/build）：仕様書 v1.9（content.js → build.js）、レビュー用の資料、ストア掲載文の下書き、衛生管理者RPGの企画案。
 - 2026-12-13 16:18 ユーザーの依頼で index.html の head に キュッポ工房のタグ（meta kyuppo-game＝otsu4-rpg と https://kenji111w-tech.github.io/kit/kyuppo-brand.js）を入れた。作業場所からは github.io に届かないので、バーの表示は確かめられていない（アプリ自体はエラーなく動く）。
