@@ -22,7 +22,7 @@ async def main():
         print('talk opened', await pg.evaluate("(document.querySelector('#ui .msg')||{}).innerText || 'none'"), 'dir', await pg.evaluate("window.__game.field.dir"), flush=True)
         for _ in range(10): await pg.evaluate("document.querySelector('#ui .msg') && document.querySelector('#ui .msg').click()"); await pg.wait_for_timeout(150)
         # 斜め：スティックを右上に倒す
-        f0 = await pg.evaluate("(() => { const f=window.__game.field; f.load('village', 1, 12); return [f.x,f.y,f.mapId]; })()")
+        f0 = await pg.evaluate("(() => { const f=window.__game.field; const st=window.__game.world.start; f.load(st.map, st.x, st.y); return [f.x,f.y,f.mapId];  /* 1,12 からは右上が家で、斜めに歩けたかを確かめられていなかった */ })()")
         await pg.wait_for_timeout(300)
         box = await pg.locator('#stick').bounding_box(); cx, cy = box['x']+box['width']/2, box['y']+box['height']/2
         # 上に倒してから右上へずらす（向きの切り替えの確認）
@@ -32,7 +32,9 @@ async def main():
         p2 = await pg.evaluate("[window.__game.field.x, window.__game.field.y, window.__game.field.held]")
         await pg.mouse.up(); await pg.wait_for_timeout(300)
         print('start', f0, 'up', p1, 'upright', p2, flush=True)
+        if not (p1[1] < f0[1] and p2[1] < p1[1] and p2[0] > f0[0]): errs.append(f'歩けていない start {f0} up {p1} upright {p2}')   # 上へ、そして右上へ動いたか
         await pg.screenshot(path='/tmp/ctl.png')
         print('errors', errs or 'none')
         await b.close()
+        if errs: raise SystemExit(1)
 asyncio.run(main())
