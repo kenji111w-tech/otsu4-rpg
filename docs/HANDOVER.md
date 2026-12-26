@@ -58,6 +58,7 @@
 - 通しテスト（22:1x）：playthrough 0.9 1 の既定 L1〜H3（lv32）・ch3 で F-boss（lv44）・fire で R1〜R6（lv53）、止まり・エラーなし。
 - 残り：判断待ち1〜4（キュッポ工房の台本と「通信なし」、アプリID、運営者名・連絡先・制定日、申請の手順）は聞かない（12-23 14:42 ユーザー「そのままに」）。
 
+- 12-26 17:07 判定を足したあとの /tmp/runtools.sh（各道具の rc をログに書く形）を走らせた：この本の 10本（smoke,regress,regress3,test_story,test_aiko,test_sound,test_controls,test_pics_stage,test_exam,test_asobiba）すべて rc=0（test_asobiba は 全体 rc=0）。regress.py も直したあと rc=0。
 - 12-26 16:20 テスト道具が結果を判定せず、何が起きても rc=0 で終わっていたものを直した：smoke.py（ページのエラーで rc=1）、test_sound.py（タイトル・地図の曲が鳴るか、オフで止まりオンで鳴るかを判定し、だめなら rc=1。外への接続失敗は数えない）、regress.py（errors があれば rc=1）。test_pics_stage.py は前から判定していた。直したあと smoke・test_sound・examtest を走らせ、rc=0。regress.py は直したあとまだ走らせていない。
 - 12-26 16:11 tools/test_controls.py：village の (1,12) から右上へ歩かせていたが、右上が家で、斜めに歩けたかを確かめられていなかった（x が 1 のまま）。 出発点を world.start に変え、上へ・右上へ動いたかを確かめて、動かなければ errors と rc=1 にした。走らせて、上へ2マス・右上へ進んだのを確かめた、errors none。あわせて、写してきたほかのテスト道具を調べた：monkey.py の hoan・kemi・sekiyu は TELE（3つ目の引数）のときだけ使い、ない仲間は除く形なので害は無い。playthrough.py は乙4専用（前からの記録どおり）。test_sound.py の 'field' は音の名前。
 - 12-26 16:01 tools/regress3.py：戦闘が2つとも終わらなかったら「errors」を出して rc=1 で終わるようにした（何も試さずに通るのを防ぐ）。otsu4 の regress3 は [8,8] nazono・ogre とも win で、前から動いていた。 /tmp/runtools.sh も、各道具の rc をログに書くように直した。
