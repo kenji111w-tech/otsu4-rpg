@@ -58,6 +58,7 @@
 - 通しテスト（22:1x）：playthrough 0.9 1 の既定 L1〜H3（lv32）・ch3 で F-boss（lv44）・fire で R1〜R6（lv53）、止まり・エラーなし。
 - 残り：判断待ち1〜4（キュッポ工房の台本と「通信なし」、アプリID、運営者名・連絡先・制定日、申請の手順）は聞かない（12-23 14:42 ユーザー「そのままに」）。
 
+- 12-26 15:42 /tmp/runtools.sh に tools/test_asobiba.sh を足し（本の名前を引数で選べるようにもした）、6本で走らせた：smoke・test_sound のエラーは外部への接続失敗だけ、regress errors none、test_story・test_aiko・test_controls・test_pics_stage errors none、examtest（otsu4 は test_exam）errors none/[]、test_asobiba 全体 rc=0。regress3 は結果の行に error の語が出ない作りで、ログの欄は空になる（dokugeki で単独に走らせ rc=0・出力「[0,0] {}」を確かめた。ほかの本の regress3 の rc は見ていない）。1回目は背景の時間切れ（30分）で takken の test_asobiba と fp3・dokugeki が止まったので、そこから走らせ直した。
 - 12-26 14:33 すぐ上の行の補足：/tmp/strong*.py の出力を夜の出力と1行ずつ突き合わせてはいない。代わりに、03:00 から今までの data/・js/oboe.js・tools/guide/ の差分を見て、文の変更は「予備のこつ」の文を tools/guide/game.py へ移しただけ（同じ文）と確かめた。
 - 12-26 14:32 今日足した・変えた文の見回り：js/fire.js は /tmp/jschk.py で強い語・FACTS にない数字0。説明文（棒状の水・泡・早見表・after）を FACTS 43・152・336・371・658行と1つずつ照らし、出典より強い言い方は無かった。game.js の今日の差分の文（ボス後の知らせ、ロードマップの文）は、アプリの中のことだけで、出典の要る事実は無い。/tmp/strong*.py の出力は、夜までに見た行と同じもの（クイズのまちがい選択肢・ボスのうそ・「傾向」付きの文など）だけで、今日の変更から増えた行は無い。直した所は無い。
 - 12-26 14:26 monkey.py 種4の手数が少ない理由を調べた：はじめから→名前の「決定」のあと、オープニングの間も村の3D画面（Field3D、map village）が描かれていて、このテストの環境（画面のないChrome、WebGLはCPUで描く）では1回の描画に約160〜180msかかる重い処理が続く（4秒で26回、PerformanceObserver の longtask で測った）。そのあいだクリックの応答が遅れ、手数が減っていた。eisei は同じ所でまだ3D画面を読んでおらず（map None）、重い処理0回。テスト道具の不具合ではない。ゲーム側の不具合とも言い切れない（GPU のある実機での重さは確かめていない）ので、ゲームは変えていない。
