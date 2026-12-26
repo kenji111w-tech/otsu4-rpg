@@ -29,6 +29,7 @@
   - check_taught.py：教える前に問う問題がないか ／ check_terms.py：用語が説明より先に出ていないか ／ coverage.py：出題範囲の網羅 ／ check_length.py：正解だけが長い選択肢のかたより
   - playthrough.py：自動プレイ（`python3 tools/playthrough.py 0.75 7 all|ch2|ch3|ch3late`）／ smoke.py：起動確認
   - あそびばのテスト：test_fire.py（消火の実験室）・test_fire_size.py・test_miniopen.py・test_playopen.py・test_playdeep.py・test_minisize.py・test_bossnote.py（使い方は docs/HANDOVER.md の「12-26 朝のまとめ」）
+  - まとめて：`bash tools/test_asobiba.sh 8765`。smoke・regress・regress3・test_controls・test_sound・test_pics・test_exam・test_story・test_aiko・monkey なども、だめなときは rc=1 で終わる（12-26）
 
 ## 更新方法
 今は tools/make_questions.py を実行しない（実行すると、あとから data/ に直接入れた直しが消える）。問題・授業・合言葉・仲間は data/questions.json・data/world.json・data/aikotoba.json・data/characters.json を直接直す。tools/apply_story.py（story_data.py）・fire_world.py（fire_spec.py）・aikotoba.py・characters.py も古く、実行すると直した文が古い文にもどるので、頭で止めてある（FORCE=1 のときだけ動く）。以下は最初に作ったときの手順：
