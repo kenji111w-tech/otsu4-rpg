@@ -12,7 +12,7 @@ OK = {  # 公的な法人・試験機関・業界団体・メーカー（SDS）�
  'www.zenginkyo.or.jp': '全国銀行協会', 'www.flat35.com': '住宅金融支援機構', 'www.jili.or.jp': '生命保険協会', 'www.sonpohogo.or.jp': '損害保険契約者保護機構',
  'soudanguide.sonpo.or.jp': '日本損害保険協会', 'www.sonpo.or.jp': '日本損害保険協会', 'www.boj.or.jp': '日本銀行', 'www.jsda.or.jp': '日本証券業協会',
  'www.jpx.co.jp': '日本取引所グループ', 'www.yamatoprotec.co.jp': 'メーカー（消火器）', 'www.taiyooil.net': 'メーカーSDS', 'www.kenei-pharm.com': 'メーカーSDS',
- 'labchem-wako.fujifilm.com': 'メーカーSDS', 'direct.hpc-j.co.jp': 'メーカーSDS', 'www.airgas.com': 'メーカーSDS', 'www.niwell.co.jp': 'niwell（約束で可）', 'www1.iwate-ed.jp': '岩手県立総合教育センター（県の機関）',
+ 'labchem-wako.fujifilm.com': 'メーカーSDS', 'direct.hpc-j.co.jp': 'メーカーSDS', 'www.airgas.com': 'メーカーSDS', 'www.niwell.or.jp': 'niwell（約束で可）', 'www1.iwate-ed.jp': '岩手県立総合教育センター（県の機関）',
 }
 PUB = re.compile(r'(\.go\.jp|\.lg\.jp|\.gov|\.metro\.tokyo\.jp|\.ed\.jp)$|^(www\.)?(city|pref)\.[a-z.]+\.jp$|^www\.(pref|city)\.[a-z]+\.jp$')
 bad, host = [], collections.Counter()
