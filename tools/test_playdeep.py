@@ -36,7 +36,7 @@ EXPLORE = """() => {
 }"""
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 390, 'height': 844}); errs = []
+        b = await p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist']); pg = await b.new_page(viewport={'width': 390, 'height': 844}); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         await pg.goto(f'http://localhost:{PORT}/index.html')
         await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(1500)

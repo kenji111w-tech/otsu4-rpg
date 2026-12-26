@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 PORT=sys.argv[1] if len(sys.argv)>1 else '8765'
 async def run(mode, shots):
     async with async_playwright() as p:
-        b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':390,'height':844}, device_scale_factor=2)
+        b=await p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist']); pg=await b.new_page(viewport={'width':390,'height':844}, device_scale_factor=2)
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
         await pg.goto(f'http://127.0.0.1:{PORT}/tools/minitest.html'); await pg.wait_for_function('window.T')
         await pg.evaluate("()=>{window.R=null; T.runMini(T.MINIS.find(m=>m.id==='jikken'),{se:()=>{},onMiss:k=>{(window.MISS=window.MISS||[]).push(k)}}).then(r=>window.R=r||'quit')}")

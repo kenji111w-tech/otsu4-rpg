@@ -12,7 +12,7 @@ CHK = """(() => { const mb = document.querySelector('.mini .mb'), mf = document.
   return out; })()"""
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); bad = 0
+        b = await p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist']); bad = 0
         for w, h in SZ:
             pg = await b.new_page(viewport={'width': w, 'height': h}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:150]))
             await pg.goto(f'http://localhost:{PORT}/tools/minitest.html'); await pg.wait_for_function('window.T', timeout=15000)

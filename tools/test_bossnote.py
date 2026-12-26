@@ -22,7 +22,7 @@ async def one(b, r, port, uid):
     await pg.close(); return ok
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch()
+        b=await p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'])
         bad = []
         for r in (sys.argv[1:] or R):
             pg = await b.new_page(); await pg.goto(f'http://localhost:{R[r]}/tools/minitest.html'); await pg.wait_for_function('window.T')

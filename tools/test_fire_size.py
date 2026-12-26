@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 SZ=[(320,568),(390,844),(768,1024),(844,390)]
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch()
+        b=await p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'])
         for w,h in SZ:
             pg=await b.new_page(viewport={'width':w,'height':h}); await pg.goto('http://localhost:8765/tools/fire.html'); await pg.wait_for_selector('.mini canvas'); await pg.wait_for_timeout(2200)
             info=await pg.evaluate("""(()=>{const r=e=>e.getBoundingClientRect();const mb=document.querySelector('.mini .mb'),cv=document.querySelector('.mini canvas'),row=[...document.querySelectorAll('.mini .mb .row')].pop(),mf=document.querySelector('.mini .mf');
