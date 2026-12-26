@@ -19,5 +19,8 @@ async def main():
             await pg.wait_for_timeout(1000)
             if await pg.evaluate("!!window.__fin"): break
         print(await pg.evaluate("JSON.stringify((()=>{const a=JSON.parse(localStorage.getItem('otsu4rpg:learn')||'{\"answers\":[]}').answers;return [a.length,a.filter(x=>x.correct).length]})())"), await pg.evaluate("JSON.stringify(window.__out)"), await pg.evaluate("document.getElementById('ui').innerText.slice(0,100)"))
+        n = await pg.evaluate("Object.keys(window.__out||{}).length")
         await b.close()
+        if n < 2: print('errors: 戦闘が2つとも終わらなかった（' + str(n) + '）'); raise SystemExit(1)   # 何も試さずに終わったのを見逃さない
+        print('errors none')
 asyncio.run(main())
