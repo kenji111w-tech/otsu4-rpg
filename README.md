@@ -42,6 +42,7 @@
   - 問題1つ1つの形：`python3 tools/check_qshape.py`（同じ選択肢が2つ・answer が範囲外・問題文や解説が空・選択肢ごとの解説の数・id の重複・同じ町で同じ文と選択肢の重複・出典の欄が空。サーバー不要）
   - 出典の欄：`python3 tools/check_sources.py`（出典 URL のドメインが公的か、道具の中の「認めた所」の表に有るか・同じ出典名に別の URL が無いか。FACTS.md にそのまま無い URL の数も出す。サーバー不要）
   - 根拠の条と出典欄：`python3 tools/check_refs.py`（根拠の条 legal_reference の法令と、e-Gov の出典欄の法令が同じか。略称の表は FACTS・データにある略称だけ。告示・通達は元の法令にもとづくものとして数えない。`-v` で問題ごとに出す。サーバー不要）
+  - 外から読みこむもの：`python3 tools/check_external.py`（index.html・js・css・sw.js・manifest の http(s):// を数え、道具の中の表に無いものがあれば失敗。注釈の中の URL は数えない。サーバー不要）
 
 ## 更新方法
 今は tools/make_questions.py を実行しない（実行すると、あとから data/ に直接入れた直しが消える）。問題・授業・合言葉・仲間は data/questions.json・data/world.json・data/aikotoba.json・data/characters.json を直接直す。tools/apply_story.py（story_data.py）・fire_world.py（fire_spec.py）・aikotoba.py・characters.py も古く、実行すると直した文が古い文にもどるので、頭で止めてある（FORCE=1 のときだけ動く）。以下は最初に作ったときの手順：
