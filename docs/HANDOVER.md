@@ -58,6 +58,7 @@
 - 通しテスト（22:1x）：playthrough 0.9 1 の既定 L1〜H3（lv32）・ch3 で F-boss（lv44）・fire で R1〜R6（lv53）、止まり・エラーなし。
 - 残り：判断待ち1〜4（キュッポ工房の台本と「通信なし」、アプリID、運営者名・連絡先・制定日、申請の手順）は聞かない（12-23 14:42 ユーザー「そのままに」）。
 
+- 12-26 18:22 tools/battle_quiz.py を1200秒で最後まで走らせた：敵4体（yotsumoe・futtou・moesakaru・ukishizumi）とも戦いが終わり（結果 lose）、画面に undefined・NaN は無かった。ただ console に THREE.WebGLProgram の Shader Error（VALIDATE_STATUS false）が10件出て rc=1。この道具だけ Chrome を WebGL の指定なしで起動していたため（ほかのテストは --use-gl=swiftshader など付き）。同じ指定を足して ukishizumi だけ走らせ直し、errs []・rc=0。実機の3D描画の不具合ではないと見ているが、実機では確かめていない。あわせて6本の regress3.py に、戦いの間の画面に undefined・NaN・[object が出たら失敗にする判定を足した。
 - 12-26 18:04 /tmp/docref.py（文書に出てくる道具の名前と tools/ の中身）と /tmp/hvchk.py（HANDOVER が指す FACTS の行）を走らせた：docref で出たのは前からの4種（乙4の FORCE=1 付きの古い作り道具、eisei の例 fix/xxx.py、fp3 SPEC の例 tt_K1.py）だけで、今日消した slice.py・足した test_*.py を指してずれた所は無い。今日は docs/FACTS.md を変えていないので、FACTS の行番号はずれていない。
 - 12-26 17:57 README の tools の節に、test_asobiba.sh の使い方と、だめなとき rc=1 で終わる道具の名前を足した。
 - 12-26 17:49 判定の無かった残りの道具を分けた：battle_quiz.py・test_analog.py・test_analog2.py は確かめる道具なので、ページのエラー（battle_quiz は「undefined・NaN」の表示も）があれば rc=1 にした。test_analog・test_analog2 は走らせて rc=0。battle_quiz は敵4体を順に戦う重い道具で、300秒の制限では3体目（moesakaru）まで（どれも結果 lose・エラー0）で時間切れ。shots.py・store_shots_raw.py は絵を撮るだけの道具なので、そのままにした。
