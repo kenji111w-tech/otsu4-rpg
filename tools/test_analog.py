@@ -46,4 +46,5 @@ async def main():
         await pg.evaluate("window.__game.dirty=true"); print('戦闘後（窓口）', await pg.evaluate(bub))
         print('errs', errs)
         await b.close()
+        if errs: raise SystemExit(1)   # ページのエラーがあれば失敗
 asyncio.run(main())

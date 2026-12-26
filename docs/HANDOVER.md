@@ -58,6 +58,7 @@
 - 通しテスト（22:1x）：playthrough 0.9 1 の既定 L1〜H3（lv32）・ch3 で F-boss（lv44）・fire で R1〜R6（lv53）、止まり・エラーなし。
 - 残り：判断待ち1〜4（キュッポ工房の台本と「通信なし」、アプリID、運営者名・連絡先・制定日、申請の手順）は聞かない（12-23 14:42 ユーザー「そのままに」）。
 
+- 12-26 17:49 判定の無かった残りの道具を分けた：battle_quiz.py・test_analog.py・test_analog2.py は確かめる道具なので、ページのエラー（battle_quiz は「undefined・NaN」の表示も）があれば rc=1 にした。test_analog・test_analog2 は走らせて rc=0。battle_quiz は敵4体を順に戦う重い道具で、300秒の制限では3体目（moesakaru）まで（どれも結果 lose・エラー0）で時間切れ。shots.py・store_shots_raw.py は絵を撮るだけの道具なので、そのままにした。
 - 12-26 17:36 test_pics.py（はみ出し・重なり、絵0枚で rc=1）、test_exam.py（答えた数0・結果なし・エラーで rc=1）、test_story.py（見本9枚が撮れない・エラーで rc=1）、test_aiko.py（エラーで rc=1）に判定を足し、走らせて4つとも rc=0（絵72枚・問題0）。
 - 12-26 17:19 monkey.py に判定を足した（ページのエラー・止まり・404 があれば rc=1。外への接続失敗は数えない）。monkey 1 30 で rc=0 を確かめた。
 - 12-26 17:07 判定を足したあとの /tmp/runtools.sh（各道具の rc をログに書く形）を走らせた：この本の 10本（smoke,regress,regress3,test_story,test_aiko,test_sound,test_controls,test_pics_stage,test_exam,test_asobiba）すべて rc=0（test_asobiba は 全体 rc=0）。regress.py も直したあと rc=0。

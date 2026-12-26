@@ -42,4 +42,5 @@ async def main():
                 await pg.mouse.click(195,600)
             print(eid,'result',await pg.evaluate("window.__btr"),'問題',len(qs),qs[:2], flush=True)
         print('errs',errs[:10]); await b.close()
+        if errs: raise SystemExit(1)   # ページのエラーがあれば失敗
 asyncio.run(main())

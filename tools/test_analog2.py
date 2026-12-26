@@ -24,4 +24,5 @@ async def main():
         await pg.evaluate("(()=>{window.__game.dirty=true; window.__game.field.load('village',7,9)})()"); await pg.wait_for_timeout(1200)
         await pg.screenshot(path='/tmp/bub.png', clip={'x':0,'y':60,'width':390,'height':390})
         print('errs', errs); await b.close()
+        if errs: raise SystemExit(1)   # ページのエラーがあれば失敗
 asyncio.run(main())
