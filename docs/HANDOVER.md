@@ -65,6 +65,7 @@
 - 通しテスト（22:1x）：playthrough 0.9 1 の既定 L1〜H3（lv32）・ch3 で F-boss（lv44）・fire で R1〜R6（lv53）、止まり・エラーなし。
 - 残り：判断待ち1〜4（キュッポ工房の台本と「通信なし」、アプリID、運営者名・連絡先・制定日、申請の手順）は聞かない（12-23 14:42 ユーザー「そのままに」）。
 
+- 12-27 03:21 monkey.py の TELE（3つ目の引数。60手ごとにランダムな地図へ飛び、ステージの6割を済ませた形にする）は、タイトルや会話の画面のまま一度も飛んでいなかった（TELE は地図の上でだけ飛ぶ作りで、ランダムな操作ではタイトルを抜けられなかった）。TELE のときはタイトルを飛ばして地図から始めるようにし、飛んだ地図を最後に出すようにした。 種1・2（各90秒）で走らせ、2回とも rc=0、飛んだ地図 ['pass2', 'castle3'] ['town8']、ページのエラー・止まり・404 は0。
 - 12-27 02:41 版を上げたあと /tmp/runtools.sh（check_swfiles・test_lose・test_resume・test_backup・test_offline・test_asobiba 入り）を走らせた：この本の 15本すべて rc=0（test_asobiba は 全体 rc=0）。
 - 12-27 01:44 check_swfiles.py が数える拡張子に m4a・jpg・webp を足した（運管のボス曲 m4a に合わせた）。この本は抜け0のまま。
 - 12-27 01:43 1.0.247：sw.js の FILES に assets/chars/hero.png（主人公の絵）を足した。js/art.js が data/assets.json の名前から assets/<種類>/<名前>.png を組み立てて読むので、check_swfiles.py の数えから漏れていた。sw.js は png を cacheFirst（持っていなければ取りに行くが、取ったものは持たない）で返すので、FILES に無いとオフラインで読めず、主人公が仮の絵になっていたはず（直す前にオフラインで確かめてはいない）。check_swfiles.py に data/assets.json の絵を数える行を足し、test_offline.py に「主人公の絵がオフラインで読めたか」を足した。走らせて6本とも bad none。js の中で名前を組み立てて読むのはこの1か所だけだった（grep で fetch・new Image・Audio・import を見た）。
