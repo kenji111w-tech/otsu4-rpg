@@ -34,6 +34,7 @@
   - 記録の読み込み：`python3 tools/test_resume.py otsu4`（届出→読み直し→つづきから で、済んだステージ・場所・レベル・お金が同じか）
   - バックアップ：`python3 tools/test_backup.py otsu4`（書き出した文字を、記録の無い状態で貼り付けて読み込み、つづきから で記録が戻るか）
   - オフライン：`python3 tools/test_offline.py otsu4`（service worker がファイルを持ったあと、ネットを切って読み直し、はじめから で地図に立つ・ミニゲームが開くか）
+  - オフライン用の一覧：`python3 tools/check_swfiles.py`（ゲームが読むファイルが sw.js の FILES に入っているか。サーバー不要）
 
 ## 更新方法
 今は tools/make_questions.py を実行しない（実行すると、あとから data/ に直接入れた直しが消える）。問題・授業・合言葉・仲間は data/questions.json・data/world.json・data/aikotoba.json・data/characters.json を直接直す。tools/apply_story.py（story_data.py）・fire_world.py（fire_spec.py）・aikotoba.py・characters.py も古く、実行すると直した文が古い文にもどるので、頭で止めてある（FORCE=1 のときだけ動く）。以下は最初に作ったときの手順：
