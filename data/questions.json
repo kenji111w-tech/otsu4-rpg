@@ -12838,7 +12838,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "タンクの周囲には乾燥砂をつめる（可燃性蒸気がたまるのを防ぐ）。",
+   "explanation": "タンクの周囲には乾燥砂をつめる。",
    "choice_explanations": [
     "正しい。",
     "誤り。",
