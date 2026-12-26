@@ -24,7 +24,7 @@
 ## 3. 今の状態
 
 ### 12-27 未明のまとめ（00時。下に「12-26 朝のまとめ」と、時刻の新しい順の記録）
-- 今の版 1.0.246（12-26 午後から、ゲームの中身は変えていない。変えたのはテスト道具と README・HANDOVER）。
+- 今の版 1.0.246（12-26 13時から、ゲームの中身は変えていない（最後は 12:32 のボス後の知らせ）。変えたのはテスト道具と README・HANDOVER）。
 - 6本のテスト道具：結果を判定せず rc=0 だったものに判定を足した（smoke・test_sound・examtest・regress・regress3・monkey・uslice・slice・test_pics など）。Chrome の起動に3Dの描き方の指定（--use-gl=swiftshader ほか）をそろえた。/tmp/runtools.sh は各道具の rc をログに書く。
 - 乙4のテスト：test_controls（斜め歩き）・battle_quiz（WebGL の起動の指定が無く Shader Error）を直した。判定（だめなら rc=1）を足した：smoke・test_sound・regress・regress3（表示崩れも）・monkey・test_pics・test_exam・test_story・test_aiko・battle_quiz・test_analog・test_analog2。正答率 0.5 の playthrough（1238秒）も done・saved。
 - README に「テスト（tools/）」の節（乙4は tools の節に追記）。
