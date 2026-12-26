@@ -31,8 +31,10 @@ async def one(b, r):
         for (const id of [MINIS[0].id].concat(MINIS.some(m => m.id === 'jikken') ? ['jikken'] : [])) { const M = MINIS.find(m => m.id === id); runMini(M, {}); await new Promise(r => setTimeout(r, 1500));
           const ok = !!document.querySelector('.mini .mb') && document.querySelector('.mini .mb').children.length > 0; const x = document.querySelector('.mini .mx'); if (x) x.click(); await new Promise(r => setTimeout(r, 300)); out.push(id + ':' + ok); }
         return out; } catch (e) { return ['EXC ' + e.message]; } }""") if ok_title else []
+    hero = await pg.evaluate("import('./js/art.js').then(m => !!m.Assets.chars.hero)") if ok_title else False   # 主人公の絵（assets/chars/hero.png）もオフラインで読めたか
     await cx.close()
     bad = []
+    if not hero: bad.append('主人公の絵が読めない')
     if not ok_title: bad.append('オフラインで読み直すとタイトルまで行かない')
     if not on_map: bad.append('地図に立てない')
     if not mini or any(not x.endswith(':true') for x in mini): bad.append('ミニゲーム ' + str(mini))

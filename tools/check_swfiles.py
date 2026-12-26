@@ -20,6 +20,11 @@ for js in sorted((ROOT / 'js').glob('*.js')):
     for u in re.findall(r"""['"`]((?:data|vendor|assets|icons|css)/[^'"`\s]+\.(?:json|js|png|svg|css|mp3|ogg|wav))['"`]""", s): add(u, rel)
 for css in (ROOT / 'css').glob('*.css'):
     for u in re.findall(r"url\(['\"]?([^)'\"]+)", css.read_text(encoding='utf-8')): add(str((css.parent / u).resolve().relative_to(ROOT)) if (css.parent / u).exists() else u, 'css/' + css.name)
+# data/assets.json に書いた絵（js/art.js が assets/<種類>/<名前>.png を組み立てて読む）
+try:
+    for kind, ids in __import__('json').loads((ROOT / 'data' / 'assets.json').read_text(encoding='utf-8')).items():
+        for i in ids or []: add(f'assets/{kind}/{i}.png', 'data/assets.json')
+except FileNotFoundError: pass
 miss = {k: sorted(v) for k, v in need.items() if k not in FILES}
 extra = sorted(f for f in FILES if f not in ('./',) and not (ROOT / f).is_file())
 print('FILES', len(FILES), '読むファイル', len(need))
