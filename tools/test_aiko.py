@@ -50,4 +50,5 @@ async def main():
         print('weak', await pg.evaluate("window.__game.trickRate()"), flush=True)
         print('errors', errs or 'none', flush=True)
         await b.close()
+        if errs: raise SystemExit(1)
 asyncio.run(main())

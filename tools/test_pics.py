@@ -19,3 +19,4 @@ with sync_playwright() as p:
     b.close()
 for r in bad: print(r['id'], 'はみ出し:', r['out'], '重なり:', r['ov'])
 print('絵', len(P), '枚 / 問題あり', len(bad), '枚')
+if bad or not P: raise SystemExit(1)   # はみ出し・重なりがあるか、絵が0枚なら失敗

@@ -38,4 +38,5 @@ async def main():
         print('mocks', await pg.evaluate("JSON.stringify((window.__game && JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.endsWith(':learn'))||'x')||'{}').mocks||[]).slice(-1))"))
         print('errors', errs or 'none')
         await b.close()
+        if errs or not n or not res: raise SystemExit(1)   # 答えた数0・結果なし・エラーなら失敗
 asyncio.run(main())

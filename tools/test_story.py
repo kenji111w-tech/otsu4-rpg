@@ -38,4 +38,5 @@ async def run():
         await shot('5reveal')
         print('shots', shots, 'errors', errs or 'none', flush=True)
         await b.close()
+        if errs or len(shots) < 9: raise SystemExit(1)   # 見本の9枚が撮れない・エラーなら失敗
 asyncio.run(run())
