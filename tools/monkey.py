@@ -53,4 +53,6 @@ async def main():
         print('seed', SEED, 'actions', n, info)
         for e in dict.fromkeys(errs): print(e)
         await b.close()
+        bad = [e for e in errs if not (e.startswith('CONSOLE') and 'ERR_TUNNEL_CONNECTION_FAILED' in e)]   # 外への接続失敗は数えない
+        if bad: raise SystemExit(1)
 asyncio.run(main())
