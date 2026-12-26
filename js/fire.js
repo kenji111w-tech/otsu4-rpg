@@ -136,7 +136,8 @@ export async function fire(f, def, kit) {
   const tb = stage.tools.map(t => { const b = mk('button', 'btn', t.label); tools.appendChild(b); return b; });
   const viewB = mk('button', 'btn', '全体を見る'); viewB.style.flex = '0 0 auto'; tools.appendChild(viewB);
   // 画面の大きさ（3:4）。下のボタンと文の場所を残す
-  const avail = Math.max(240, Math.min(f.body.clientWidth - 4, 460, (window.innerHeight - 260) * .75));
+  // 幅は .mb の左右の余白（10px ずつ）を引く。高さは、上の見出し・早見表・ボタン・下の文の分（約240px）を残す。横向きの小さい画面でも収まるよう、最小は110px
+  const avail = Math.max(110, Math.min(f.body.clientWidth - 24, 460, (window.innerHeight - 240) * .75));
   const CW = Math.floor(avail), CH = Math.floor(avail * 4 / 3), dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = CW * dpr; cv.height = CH * dpr; cv.style.width = CW + 'px'; cv.style.height = CH + 'px'; cv.style.background = '#141826';
   const X = cv.getContext('2d'), off = document.createElement('canvas'); off.width = GW; off.height = GH;
