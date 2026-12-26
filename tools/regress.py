@@ -42,5 +42,6 @@ async def main():
           clearInterval(iv); return out; })()""")
         print('no-knowledge high level:', res)
         print('errors', errs or 'none')
+        if errs: raise SystemExit(1)
         await b.close()
 asyncio.run(main())

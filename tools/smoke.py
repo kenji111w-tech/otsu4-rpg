@@ -12,4 +12,5 @@ async def main():
         await pg.screenshot(path='/tmp/s1.png')
         print('\n'.join(errs) or 'no errors')
         await b.close()
+        if any(e.startswith('PAGEERR') for e in errs): raise SystemExit(1)   # 外への接続失敗（console）は数えない
 asyncio.run(main())
