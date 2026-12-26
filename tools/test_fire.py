@@ -43,6 +43,10 @@ async def run(mode, shots):
                 if r is None: pass
                 await pg.click('text=とじる'); await pg.wait_for_timeout(300); out['R']=await pg.evaluate('window.R'); out['left']=await pg.evaluate("document.querySelectorAll('.mini').length")
         out['errs']=errs[:5]; print(mode, out); await b.close()
+        ok = not errs and ((mode=='foam' and isinstance(out.get('R'),dict) and out.get('left')==0) or (mode=='water' and 'H-SHO-MIZU' in out.get('miss',[]) and out.get('after')=='play') or (mode=='quit' and out.get('R')=='quit' and out.get('left')==0))
+        if not ok: FAILED.append(mode)
+FAILED=[]
 async def main():
     for m in sys.argv[2:] or ['foam','water','quit']: await run(m, True)
+    print('bad', FAILED); sys.exit(1 if FAILED else 0)
 asyncio.run(main())

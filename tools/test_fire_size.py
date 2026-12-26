@@ -10,5 +10,8 @@ async def main():
             info=await pg.evaluate("""(()=>{const r=e=>e.getBoundingClientRect();const mb=document.querySelector('.mini .mb'),cv=document.querySelector('.mini canvas'),row=[...document.querySelectorAll('.mini .mb .row')].pop(),mf=document.querySelector('.mini .mf');
               return {cv:[Math.round(r(cv).width),Math.round(r(cv).height)],rowBottom:Math.round(r(row).bottom),mbBottom:Math.round(r(mb).bottom),mfTop:Math.round(r(mf).top),scroll:mb.scrollHeight>mb.clientHeight+2}})()""")
             await pg.screenshot(path=f'/tmp/fs_{w}x{h}.png'); print(w,h,info); await pg.close()
-        await b.close()
+            if info['scroll']: BAD.append(f'{w}x{h}')
+        await b.close(); print('bad', BAD); sys.exit(1 if BAD else 0)
+BAD=[]
+import sys
 asyncio.run(main())
