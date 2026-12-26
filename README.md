@@ -31,6 +31,7 @@
   - あそびばのテスト：test_fire.py（消火の実験室）・test_fire_size.py・test_miniopen.py・test_playopen.py・test_playdeep.py・test_minisize.py・test_bossnote.py（使い方は docs/HANDOVER.md の「12-26 朝のまとめ」）
   - まとめて：`bash tools/test_asobiba.sh 8765`。smoke・regress・regress3・test_controls・test_sound・test_pics・test_exam・test_story・test_aiko・monkey なども、だめなときは rc=1 で終わる（12-26）
   - 負けたあと：`python3 tools/test_lose.py otsu4`（HP 1 でボスに負け、宿屋にもどり回復し、また歩けるか）
+  - 記録の読み込み：`python3 tools/test_resume.py otsu4`（届出→読み直し→つづきから で、済んだステージ・場所・レベル・お金が同じか）
 
 ## 更新方法
 今は tools/make_questions.py を実行しない（実行すると、あとから data/ に直接入れた直しが消える）。問題・授業・合言葉・仲間は data/questions.json・data/world.json・data/aikotoba.json・data/characters.json を直接直す。tools/apply_story.py（story_data.py）・fire_world.py（fire_spec.py）・aikotoba.py・characters.py も古く、実行すると直した文が古い文にもどるので、頭で止めてある（FORCE=1 のときだけ動く）。以下は最初に作ったときの手順：
