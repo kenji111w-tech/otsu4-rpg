@@ -9,7 +9,7 @@ d = json.loads((ROOT / 'data' / 'questions.json').read_text(encoding='utf-8')); 
 norm = lambda s: unicodedata.normalize('NFKC', s).replace('°C', '℃').replace(',', '').replace('，', '')   # NFKC は ℃ を °C にするので戻す
 FACTS = norm((ROOT / 'docs' / 'FACTS.md').read_text(encoding='utf-8'))
 UNIT = r'(?:%|℃|度|倍|kg|g|mg|ml|mL|L|リットル|km|cm|mm|m2|m3|㎡|m|t|トン|万円|億円|円|年以内|年間|年|か月|カ月|ヶ月|箇月|月以内|日以内|日|時間|分|秒|人|回|歳|才|ppm|kPa|MPa|Pa|V|kW|W|dB|lx|ルクス|件|点)'
-NUM = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*(' + UNIT + r')(?![A-Za-z子野])')   # 2mol の m、1分子・5分野 の 分は単位でない
+NUM = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*(' + UNIT + r')(?![A-Za-z子野の])')   # 2mol の m、1分子・5分野・8分の1 の 分は単位でない
 OKF = ROOT / 'tools' / 'nums_ok.txt'
 SKIP = {l.split()[0] for l in OKF.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')} if OKF.exists() else set()
 def nums(text):
