@@ -17,7 +17,7 @@ for js in sorted((ROOT / 'js').glob('*.js')):
     s = js.read_text(encoding='utf-8'); rel = 'js/' + js.name
     for u in re.findall(r"""(?:from|import)\s*\(?\s*['"](\.{1,2}/[^'"]+)['"]""", s): add(str((js.parent / u).resolve().relative_to(ROOT)), rel)
     for u in re.findall(r"""fetch\(\s*['"`]([^'"`]+)['"`]""", s): add(u, rel)
-    for u in re.findall(r"""['"`]((?:data|vendor|assets|icons|css)/[^'"`\s]+\.(?:json|js|png|svg|css|mp3|ogg|wav))['"`]""", s): add(u, rel)
+    for u in re.findall(r"""['"`]((?:data|vendor|assets|icons|css)/[^'"`\s]+\.(?:json|js|png|jpg|webp|svg|css|mp3|m4a|ogg|wav))['"`]""", s): add(u, rel)
 for css in (ROOT / 'css').glob('*.css'):
     for u in re.findall(r"url\(['\"]?([^)'\"]+)", css.read_text(encoding='utf-8')): add(str((css.parent / u).resolve().relative_to(ROOT)) if (css.parent / u).exists() else u, 'css/' + css.name)
 # data/assets.json に書いた絵（js/art.js が assets/<種類>/<名前>.png を組み立てて読む）
