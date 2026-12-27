@@ -3,6 +3,7 @@
 # ・まちがいの選択肢の数字は、わざと変えた数字なので見ない ・条・項・号・類・種・級などの番号は見ない
 # ・問題文に書いてある数字（計算問題の条件など）は見ない
 # ・tools/nums_ok.txt に「ID 理由」と書いた問題は数えない
+# -a：かわりに hint と choice_explanations（選択肢ごとの説明）の数字を数える。数えない問題は tools/nums_ok_a.txt
 import json, re, pathlib, sys, collections, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 d = json.loads((ROOT / 'data' / 'questions.json').read_text(encoding='utf-8')); Q = d if isinstance(d, list) else next(v for v in d.values() if isinstance(v, list))
@@ -10,7 +11,8 @@ norm = lambda s: unicodedata.normalize('NFKC', s).replace('°C', '℃').replace(
 FACTS = norm((ROOT / 'docs' / 'FACTS.md').read_text(encoding='utf-8'))
 UNIT = r'(?:%|℃|度|倍|kg|g|mg|ml|mL|L|リットル|km|cm|mm|m2|m3|㎡|m|t|トン|万円|億円|円|年以内|年間|年|か月|カ月|ヶ月|箇月|月以内|日以内|日|時間|分(?![子野の])|秒|人|回|歳|才|ppm|kPa|MPa|Pa|V|kW|W|dB|lx|ルクス|件|点)'
 NUM = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*(' + UNIT + r')(?![A-Za-z])')   # 2mol の m は単位でない。1分子・5分野・8分の1 の「分」は UNIT の中で外す
-OKF = ROOT / 'tools' / 'nums_ok.txt'
+ALL = '-a' in sys.argv
+OKF = ROOT / 'tools' / ('nums_ok_a.txt' if ALL else 'nums_ok.txt')
 SKIP = {l.split()[0] for l in OKF.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')} if OKF.exists() else set()
 def nums(text):
     out = []
@@ -36,14 +38,16 @@ for q in Q:
     if q.get('id') in SKIP: continue
     ch = q.get('choices') or []
     a = q.get('answer')
-    texts = [q.get('explanation', '')]
-    if isinstance(a, int) and 0 <= a < len(ch): texts.append(ch[a])
+    if ALL: texts = [q.get('hint') or ''] + [str(x) for x in (q.get('choice_explanations') or [])]
+    else:
+        texts = [q.get('explanation', '')]
+        if isinstance(a, int) and 0 <= a < len(ch): texts.append(ch[a])
     given = {n for n, _ in nums(str(q.get('question', '')))}
     found = {x for t in texts for x in nums(str(t)) if x[0] not in given}
     total += len(found)
     lost = sorted(f'{n}{u}' for n, u in found if not infacts(n, u))
     if lost: miss.append((q['id'], lost))
-print('正しい選択肢と解説の数字', total, 'FACTS に無い数字がある問題', len(miss))
+print('ヒントと選択肢ごとの説明の数字' if ALL else '正しい選択肢と解説の数字', total, 'FACTS に無い数字がある問題', len(miss))
 c = collections.Counter(x for _, l in miss for x in l)
 sys.stdout.flush()
 print('  多い数字:', ' '.join(f'{k}×{v}' for k, v in c.most_common(15)))
