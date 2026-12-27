@@ -45,6 +45,7 @@
   - 外から読みこむもの：`python3 tools/check_external.py`（index.html・js・css・sw.js・manifest の http(s):// を数え、道具の中の表に無いものがあれば失敗。注釈の中の URL は数えない。サーバー不要）
   - 解説の中の出典名：`python3 tools/check_expsrc.py`（解説のかっこに書いた機関名と、出典欄の URL の機関が同じか。2つ目の事実を別の資料で確かめたものは tools/expsrc_ok.txt に理由つきで書いて数えない。`-v` で問題ごとに出す。サーバー不要）
   - 数字：`python3 tools/check_nums.py`（正しい選択肢と解説に書いた数字＋単位が docs/FACTS.md にあるかを数える。まちがいの選択肢・問題文の数字・条の番号は見ない。計算の答えなど、確かめたものは tools/nums_ok.txt に理由つきで書いて数えない。数えるだけで失敗にはしない。`-v` で問題ごとに出す。サーバー不要）
+    - `-a` でヒントと選択肢ごとの説明（数えない問題は tools/nums_ok_a.txt）、`-w` で問題以外の文（町の人・合言葉・授業文・絵の説明など。絵の SVG と「1人」「1回」は数えない。数えない文は tools/nums_ok_w.txt）
 
 ## 更新方法
 今は tools/make_questions.py を実行しない（実行すると、あとから data/ に直接入れた直しが消える）。問題・授業・合言葉・仲間は data/questions.json・data/world.json・data/aikotoba.json・data/characters.json を直接直す。tools/apply_story.py（story_data.py）・fire_world.py（fire_spec.py）・aikotoba.py・characters.py も古く、実行すると直した文が古い文にもどるので、頭で止めてある（FORCE=1 のときだけ動く）。以下は最初に作ったときの手順：
