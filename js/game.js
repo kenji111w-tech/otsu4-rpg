@@ -37,7 +37,7 @@ class Game {
     let use3d = true; try { const c = document.createElement('canvas'); use3d = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { use3d = false; }
     const FieldClass = use3d ? Field3D : Field;
     this.field = new FieldClass($('#field'), w, {
-      onEvent: ev => this.onEvent(ev), onEncounter: () => this.encounter(), onTalk: n => this.talk(n), news: (k, d, m) => this.news(k, d, m),
+      onEvent: ev => this.onEvent(ev), onEncounter: () => this.encounter(), onTalk: n => this.talk(n), onFocus: k => { const b = $('#btnA'); if (!b) return; b.classList.toggle('ready', !!k); b.innerHTML = k === 'talk' ? 'はなす' : k === 'look' ? 'しらべる' : 'しらべる<br>はなす'; }, news: (k, d, m) => this.news(k, d, m),
       stageVisible: id => this.stageVisible(id), stageCleared: id => !!(this.state && this.state.cleared[id]),
       isNight: () => this.state && this.state.flags.night,
       chestOpen: id => !!(this.state && (this.state.chests || {})[id]),
@@ -106,7 +106,7 @@ class Game {
     this.ui.appendChild(t);
     const items = [];
     if (saved) items.push({ label: 'つづきから', value: 'cont', note: `${saved.name}・${this.world.maps[saved.map].name}` });
-    items.push({ label: 'はじめから', value: 'new' });
+    items.push(saved ? { label: 'はじめから', value: 'new' } : { label: 'はじめから', value: 'new', cls: 'primary', note: '▶ はじめての方はこちら' }); // 記録がないときは、最初に押すボタンを大きく
     items.push({ label: '試験センター（模試）', value: 'exam', note: '本番と同じ35問・2時間' });
     items.push({ label: '📖 攻略サイト', value: 'guide', note: '地図・ボスの倒し方・表と問題で勉強' });
     items.push({ label: 'バックアップ', value: 'backup' });

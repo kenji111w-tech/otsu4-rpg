@@ -79,7 +79,7 @@ export function choose(title, items, { cancel = true, cls = '' } = {}) {
       p.appendChild(h);
     }
     items.forEach(it => {
-      const b = el('button', 'item' + (it.disabled ? ' off' : ''), '');
+      const b = el('button', 'item' + (it.disabled ? ' off' : '') + (it.cls ? ' ' + it.cls : ''), '');
       b.appendChild(el('span', '', it.label));
       if (it.note) b.appendChild(el('span', 'note', it.note));
       b.onclick = () => { if (it.disabled) return; close(p); res(it.value); };

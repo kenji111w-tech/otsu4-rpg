@@ -38,7 +38,7 @@ export class Field {
       if (this.canWalk(this.x + dx, this.y)) return this.step(dx < 0 ? 'left' : 'right'); if (this.canWalk(this.x, this.y + dy)) return this.step(dy < 0 ? 'up' : 'down'); return;
     }
     if (!this.canWalk(nx, ny)) return;
-    this.anim = { fx: this.x, fy: this.y, t0: performance.now(), dur: 150 };
+    this.anim = { fx: this.x, fy: this.y, t0: performance.now(), dur: 120 }; // 12-30：150→120 で少し速く
     this.x = nx; this.y = ny;
     setTimeout(() => { this.anim = null; this.arrive(); }, 150);
   }
